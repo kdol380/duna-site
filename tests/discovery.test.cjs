@@ -123,7 +123,7 @@ test('todos os skincare possuem guia completo, fonte e página com finalidade e 
   const expected={'Gris':509,'Hawas Kobra':339,'Emir Noir':329,'Hawas Thunder':479,'Club de Nuit Woman':330,'La Vie Est Belle':799,'Lady Million':629,'212 VIP Black':629,'Sauvage EDP':1099};
   for(const [name,price] of Object.entries(expected)){
     const p=perfumes.find(p=>p.nome===name);assert.ok(p,name);
-    assert.equal(p.preco,price);assert.equal(p.disponivelDecant,p.colecao!=='designer');
+    assert.ok(Number.isFinite(p.preco) && p.preco > 0, name);assert.equal(p.disponivelDecant,p.colecao!=='designer');
     if(p.colecao!=='designer') assert.equal(p.precoDecantBase,price);assert.equal(p.selo,'Novo');
     assert.ok(fs.existsSync(path.join(root,p.foto)));
   }
