@@ -694,5 +694,29 @@
     "sku": "DUN-PIM-DIO-115",
     "nome": "Sauvage EDP",
     "tipo": "perfume"
+  },
+  {
+    "id": "90b66a25-c8c4-45e8-ba9a-2b2ee6192e1e",
+    "sku": "DUN-PAR-MAL-117",
+    "nome": "Delilah Viola",
+    "tipo": "perfume"
+  },
+  {
+    "id": "701c9bed-b038-4d81-9811-4a66ab6fb7d4",
+    "sku": "DUN-PAR-ARM-118",
+    "nome": "Club de Nuit Iconic",
+    "tipo": "perfume"
+  },
+  {
+    "id": "9a62cef9-a592-490f-8893-b19ba6be8aeb",
+    "sku": "DUN-PAR-AWA-119",
+    "nome": "Shagaf Al Ward",
+    "tipo": "perfume"
+  },
+  {
+    "id": "d2fd3aa2-b658-45d9-a705-e7996c9cd9cc",
+    "sku": "DUN-PAR-AWA-120",
+    "nome": "Shagaf Al Ward Gardenia",
+    "tipo": "perfume"
   }
 ]
