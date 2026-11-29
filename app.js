@@ -36,7 +36,7 @@ const PERFUMES = [
   { nome:"Hawas Kobra", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:339, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:339, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-hawas-kobra.png", desc:"Hawas Kobra, de Rasasi, em frasco de 100 ml." },
   { nome:"Emir Noir", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:329, tamanho:"80 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:329, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-emir-noir.jpg", desc:"Perfume masculino com abertura cítrica e especiada, coração amadeirado e fundo de musgo, fava-tonca e couro." },
   { nome:"Hawas Thunder", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:479, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:479, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-hawas-thunder.jpg", desc:"Hawas Thunder, de Rasasi, em frasco de 100 ml." },
-  { nome:"Club de Nuit Woman", marca:"Armaf", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:330, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:330, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-club-de-nuit-woman.jpg", desc:"Eau de Parfum feminino com notas cítricas e pêssego, coração floral e fundo de baunilha, almíscar, patchouli e vetiver." },
+  { nome:"Club de Nuit Woman", marca:"Armaf", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:349, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:330, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-club-de-nuit-woman.jpg", desc:"Eau de Parfum feminino com notas cítricas e pêssego, coração floral e fundo de baunilha, almíscar, patchouli e vetiver." },
   { nome:"La Vie Est Belle", marca:"Lancôme", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:799, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false, disponivelDecant:false, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-la-vie-est-belle.jpg", desc:"La Vie Est Belle, de Lancôme, em frasco de 100 ml.", colecao:"designer" },
   { nome:"Lady Million", marca:"Rabanne", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:629, tamanho:"80 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-lady-million.jpg", desc:"Lady Million, de Rabanne, em frasco de 80 ml.", colecao:"designer" },
   { nome:"212 VIP Black", marca:"Carolina Herrera", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:629, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-212-vip-black.jpg", desc:"212 VIP Black, de Carolina Herrera, em frasco de 100 ml.", colecao:"designer" },
@@ -87,7 +87,7 @@ const PERFUMES = [
     notas:{ topo:"Lavanda · Mandarina · Petitgrain · Cassis", coracao:"Lavanda · Flor de Laranjeira · Jasmim", fundo:"Almíscar · Baunilha · Cedro · Âmbar-gris" },
     accent:"#b9944c", foto:"assets/p-maison-alhambra-leonie.png", desc:"Lavanda e cítricos encontram flor de laranjeira e jasmim. O fundo reúne baunilha, almíscar, cedro e âmbar-gris." },
   { nome:"Muharib", marca:"Maison Asrar", inspiracao:"mel, canela e tabaco", familia:"Oriental", acorde:"Especiado", genero:"Unissex", periodo:"",
-    ocasiao:"", intensidade:"", preco:549, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"", intensidade:"", preco:549, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:549, disponivelDecant:true,
     notas:{ topo:"Limão · Bergamota · Lavandin", coracao:"Cashmere · Canela · Mel", fundo:"Fava Tonka · Jasmim · Tabaco" },
     accent:"#b9944c", foto:"assets/p-maison-asrar-muharib.png", desc:"Limão, bergamota e lavandin na abertura. Mel, canela e cashmere compõem o coração, sobre um fundo de tonka, jasmim e tabaco." },
@@ -128,7 +128,7 @@ const PERFUMES = [
     accent:"#24355d", foto:"assets/p-maison-asrar-legacy.jpg", desc:"Pera crocante, gengibre e bergamota abrem uma fragrância luminosa, com flores brancas, madeiras e um fundo envolvente de almíscar, baunilha e âmbar." },
 
   { nome:"Club de Nuit Intense Man", marca:"Armaf", inspiracao:"frutado esfumado", familia:"Amadeirado", acorde:"Cítrico", genero:"Masculino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"potente", preco:299, tamanho:"105 ml · EDT", selo:"Ícone", disponivel:true,
+    ocasiao:"especial", intensidade:"potente", preco:309, tamanho:"105 ml · EDT", selo:"Ícone", disponivel:true,
     precoDecantBase:299, disponivelDecant:true,
     notas:{ topo:"Abacaxi · Limão · Cassis · Maçã", coracao:"Bétula · Jasmim · Rosa", fundo:"Almíscar · Ambargris · Patchouli · Baunilha" },
     accent:"#5a5238", foto:"assets/p-club-intense-new.jpg", desc:"O fenômeno árabe: abacaxi esfumado sobre bétula e madeiras. Projeção e fixação enormes — presença que rende elogios o dia inteiro." },
@@ -152,7 +152,7 @@ const PERFUMES = [
     accent:"#343434", foto:"assets/p-club-urban-elixir.jpg", desc:"Aromático masculino de presença forte, com cítricos e pimenta rosa sobre lavanda, açafrão, ambroxan e madeiras. Versátil, moderno e marcante." },
 
   { nome:"Club de Nuit Sillage", marca:"Armaf", inspiracao:"cítrico metálico e almiscarado", familia:"Cítrico", acorde:"Cítrico", genero:"Masculino", periodo:"Dia",
-    ocasiao:"trabalho", intensidade:"marcante", preco:339, tamanho:"105 ml · EDP", selo:"Novo", disponivel:false,
+    ocasiao:"trabalho", intensidade:"marcante", preco:349, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:339, disponivelDecant:true,
     notas:{ topo:"Bergamota · Limão · Lima · Cassis · Folha de Violeta · Gengibre", coracao:"Rosa · Íris · Jasmim", fundo:"Ambroxan · Almíscar · Sândalo · Cedro" },
     accent:"#aeb5ba", foto:"assets/p-club-sillage.jpg", desc:"Fresco e gelado, combina uma abertura cítrica vibrante com flores elegantes e um fundo limpo de ambroxan, almíscar e madeiras. Masculino segundo a votação da comunidade." },
@@ -302,7 +302,7 @@ const PERFUMES = [
     accent:"#b7a36c", foto:"assets/p-victoria.jpg", desc:"Um gourmand feminino luminoso que lembra torta de limão com merengue, suavizada por néroli e baunilha. Cremoso, alegre e fácil de usar." },
 
   { nome:"Opulent Dubai", marca:"Lattafa", inspiracao:"manga, cítricos e madeiras", familia:"Cítrico", acorde:"Cítrico", genero:"Masculino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"marcante", preco:179, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:179, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:179, disponivelDecant:true,
     notas:{ topo:"Manga · Toranja · Limão · Gengibre", coracao:"Jasmim · Cedro · Violeta", fundo:"Notas Amadeiradas · Âmbar-gris · Musgo de Carvalho · Benjoim" },
     accent:"#79b8c7", foto:"assets/p-opulent-dubai.jpg", desc:"Manga e cítricos ganham energia com gengibre, flores e uma base amadeirada de âmbar, musgo e benjoim. Masculino vibrante e marcante." },
@@ -404,7 +404,7 @@ const PERFUMES = [
     accent:"#2d6c8c", foto:"assets/p-turathi-electric.jpg", desc:"Fresco com brilho doce: pera e toranja sobre flor de laranjeira. Jovem, sofisticado e fácil de usar." },
 
   { nome:"Vulcan Feu", marca:"French Avenue", inspiracao:"frutado cremoso", familia:"Gourmand", acorde:"Tropical", genero:"Masculino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"potente", disponivel:false, preco:375, tamanho:"100 ml · EDP", selo:"Frutado",
+    ocasiao:"especial", intensidade:"potente", disponivel:true, preco:449, tamanho:"100 ml · EDP", selo:"Frutado",
     precoDecantBase:375, disponivelDecant:true,
     notas:{ topo:"Manga · Limão · Ruibarbo · Gengibre", coracao:"Pimenta Rosa · Jasmim · Praliné", fundo:"Fava Tonka · Cedro · Musgo · Ambargris" },
     accent:"#8a3b1e", foto:"assets/p-vulcan-feu.jpg", desc:"Frutado intenso e cremoso: manga e ruibarbo sobre praliné e fava tonka. Doce, marcante e viciante — extrait de alta projeção." },
@@ -518,7 +518,7 @@ const PERFUMES = [
     accent:"#8b2448", foto:"assets/p-sabah-al-ward.jpg", desc:"Jasmim e flor de laranjeira ganham profundidade com cacau, baunilha e tonka. Feminino, doce e marcante." },
 
   { nome:"Ameerati", marca:"Al Wataniah", inspiracao:"atalcado, almiscarado e verde", familia:"Amadeirado", acorde:"Atalcado", genero:"Feminino", periodo:"Dia",
-    ocasiao:"dia", intensidade:"equilibrado", preco:219, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"dia", intensidade:"equilibrado", preco:239, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:219, disponivelDecant:true,
     notas:{ topo:"Almíscar · Notas Verdes · Cítricos", coracao:"Notas Herbais · Notas Amadeiradas", fundo:"Notas Atalcadas · Notas Especiadas" },
     accent:"#b78945", foto:"assets/p-ameerati.jpg", desc:"Almíscar, notas verdes e cítricos abrem a fragrância, que evolui para nuances herbais e amadeiradas sobre um fundo atalcado e especiado. Feminino fresco e elegante para o dia a dia." },
