@@ -26,7 +26,7 @@ const PERFUMES = [
   { nome:"Shagaf Al Ward", marca:"Al Wataniah", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:259, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-shagaf-al-ward.png", desc:"Shagaf Al Ward, de Al Wataniah, em frasco de 100 ml." },
   { nome:"Shagaf Al Ward Gardenia", marca:"Al Wataniah", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:399, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-shagaf-al-ward-gardenia.png", desc:"Shagaf Al Ward Gardenia, de Al Wataniah, em frasco de 100 ml." },
   { nome:"Club de Nuit Iconic", marca:"Armaf", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:389, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-club-de-nuit-iconic.png", desc:"Club de Nuit Iconic, de Armaf, em frasco de 105 ml." },
-  { nome:"Delilah Viola", marca:"Maison Alhambra", inspiracao:"pera, violeta e baunilha", familia:"Floral", acorde:"Frutado", genero:"Unissex", periodo:"",
+  { nome:"Delilah Viola", marca:"Maison Alhambra", inspiracao:"pera, violeta e baunilha", familia:"Floral", acorde:"Frutado", genero:"Feminino", periodo:"",
     ocasiao:"", intensidade:"", preco:369, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:369, disponivelDecant:true,
     notas:{ topo:"Pera · Mandarina · Bergamota · Pêssego", coracao:"Lilás · Violeta · Lírio-do-vale · Lavanda", fundo:"Almíscar Branco · Creme · Sândalo · Patchouli · Baunilha" },
@@ -632,7 +632,7 @@ function precoComPagamentoHTML(valorPix, disponivel=true, attrs="", produto=null
   return `<div class="card-payment" ${attrs}>${DunaShop.promotionHTML(produto)}
     <span class="card-card-price">${moeda(preco)}</span>
     <span class="card-installment">${DunaShop.INSTALLMENTS}x de ${moeda(DunaShop.installment(preco))} sem juros</span>
-    <span class="card-pix-badge">${DunaShop.PIX_DISCOUNT_PCT}% off no Pix</span>
+    <span class="card-pix-badge">${DunaShop.PIX_DISCOUNT_PCT}% OFF no Pix</span>
   </div>`;
 }
 // nome com marca, para mensagens
@@ -682,7 +682,7 @@ function piramideHTML(p){
 }
 
 function waProduto(p){
-  return waLink(`Olá, Duna! Tenho interesse no ${nomeCompleto(p)} (${p.tamanho}) — ${temPreco(p) ? moeda(precoCartao(p.preco))+` (em até ${DunaShop.INSTALLMENTS}x sem juros ou ${DunaShop.PIX_DISCOUNT_PCT}% off no Pix)` : "valor a combinar"}. Ainda está disponível?`);
+  return waLink(`Olá, Duna! Tenho interesse no ${nomeCompleto(p)} (${p.tamanho}) — ${temPreco(p) ? moeda(precoCartao(p.preco))+` (em até ${DunaShop.INSTALLMENTS}x sem juros ou ${DunaShop.PIX_DISCOUNT_PCT}% OFF no Pix)` : "valor a combinar"}. Ainda está disponível?`);
 }
 // liga os botões fixos de WhatsApp (só os que existirem na página)
 ["waNav","waHero","waBottom","waFloat","waFoot1","waFoot2","waMobile"].forEach(id=>{
@@ -1677,7 +1677,7 @@ function precoItemCarrinho(p){
 }
 function atualizarValoresPagamento(resumo){
   cartInstallmentEl.textContent = `em até ${DunaShop.INSTALLMENTS}x de ${moeda(resumo.parcela)} sem juros`;
-  cartSavingsEl.innerHTML = `<span class="cart-pix-tag">${DunaShop.PIX_DISCOUNT_PCT}% off no Pix</span> Pagando no Pix: <strong>${moeda(resumo.totalPix)}</strong> <small>(você economiza ${moeda(resumo.economiaPix)})</small>`;
+  cartSavingsEl.innerHTML = `<span class="cart-pix-tag">${DunaShop.PIX_DISCOUNT_PCT}% OFF no Pix</span> Pagando no Pix: <strong>${moeda(resumo.totalPix)}</strong> <small>(você economiza ${moeda(resumo.economiaPix)})</small>`;
 }
 
 function msgPedido(){
@@ -1693,7 +1693,7 @@ function msgPedido(){
   const totalLinha = cartTemSemPreco()
     ? "Total: a combinar no atendimento"
     // A 1ª linha precisa ficar exatamente assim: a Central lê "Total estimado no cartão: R$ X" ao colar o pedido.
-    : `Total estimado no cartão: ${moeda(resumo.totalCartao)}\nEm até ${DunaShop.INSTALLMENTS}x de ${moeda(resumo.parcela)} sem juros\nNo Pix, com ${DunaShop.PIX_DISCOUNT_PCT}% off: ${moeda(resumo.totalPix)}`;
+    : `Total estimado no cartão: ${moeda(resumo.totalCartao)}\nEm até ${DunaShop.INSTALLMENTS}x de ${moeda(resumo.parcela)} sem juros\nNo Pix, com ${DunaShop.PIX_DISCOUNT_PCT}% OFF: ${moeda(resumo.totalPix)}`;
   return `Olá, Duna! Quero fazer um pedido:\n\n${linhas.join("\n")}${descontoLinha}\n\n${totalLinha}\n\nPode confirmar a disponibilidade e o frete?${shippingCEP ? "\nCEP de entrega: "+DunaShop.formatCEP(shippingCEP) : ""}\nFrete e prazo a confirmar no atendimento.`;
 }
 

@@ -41,7 +41,7 @@
     const taxa = decantRate(qtdDecants);
     const descontoDecants=Math.round(liquidoDecants*taxa);
     const totalCartao=cents(subtotalCartao-cardPrice(descontoDecants)); // preço exibido, vale em até 3x
-    const totalPix=pixPrice(totalCartao);                               // 5% off no Pix
+    const totalPix=pixPrice(totalCartao);                               // 5% OFF no Pix
     return {outros,liquidoDecants,frascosDecants,qtdDecants,taxa,descontoDecants,
       subtotal:subtotalCartao, outrosPreco, decantsPreco, descontoDecantsPreco:cardPrice(descontoDecants),
       totalCartao, totalPix, economiaPix:cents(totalCartao-totalPix), parcela:installment(totalCartao),

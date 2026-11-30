@@ -2382,3 +2382,22 @@ details.cart-breakdown > div{ margin-top:4px; }
 .cart-head h3{ font-size:1.6rem !important; }
 .cart-head .eyebrow{ font-size:.62rem !important; margin-bottom:2px !important; }
 .cart-body{ padding-left:20px !important; padding-right:20px !important; }
+
+/* ===================== 5% OFF NO PIX EM DESTAQUE (vermelho da marca) ===================== */
+:root{ --pix:#6b3025; --pix-escuro:#521f17; --pix-claro:rgba(107,48,37,.09); }
+.card-pix-badge{
+  margin-top:8px; padding:5px 12px; border-radius:6px;
+  background:var(--pix) !important; color:#fff !important;
+  font:700 .8rem/1.2 var(--sans); letter-spacing:.03em; box-shadow:0 6px 14px -8px rgba(82,31,23,.7);
+}
+.card-pix-badge::before{ display:none; }
+@media(max-width:600px){ .card-pix-badge{ font-size:.74rem; padding:4px 10px; } }
+.cart-pix-note{ background:var(--pix-claro) !important; border:1px solid rgba(107,48,37,.22); font-size:.86rem; }
+.cart-pix-note strong{ color:var(--pix) !important; font-size:1.02rem; }
+.cart-pix-tag{ background:var(--pix) !important; font-size:.72rem; padding:3px 9px; letter-spacing:.03em; text-transform:none; }
+.announce .an-pix b{ color:#fff; background:var(--pix); padding:3px 9px; border-radius:4px; font-weight:700; letter-spacing:.06em; }
+.announce .an-pix em{ font-style:normal; }
+@media(max-width:640px){
+  .announce .an-pix b{ padding:2px 7px; }
+  .announce .an-pix em{ letter-spacing:.02em; }
+}

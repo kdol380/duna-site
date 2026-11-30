@@ -34,7 +34,7 @@ const decants=vm.runInNewContext(decantSource+';DECANTS;', {DunaShop:S,PERFUMES:
 const all=[...perfumes,...skincare,...decants];
 const full=p=>`${p.marca} ${p.nome}`;
 const wa=text=>`https://wa.me/${config.whatsapp}?text=${encodeURIComponent(text)}`;
-const payment=p=>`<div class="card-payment">${S.promotionHTML(p)}<span class="card-card-price">${S.money(S.cardPrice(p.preco))}</span><span class="card-installment">${S.INSTALLMENTS}x de ${S.money(S.installment(S.cardPrice(p.preco)))} sem juros</span><span class="card-pix-badge">${S.PIX_DISCOUNT_PCT}% off no Pix</span></div>`;
+const payment=p=>`<div class="card-payment">${S.promotionHTML(p)}<span class="card-card-price">${S.money(S.cardPrice(p.preco))}</span><span class="card-installment">${S.INSTALLMENTS}x de ${S.money(S.installment(S.cardPrice(p.preco)))} sem juros</span><span class="card-pix-badge">${S.PIX_DISCOUNT_PCT}% OFF no Pix</span></div>`;
 const mini=p=>`<article class="discovery-mini"><a href="${S.productURL(p)}"><img src="${esc(p.foto)}" alt="${esc(full(p))}" loading="lazy"><p class="eyebrow">${esc(p.marca)}</p><h3>${esc(p.nome)}</h3></a>${payment(p)}<a href="${S.productURL(p)}" class="discovery-text-link">Ver produto →</a></article>`;
 await fs.mkdir(path.join(root,'produtos'),{recursive:true});
 const urls=new Set();
