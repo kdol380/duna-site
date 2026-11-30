@@ -789,15 +789,20 @@ if(novGrid){
     .slice(0, 4);
   if(novos.length){
     novGrid.innerHTML = novos.map(p=>`
-      <button type="button" class="nov-card reveal" data-qv="${p.nome}" aria-label="Ver detalhes de ${p.nome}">
+      <div class="nov-card reveal">
         <span class="nov-tag">Novo</span>
-        <span class="nov-thumb">${frascoVisual(p)}</span>
-        ${p.marca ? `<span class="nov-brand">${p.marca}</span>` : ""}
-        <span class="nov-name">${p.nome}</span>
-        ${precoComPagamentoHTML(p.preco,estaDisponivel(p),"",p)}
-      </button>`).join("");
+        <button type="button" class="nov-open" data-qv="${p.nome}" aria-label="Ver detalhes de ${p.nome}">
+          <span class="nov-thumb">${frascoVisual(p)}</span>
+          ${p.marca ? `<span class="nov-brand">${p.marca}</span>` : ""}
+          <span class="nov-name">${p.nome}</span>
+          ${precoComPagamentoHTML(p.preco,estaDisponivel(p),"",p)}
+        </button>
+        ${estaDisponivel(p) ? `<button type="button" class="card-plus nov-plus" data-add="${p.nome}" aria-label="Adicionar ${DunaShop.escape(p.nome)} ao pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>` : ""}
+      </div>`).join("");
     novGrid.querySelectorAll(".reveal").forEach(el=>observeReveal(el));
     novGrid.addEventListener("click", e=>{
+      const add = e.target.closest("[data-add]");
+      if(add){ addToCart(add.dataset.add); marcarAdicionado(add); return; }
       const b = e.target.closest("[data-qv]");
       if(b && typeof openQuickView === "function") openQuickView(b.dataset.qv);
     });
@@ -811,10 +816,17 @@ const ofertasGrid = document.getElementById("ofertasGrid");
 if(ofertasGrid){
   const ofertas = PERFUMES.filter(p=>DunaShop.promotion(p));
   document.getElementById("ofertas").hidden = !ofertas.length;
-  ofertasGrid.innerHTML = ofertas.map(p=>`<a class="nov-card offer-card" href="${DunaShop.productURL(p)}">
-    <span class="nov-thumb">${frascoVisual(p)}</span>
-    <span class="nov-brand">${p.marca}</span><span class="nov-name">${p.nome}</span>
-    ${precoComPagamentoHTML(p.preco,true,"",p)}<span class="offer-link">Ver oferta →</span></a>`).join("");
+  ofertasGrid.innerHTML = ofertas.map(p=>`<div class="nov-card offer-card">
+    <a class="nov-open" href="${DunaShop.productURL(p)}">
+      <span class="nov-thumb">${frascoVisual(p)}</span>
+      <span class="nov-brand">${p.marca}</span><span class="nov-name">${p.nome}</span>
+      ${precoComPagamentoHTML(p.preco,true,"",p)}<span class="offer-link">Ver oferta →</span></a>
+    ${estaDisponivel(p) ? `<button type="button" class="card-plus nov-plus" data-add="${p.nome}" aria-label="Adicionar ${DunaShop.escape(p.nome)} ao pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>` : ""}
+  </div>`).join("");
+  ofertasGrid.addEventListener("click", e=>{
+    const add = e.target.closest("[data-add]");
+    if(add){ e.preventDefault(); addToCart(add.dataset.add); marcarAdicionado(add); }
+  });
 }
 
 /* barra de anúncio: some suavemente quando a página rola */
