@@ -29,7 +29,8 @@ test('lista de preços tem decants e skincare, e as regras de pagamento vêm de 
   const decants=perfumes.filter(p=>p.disponivelDecant===true&&p.precoDecantBase>0&&!/body spray/i.test(p.nome));
   for(const p of decants) assert.ok(linha(S.productURL({...p,decant:true,base:p.nome})),`decant de ${p.nome} fora da lista`);
   assert.ok(lista.includes(`5% OFF no Pix`));
-  assert.ok(lista.includes(S.money(S.BOTTLE_PRICE)));
+  assert.doesNotMatch(lista,/vidrinho[^.<]*R\$/,'o preço do vidrinho não aparece para o cliente (30/11/2026)');
+  assert.match(lista,/vidrinho já está incluído/);
   for(const t of S.DECANT_TIERS) assert.ok(lista.includes(`${Math.round(t.rate*100)}% OFF`));
 });
 

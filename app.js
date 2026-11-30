@@ -908,7 +908,7 @@ const DECANTS = PERFUMES.filter(podeDecant).map(p => {
     selo:"Decant",
     decant:true,
     opcoes,
-    desc:`Decant do ${p.marca ? p.marca + " " : ""}${p.nome} — a mesma fragrância original, fracionada em um vidrinho de decant (borrifador) de 3, 5 ou 10 ml. O vidrinho, de R$ ${DECANT_FRASCO}, já está incluído no total. Não acompanha o frasco original do perfume.`
+    desc:`Decant do ${p.marca ? p.marca + " " : ""}${p.nome} — a mesma fragrância original, fracionada em um vidrinho de decant (borrifador) de 3, 5 ou 10 ml. O vidrinho já está incluído no preço. Não acompanha o frasco original do perfume.`
   };
 });
 
@@ -2118,7 +2118,7 @@ function selecionarDecantQuickView(decant, volume){
     btn.classList.toggle("active", ativo);
     btn.setAttribute("aria-pressed", String(ativo));
   });
-  document.getElementById("qvSize").textContent = `${variante.decantMl} ml · vidrinho de decant (R$ ${DECANT_FRASCO}) incluso`;
+  document.getElementById("qvSize").textContent = `${variante.decantMl} ml · vidrinho de decant incluso`;
   document.getElementById("qvPrice").innerHTML = precoComPagamentoHTML(variante.preco,true,"",variante);
   const qvWa = document.getElementById("qvWa");
   qvWa.href = waProduto(variante);

@@ -95,8 +95,8 @@ test('textos fixos das páginas batem com as regras de shop-core.js',()=>{
   assert.deepEqual(faixas.sort((a,b)=>b.min-a.min),S.DECANT_TIERS,'faixas em catalogo.html diferentes de DECANT_TIERS');
   // mensagens de progresso do carrinho usam os mesmos limites
   for(const {min} of S.DECANT_TIERS) assert.match(source,new RegExp(`qtd<${min}\\b`),`app.js sem limite ${min} nas mensagens de progresso`);
-  // preço do vidrinho escrito no catálogo
-  for(const m of catalogo.matchAll(/vidrinho[^.]*?R\$ ?(\d+)/g)) assert.equal(+m[1],S.BOTTLE_PRICE,'preço do vidrinho em catalogo.html');
+  // o cliente não vê o preço do vidrinho, só que ele vem incluso
+  assert.doesNotMatch(catalogo,/vidrinho[^.]*?R\$/,'o preço do vidrinho não aparece para o cliente (decisão de 30/11/2026)');
   // quantidade de skincare
   const cards=(skincare.match(/class="skin-card/g)||[]).length;
   assert.match(skincare,new RegExp(`>${cards} produtos de skincare<`),'contagem em skincare.html');

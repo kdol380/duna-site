@@ -29,7 +29,7 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 - Manter o hero original da página inicial. Três redesenhos foram recusados.
 - Sem depoimentos/avaliações no site até existirem clientes reais.
 - Barra inferior no celular: Perfumes, Decants, Skincare, Buscar, Pedido. A aba da página atual fica marcada.
-- Nos decants, o termo é “vidrinho de decant” (não “frasco incluso”, que confunde com o frasco do perfume).
+- Nos decants, o termo é “vidrinho de decant” (não “frasco incluso”, que confunde com o frasco do perfume). Não mostrar ao cliente o preço do vidrinho (decisão de 30/11/2026): só dizer que ele vem incluso e que não é o frasco original.
 - Logo do cabeçalho: `assets/logo-assinatura.png` (assinatura horizontal oficial); não esticar.
 - Botão flutuante de WhatsApp no celular.
 - Preço único (29/11/2026): um preço em até 3x sem juros + selo “5% off no Pix”; sem escolha Pix/cartão no carrinho. Ver `docs/sincronizacao-central.md`.
