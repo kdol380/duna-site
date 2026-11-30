@@ -915,7 +915,7 @@ const DECANTS = PERFUMES.filter(podeDecant).map(p => {
 const DECANT_VARIANTS = DECANTS.flatMap(d=>d.opcoes.map(opcao=>({
   ...d,
   nome:`${d.base} · Decant ${opcao.ml}ml`,
-  tamanho:`${opcao.ml} ml · vidrinho de decant incluso`,
+  tamanho:`${opcao.ml} ml`,
   preco:opcao.preco,
   precoAnterior:opcao.precoAnterior, precoPromocional:opcao.precoPromocional,
   precoLiquido:opcao.precoLiquido,
@@ -1187,14 +1187,13 @@ function cardHTML(p,i){
     </div>
     ${p.marca ? `<p class="card-brand">${p.marca}</p>` : ""}
     <h3 class="card-name"><a href="${DunaShop.productURL(p)}">${p.decant?p.base:p.nome}</a></h3>
-    <p class="card-fam">${p.decant?"Perfume original em vidrinho de decant":p.inspiracao}</p>
+    <p class="card-fam">${p.decant?"O perfume original, em decant":p.inspiracao}</p>
     <button type="button" class="card-hint" data-quick="${p.nome}">Ver detalhes</button>
     ${seletorDecantHTML(p)}
     <div class="card-foot">
       <div class="card-meta">
         <span class="card-size" ${p.decant?"data-decant-unit":""}>${p.decant?`R$ ${dinheiroDecimal(opcaoDecantPadrao.precoMl)} por ml`:p.tamanho}</span>
         ${precoComPagamentoHTML(p.decant?opcaoDecantPadrao.preco:p.preco, disponivel, p.decant?'data-decant-total=""':"", p)}
-        ${p.decant?`<span class="decant-bottle-note">inclui o vidrinho de decant (R$ ${DECANT_FRASCO})</span>`:""}
       </div>
       ${disponivel ? `<button class="card-wa" ${p.decant?`data-add-decant="${p.base}" data-volume="${opcaoDecantPadrao.ml}"`:`data-add="${p.nome}"`}>
         <svg class="ic-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
@@ -1748,7 +1747,7 @@ function renderCart(){
     <div class="cart-deal-levels"><span>3 = 5%</span><span>5 = 10%</span><span>10 = 15%</span></div>`;
     const linhasResumo = [];
     if(resumo.outrosPreco) linhasResumo.push(`<div><span>Outros produtos</span><strong>${moeda(resumo.outrosPreco)}</strong></div>`);
-    linhasResumo.push(`<div><span>${resumo.qtdDecants} ${resumo.qtdDecants===1?"decant":"decants"} · vidrinho incluso</span><strong>${moeda(resumo.decantsPreco)}</strong></div>`);
+    linhasResumo.push(`<div><span>${resumo.qtdDecants} ${resumo.qtdDecants===1?"decant":"decants"}</span><strong>${moeda(resumo.decantsPreco)}</strong></div>`);
     if(resumo.descontoDecants) linhasResumo.push(`<div class="is-discount"><span>Desconto do kit · ${pct}% na fragrância</span><strong>− ${moeda(resumo.descontoDecantsPreco)}</strong></div>`);
     cartBreakdownEl.hidden = false;
     const aberto = cartBreakdownEl.open;
