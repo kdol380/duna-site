@@ -386,7 +386,7 @@ const PERFUMES = [
     accent:"#d7b78d", foto:"assets/p-hawas-for-her.jpg", desc:"Romã, maçã e toranja abrem um floral feminino luminoso, com íris, jasmim e um fundo de praliné, patchouli e vetiver." },
 
   { nome:"Odyssey Homme White Edition", marca:"Armaf", inspiracao:"aromático fresco-doce", familia:"Amadeirado", acorde:"Amadeirado", genero:"Masculino", periodo:"Versátil",
-    ocasiao:"trabalho", intensidade:"equilibrado", preco:270, tamanho:"100 ml · EDP", selo:"Versátil",
+    ocasiao:"trabalho", intensidade:"equilibrado", disponivel:false, preco:270, tamanho:"100 ml · EDP", selo:"Versátil",
     precoDecantBase:270, disponivelDecant:true,
     notas:{ topo:"Pimenta Rosa · Cardamomo · Hortelã", coracao:"Sálvia · Notas Aquáticas · Abacaxi", fundo:"Baunilha · Âmbar · Cedro" },
     accent:"#7a8a93", foto:"assets/p-odyssey-white.jpg", desc:"Fresco e doce na medida: especiarias suaves sobre baunilha e madeiras âmbar. Aromático moderno que veste bem em qualquer estação." },
