@@ -53,6 +53,7 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 | Catálogo de perfumes | `catalogo.html` | Os cards são gerados a partir de `PERFUMES` |
 | Aparência e responsividade | `styles.css` | Preserve desktop e celular |
 | Feed do catálogo Meta | `catalogo-meta.csv` | Gerado pelo script `scripts/gerar-catalogo-meta.mjs` |
+| Feed do Google Shopping | `google-merchant.xml` | Gerado pelo mesmo `scripts/gerar-catalogo-meta.mjs`. Passo a passo em `docs/google-merchant.md` |
 | Lista de preços (página `/lista`) | `lista.html`, `lista.css`, `lista.js` | `lista.html` é gerado por `scripts/gerar-lista-precos.mjs` (chamado por `gerar-paginas-produtos.mjs`). Não editar à mão |
 | Lista de preços em PDF | `duna-lista-de-precos.pdf` | Gerado por `scripts/gerar-lista-pdf.mjs` a partir de `lista.html`, com o Chrome instalado. Na `main`, o workflow `atualizar-pdf-lista.yml` refaz o PDF minutos depois de qualquer mudança em `lista.html` (e a sincronização da Central também) |
 | Publicação | Cloudflare | Site estático publicado a partir da branch `main`; URLs sem `.html` |
@@ -73,7 +74,8 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 - A foto deve existir em `assets/` e ser referenciada, por exemplo `foto:"assets/p-produto.webp"`.
 - Ao adicionar um perfume, exija: nome, marca, preço, tamanho, disponibilidade e foto. Não crie os demais dados comerciais ou olfativos sem confirmação.
 - Preserve a sintaxe e todos os campos usados por filtros, busca, quiz, carrinho e WhatsApp.
-- Depois de qualquer mudança em produtos, preços, estoque, imagens ou skincare, execute `scripts/gerar-catalogo-meta.mjs` e inclua o `catalogo-meta.csv` atualizado no mesmo commit.
+- Depois de qualquer mudança em produtos, preços, estoque, imagens ou skincare, execute `scripts/gerar-catalogo-meta.mjs` e inclua o `catalogo-meta.csv` e o `google-merchant.xml` atualizados no mesmo commit.
+- Fotos novas: salvar em WebP (ou JPG) com no máximo 1000 px no lado maior. PNG grande deixa o site lento no celular. Os PNG antigos ficam na pasta porque a Central e anúncios antigos podem apontar para eles.
 
 ## Regras de skincare
 
