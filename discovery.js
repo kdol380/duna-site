@@ -140,13 +140,33 @@
       const actions=productPage.querySelector('[data-product-controls]');actions.innerHTML=controls(p);
       let selected=p;
       const purchase=productPage.querySelector('[data-product-add]'),price=productPage.querySelector('[data-product-price]'),direct=productPage.querySelector('[data-product-wa]');
-      function updateProduct(){if(price)price.innerHTML=precoComPagamentoHTML(selected.preco,estaDisponivel(selected),"",selected);if(direct)direct.href=estaDisponivel(selected)?waProduto(selected):waAvisoEstoque(nomeCompleto(selected));}
+      function updateProduct(){if(price)price.innerHTML=precoComPagamentoHTML(selected.preco,estaDisponivel(selected),"",selected);if(direct)direct.href=estaDisponivel(selected)?waProduto(selected):waAvisoEstoque(nomeCompleto(selected));syncSticky();}
       if(p.decant){
         selected=decantPorBaseEVolume.get(`${p.base}|3`);
         productPage.querySelector('[data-product-volumes]').innerHTML=seletorDecantHTML(p,'page');
         productPage.addEventListener('click',e=>{const b=e.target.closest('[data-decant-volume]');if(!b)return;selected=decantPorBaseEVolume.get(`${p.base}|${b.dataset.decantVolume}`);productPage.querySelectorAll('[data-decant-volume]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});updateProduct();});
       }
       if(purchase){purchase.hidden=false;purchase.disabled=!estaDisponivel(p);purchase.addEventListener('click',()=>{addToCart(selected.nome);abrirCart();});}
+      // Barra de compra fixa (celular): aparece quando o botão principal sai da tela.
+      const buyBox=productPage.querySelector('.product-buy');
+      const sticky=document.createElement('div');
+      sticky.className='product-sticky';sticky.setAttribute('aria-hidden','true');
+      sticky.innerHTML=`<div class="ps-info"><b>${esc(p.decant?p.base:p.nome)}</b><span class="ps-price"></span></div><button type="button" class="ps-add" tabindex="-1"></button>`;
+      document.body.appendChild(sticky);
+      const stickyBtn=sticky.querySelector('.ps-add');
+      function syncSticky(){
+        const ok=estaDisponivel(selected),preco=S.cardPrice(selected.preco);
+        sticky.querySelector('.ps-price').innerHTML=ok?`${moeda(preco)} <em>${S.PIX_DISCOUNT_PCT}% OFF no Pix</em>`:'Esgotado';
+        stickyBtn.textContent=!ok?'Avise-me':(p.decant&&selected.decantMl?`Adicionar ${selected.decantMl} ml`:'Adicionar');
+      }
+      stickyBtn.addEventListener('click',()=>{if(estaDisponivel(selected)&&purchase&&!purchase.hidden)purchase.click();else if(direct)window.open(direct.href,'_blank','noopener');});
+      if(buyBox&&'IntersectionObserver' in window){
+        new IntersectionObserver(([entry])=>{
+          const show=!entry.isIntersecting&&entry.boundingClientRect.top<0;
+          sticky.classList.toggle('is-on',show);sticky.setAttribute('aria-hidden',String(!show));
+          document.body.classList.toggle('has-product-sticky',show);
+        }).observe(buyBox);
+      }
       productPage.querySelector('[data-copy-product]')?.addEventListener('click',async()=>{const url=new URL(S.productURL(p),document.baseURI).href;try{await navigator.clipboard.writeText(url);announce('Link do produto copiado.');}catch{const field=productPage.querySelector('[data-share-url]');field.hidden=false;field.value=url;field.focus();field.select();}});
       updateProduct();
     }

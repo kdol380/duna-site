@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="styles.css?v=94a16b8cea" />
+<link rel="stylesheet" href="styles.css?v=2cf6938ce5" />
 <link rel="stylesheet" href="discovery.css?v=21b6904926" />
 <!-- Meta Pixel Code (não carrega se a pessoa recusou os cookies; ver consentimento.js) -->
 <script>
@@ -162,17 +162,19 @@ fbq('track', 'PageView');
 </section>
 
 <!-- ===================== ATALHOS ===================== -->
-<nav class="atalhos" aria-label="Atalhos do catálogo">
+<nav class="atalhos atalhos-foto" aria-label="Categorias">
   <div class="wrap">
     <div class="atalhos-row">
-      <a href="catalogo.html?genero=Masculino">Masculino</a>
-      <a href="catalogo.html?genero=Feminino">Feminino</a>
-      <a href="catalogo.html?genero=Unissex">Unissex</a>
-      <a href="catalogo.html?tipo=decants">Decants</a>
-      <a href="catalogo.html?ate=250">Até R$ 250</a>
-      <a href="skincare.html">Skincare</a>
-      <a href="lista.html">Lista de preços</a>
+      <a href="catalogo.html?colecao=arabes"><span class="at-foto"><img src="assets/p-atheeri.webp" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Árabes</span></a>
+      <a href="catalogo.html?tipo=decants"><span class="at-foto"><img src="assets/ui/frasco-decant-fechado.png" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Decants</span></a>
+      <a href="catalogo.html?genero=Feminino"><span class="at-foto"><img src="assets/p-hawas-for-her.jpg" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Feminino</span></a>
+      <a href="catalogo.html?genero=Masculino"><span class="at-foto"><img src="assets/p-hawas-for-him.webp" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Masculino</span></a>
+      <a href="catalogo.html?colecao=nicho"><span class="at-foto"><img src="assets/col-nicho.webp" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Nicho</span></a>
+      <a href="catalogo.html?colecao=designer"><span class="at-foto"><img src="assets/col-designer.webp" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Designer</span></a>
+      <a href="catalogo.html?ate=250"><span class="at-foto"><img src="assets/dunes-bg.png" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Até R$ 250</span></a>
+      <a href="skincare.html"><span class="at-foto"><img src="assets/s-dr-althea-345-relief-cream.jpg" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Skincare</span></a>
     </div>
+    <p class="atalhos-extra"><a href="catalogo.html?genero=Unissex">Unissex</a> · <a href="lista.html">Lista de preços</a></p>
   </div>
 </nav>
 
@@ -249,23 +251,6 @@ fbq('track', 'PageView');
           <h3>Designer</h3>
           <span class="col-cta"><span class="col-count" data-count="designer"></span><i class="col-arrow" aria-hidden="true">→</i></span>
         </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== ENCOMENDAS ESPECIAIS ===================== -->
-<section class="special-order" aria-labelledby="specialOrderTitle">
-  <div class="wrap">
-    <div class="special-order-card reveal">
-      <div class="special-order-copy">
-        <p class="eyebrow">Não encontrou no estoque?</p>
-        <h2>A gente encomenda para você.</h2>
-        <p>Encomendamos perfumes de grife, árabes e de nicho — inclusive aquela marca ou fragrância que você já usa. Conte para a Duna o que procura e receba uma cotação personalizada.</p>
-      </div>
-      <a href="#" class="btn btn-gold special-order-btn" id="waSpecial" target="_blank" rel="noopener">
-        Cotar minha encomenda
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
   </div>
@@ -387,6 +372,23 @@ fbq('track', 'PageView');
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Voltar
       </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ENCOMENDAS ESPECIAIS ===================== -->
+<section class="special-order" aria-labelledby="specialOrderTitle">
+  <div class="wrap">
+    <div class="special-order-card reveal">
+      <div class="special-order-copy">
+        <p class="eyebrow">Não encontrou no estoque?</p>
+        <h2>A gente encomenda para você.</h2>
+        <p>Encomendamos perfumes de grife, árabes e de nicho — inclusive aquela marca ou fragrância que você já usa. Conte para a Duna o que procura e receba uma cotação personalizada.</p>
+      </div>
+      <a href="#" class="btn btn-gold special-order-btn" id="waSpecial" target="_blank" rel="noopener">
+        Cotar minha encomenda
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
   </div>
 </section>
@@ -522,7 +524,7 @@ fbq('track', 'PageView');
 <script defer src="consentimento.js?v=8df215de4c"></script>
 <script defer src="shop-core.js?v=99c766da29"></script>
 <script defer src="skincare-data.js?v=b455ab543a"></script>
-<script defer src="app.js?v=2aba2a043b"></script>
-<script defer src="discovery.js?v=7a5db257e8"></script>
+<script defer src="app.js?v=d42447408e"></script>
+<script defer src="discovery.js?v=388f4d5c29"></script>
 </body>
 </html>

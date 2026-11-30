@@ -2401,3 +2401,95 @@ details.cart-breakdown > div{ margin-top:4px; }
   .announce .an-pix b{ padding:2px 7px; }
   .announce .an-pix em{ letter-spacing:.02em; }
 }
+
+/* =====================================================================
+   REDESIGN · COMPRA RÁPIDA (30/11/2026)
+   Card com "+" na foto, categorias com foto, busca à vista no topo do
+   celular e barra de compra fixa na página de produto.
+   ===================================================================== */
+/* "+" sobre a foto: só no celular (no computador o card tem o botão "Adicionar") */
+.card-plus{ display:none; }
+@media (max-width:760px){
+  .card .bottle-stage{ height:150px !important; margin-bottom:8px !important; }
+  .card-plus{ position:absolute; z-index:5; right:8px; bottom:8px; width:40px; height:40px; border-radius:50%;
+    display:grid; place-items:center; background:var(--acao); color:#fff; border:0;
+    box-shadow:0 6px 16px rgba(22,20,16,.22); transition:transform .2s var(--ease), background .2s; }
+  .card-plus svg{ width:18px; height:18px; }
+  .card-plus:active{ transform:scale(.92); }
+  .card-plus.added{ background:var(--ouro); }
+  .card-plus.added svg{ display:none; }
+  .card-plus.added::after{ content:"✓"; font:700 1.05rem/1 var(--sans); }
+  .bottle-stage .discovery-actions.card-fav{ top:8px !important; bottom:auto !important; right:8px !important; }
+  .card-foot .card-wa:not(.card-notify){ display:none !important; }
+  .card-foot{ padding-top:4px !important; gap:6px !important; }
+  .card-meta{ min-height:0 !important; }
+  .card .card-name{ font-size:1.06rem !important; line-height:1.15; min-height:0 !important; margin:2px 0 0 !important;
+    display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+  .card .card-brand{ font-size:.68rem !important; margin:0 !important; }
+  .card .card-size{ font-size:.68rem !important; }
+  .card .card-payment{ margin-top:2px !important; gap:2px; }
+  .card .card-payment .card-card-price{ font-size:1.18rem !important; }
+  .card .card-payment .card-installment{ margin-top:0 !important; font-size:.68rem !important; }
+  .card .card-pix-badge{ font-size:.66rem !important; padding:3px 8px !important; margin-top:3px; }
+  .card .card-notify{ min-height:34px !important; padding:6px 8px !important; font-size:.7rem !important; }
+  .grid{ grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+  .grid .card{ min-height:0 !important; padding:7px 7px 10px !important; border-radius:12px; }
+  /* home: os "caminhos" repetem as categorias com foto; no celular ficam só as fotos do topo */
+  #colecoes{ display:none; }
+}
+
+/* Categorias com foto (home) */
+.atalhos-foto{ padding:18px 0 12px; }
+.atalhos-foto .atalhos-row{ gap:14px; }
+.atalhos-foto .atalhos-row a{ display:flex; flex-direction:column; align-items:center; gap:7px; width:76px; padding:0; border:0;
+  border-radius:0; background:none; font:500 .78rem/1.2 var(--sans); color:var(--grafite); text-align:center; }
+.atalhos-foto .atalhos-row a:hover{ background:none; }
+.at-foto{ width:68px; height:68px; border-radius:50%; overflow:hidden; display:block; background:#fff;
+  border:1px solid var(--areia); box-shadow:0 0 0 3px var(--branco-q), 0 0 0 4px rgba(176,138,60,.35); transition:box-shadow .25s; }
+.atalhos-foto .atalhos-row a:hover .at-foto{ box-shadow:0 0 0 3px var(--branco-q), 0 0 0 5px var(--ouro); }
+.at-foto img{ width:100%; height:100%; object-fit:cover; }
+.atalhos-extra{ margin-top:10px; text-align:center; font:400 .8rem/1.4 var(--sans); color:var(--grafite-60); }
+.atalhos-extra a{ color:var(--ouro-fundo); text-decoration:underline; text-underline-offset:3px; }
+@media (min-width:861px){ .atalhos-foto .atalhos-row a{ width:92px; } .at-foto{ width:80px; height:80px; } }
+
+/* Busca sempre à vista no topo (celular) */
+.nav-searchpill{ display:none; }
+@media (max-width:860px){
+  body.has-searchpill header.nav{ flex-wrap:wrap; row-gap:8px; }
+  body.has-searchpill .nav-search{ display:none; }
+  body.has-searchpill .nav-burger{ margin-left:auto; }
+  .nav-searchpill{ order:10; flex:1 0 100%; display:flex; align-items:center; gap:9px; height:40px; padding:0 14px;
+    border-radius:999px; border:1px solid rgba(246,240,225,.28); background:rgba(246,240,225,.12);
+    color:var(--creme-70); font:400 .88rem/1 var(--sans); text-align:left; }
+  .nav-searchpill svg{ width:17px; height:17px; flex:none; }
+  header.nav.scrolled .nav-searchpill, body.page-light .nav-searchpill, body.product-page .nav-searchpill{
+    background:#fff; border-color:var(--areia); color:var(--grafite-60); }
+  body.has-searchpill .hero{ padding-top:160px; }
+  body.has-searchpill .product-page-main{ padding-top:146px; }
+}
+
+/* Página de produto: convite para o decant e notas em etiquetas */
+.product-decant-invite{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin:4px 0 16px;
+  padding:12px 16px; border:1px dashed rgba(176,138,60,.55); border-radius:12px; background:#fbf6ea; color:var(--grafite); text-decoration:none; }
+.product-decant-invite small{ display:block; font:400 .8rem/1.3 var(--sans); color:var(--grafite-60); }
+.product-decant-invite b{ display:block; font:600 .95rem/1.3 var(--sans); }
+.product-decant-invite em{ flex:none; font:600 .82rem/1 var(--sans); font-style:normal; color:var(--ouro-fundo); }
+.note-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.note-chip{ padding:4px 10px; border-radius:999px; background:#fff; border:1px solid var(--areia); font:400 .82rem/1.3 var(--sans); }
+
+/* Barra de compra fixa (celular) */
+.product-sticky{ display:none; }
+@media (max-width:760px){
+  .product-sticky{ position:fixed; left:10px; right:10px; z-index:880; bottom:calc(66px + env(safe-area-inset-bottom));
+    display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; border-radius:14px;
+    background:rgba(255,254,251,.97); border:1px solid var(--areia); box-shadow:0 10px 30px rgba(22,20,16,.18);
+    transform:translateY(140%); opacity:0; pointer-events:none; transition:transform .3s var(--ease), opacity .3s; }
+  .product-sticky.is-on{ transform:none; opacity:1; pointer-events:auto; }
+  .ps-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .ps-info b{ font:600 .86rem/1.2 var(--sans); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ps-price{ font:700 .95rem/1.2 var(--sans); color:var(--ouro-fundo); }
+  .ps-price em{ font-style:normal; margin-left:4px; padding:2px 6px; border-radius:6px; background:var(--pix); color:#fff; font:700 .64rem/1 var(--sans); vertical-align:2px; }
+  .ps-add{ flex:none; height:42px; padding:0 18px; border-radius:10px; border:0; background:var(--acao); color:#fff;
+    font:600 .82rem/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; }
+  body.has-product-sticky .wa-float{ transform:translateY(-70px); }
+}
