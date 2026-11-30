@@ -1534,9 +1534,14 @@ function chaveCarrinhoDoCard(card){
   return card.querySelector("[data-add]")?.dataset.add || null;
 }
 function syncCardsComCarrinho(){
-  if(!grid) return;
   let itens;
   try{ itens = cart; }catch(e){ return; }   // primeira pintura do grid acontece antes do carrinho carregar
+  document.querySelectorAll(".skin-card[data-skin-nome]").forEach(card=>{
+    const n = itens[card.dataset.skinNome] || 0;
+    card.classList.toggle("in-cart", n>0);
+    card.querySelectorAll("[data-card-qty]").forEach(q=>{ q.hidden = n===0; q.querySelector("[data-card-n]").textContent = n; });
+  });
+  if(!grid) return;
   grid.querySelectorAll(".card[data-nome]").forEach(card=>{
     const nome = chaveCarrinhoDoCard(card), n = (nome && itens[nome]) || 0;
     card.classList.toggle("in-cart", n>0);
@@ -1659,6 +1664,25 @@ document.querySelectorAll(".skin-card").forEach(card=>{
   porNome[produto.nome] = produto;
 });
 if(document.querySelector(".skin-card")) salvarProdutosExtras();
+
+// Skincare com as mesmas funções dos perfumes: "+" na foto (celular), card verde com "Adicionado" e − quantidade +
+document.querySelectorAll(".skin-card").forEach(card=>{
+  const produto = produtoSkincareDoCard(card);
+  const add = card.querySelector("[data-skin-add]");
+  if(!produto || !add || !produto.disponivel) return;
+  card.dataset.skinNome = produto.nome;
+  const foto = card.querySelector(".skin-photo");
+  if(foto) foto.insertAdjacentHTML("beforeend", `<button type="button" class="card-plus" data-skin-plus aria-label="Adicionar ${DunaShop.escape(produto.nome)} ao pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button><div class="card-qty card-qty-foto" data-card-qty hidden><button type="button" data-card-dec aria-label="Tirar um do pedido">−</button><span data-card-n aria-live="polite">1</span><button type="button" data-card-inc aria-label="Mais um no pedido">+</button></div><span class="card-added-tag" aria-hidden="true">✓ Adicionado</span>`);
+  add.insertAdjacentHTML("afterend", `<div class="card-qty card-qty-foot" data-card-qty hidden><button type="button" data-card-dec aria-label="Tirar um do pedido">−</button><span data-card-n aria-live="polite">1</span><button type="button" data-card-inc aria-label="Mais um no pedido">+</button></div>`);
+  card.addEventListener("click", e=>{
+    const plus = e.target.closest("[data-skin-plus]");
+    const qty = e.target.closest("[data-card-inc], [data-card-dec]");
+    if(!plus && !qty) return;
+    e.preventDefault(); e.stopPropagation();
+    if(plus){ addToCart(produto.nome); return; }
+    setQty(produto.nome, qty.hasAttribute("data-card-inc") ? 1 : -1);
+  }, true);
+});
 
 let cart = {};
 try{ cart = JSON.parse(localStorage.getItem("duna_cart")||"{}"); }catch(e){ cart={}; }

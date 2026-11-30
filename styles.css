@@ -2588,3 +2588,28 @@ details.cart-breakdown > div{ margin-top:4px; }
   #ofertas .section-head, #novidades .section-head{ margin-bottom:12px !important; flex-direction:row !important; align-items:baseline; justify-content:space-between; }
   #ofertas .section-head h2, #novidades .section-head h2{ font-size:1.9rem; }
 }
+
+/* =====================================================================
+   SKINCARE COM AS MESMAS FUNÇÕES DOS PERFUMES (30/11/2026)
+   ===================================================================== */
+.skin-add{ background:var(--acao) !important; border-color:var(--acao) !important; color:#fff !important; }
+.skin-card.in-cart{ background:#CFE7DB !important; border-color:var(--acao) !important;
+  box-shadow:0 0 0 2px var(--acao), 0 10px 24px rgba(31,92,74,.18) !important; transition:background .3s, box-shadow .3s; }
+.skin-card.in-cart .card-plus, .skin-card.in-cart .skin-add{ display:none !important; }
+.skin-card.in-cart .card-added-tag{ display:inline-flex; position:absolute; z-index:5; top:8px; left:8px; align-items:center;
+  padding:4px 9px; border-radius:999px; background:var(--acao); color:#fff; font:600 .7rem/1 var(--sans); box-shadow:0 4px 10px rgba(31,92,74,.25); }
+.skin-card .card-qty-foot:not([hidden]){ margin-top:10px; }
+@media (max-width:760px){
+  .skin-card .skin-add{ display:none !important; }
+  .skin-card .skin-photo .discovery-actions.card-fav{ top:8px !important; bottom:auto !important; right:8px !important; left:auto !important; }
+  .skin-card .card-plus{ right:8px; bottom:8px; }
+  .skin-card h3{ font-size:1.06rem !important; line-height:1.15; min-height:0 !important; margin:2px 0 0 !important; }
+  .skin-card .skin-brand{ font-size:.68rem !important; margin:6px 0 0 !important; }
+  .skin-card > p:not(.skin-brand){ font-size:.72rem !important; line-height:1.3; margin:4px 0 0 !important; min-height:0 !important; }
+  .skin-card .skin-payment{ margin-top:4px !important; }
+  .skin-card .skin-payment .card-card-price{ font-size:1.18rem !important; }
+  .skin-card .card-installment{ font-size:.68rem !important; margin-top:0 !important; }
+  .skin-card .card-pix-badge{ font-size:.66rem !important; padding:3px 8px !important; margin-top:3px; }
+  .skin-card .skin-details-actions{ margin-top:8px !important; font-size:.72rem; }
+  .skin-card.in-cart .card-added-tag{ font-size:.66rem; padding:4px 8px; }
+}
