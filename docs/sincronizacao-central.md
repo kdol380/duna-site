@@ -51,7 +51,18 @@ node --test tests/*.test.cjs
 
 A consulta v2 inclui os nove produtos novos. A v1 permanece com a lista anterior, permitindo preparar a v2 sem interromper o site publicado antes deste lote. O formato de resposta segue version: 1.
 
-## Regra de preços aprovada em 19/11/2026
+## Preço único — aprovado em 29/11/2026 (substitui a regra de 19/11)
+
+- A Central continua guardando o valor à vista (base Pix). A importação não muda.
+- O site mostra **um preço só**: `round(base ÷ 0,95)`, ao real mais próximo. Esse preço vale em **até 3x sem juros** (parcela = preço ÷ 3, em centavos).
+- No Pix o cliente ganha **5% off sobre o preço exibido**: `Pix = preço × 0,95`, em centavos. Ex.: base R$ 389 → preço R$ 409 → Pix R$ 388,55.
+- Diferença para a base da Central: no máximo ±R$ 0,48 por unidade, efeito do arredondamento do preço exibido.
+- O carrinho não tem mais escolha Pix/cartão: mostra o total (3x sem juros) e, abaixo, o valor no Pix com 5% off. A mensagem do WhatsApp leva os dois.
+- Decants: o preço de cada volumetria (com o vidrinho) passa pela mesma regra; o desconto de kit é convertido uma vez (`cardPrice(desconto)`).
+- O filtro de orçamento compara com o preço exibido.
+- Fonte única: `shop-core.js` (`PIX_DISCOUNT_PCT`, `INSTALLMENTS`, `cardPrice`, `pixPrice`, `installment`).
+
+## Regra de preços aprovada em 19/11/2026 (substituída em 29/11/2026)
 
 O preço de venda da Central continua sendo a base no Pix, sem taxa aplicada na importação. O preço padrão do site é `round(base * 1.05)`, arredondado ao real mais próximo por autorização do proprietário. Abaixo do preço aparece apenas “Desconto no Pix”, sem percentual prometido. A regra vale para perfumes, skincare e o total de cada volumetria de decant, incluindo o vidrinho, uma única vez. Os reajustes anteriores já incorporados à base dos decants são preservados.
 

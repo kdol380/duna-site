@@ -2187,3 +2187,198 @@ header.nav.scrolled .nav-logo .nav-lockup, body.page-light .nav-logo .nav-lockup
 .card-payment .card-pix-price span{font:600 .65rem/1.3 var(--sans);letter-spacing:0}
 .hero-pix{color:var(--ouro-claro,#e6cc8e);font-weight:700;margin:0 0 18px}
 @media(max-width:600px){.catalog-page .card-payment .card-card-price,.skin-payment .card-card-price{font-size:1.35rem}.card-card-price small{display:block}}
+
+/* ===================== PREÇO ÚNICO (29/11/2026) =====================
+   Um preço só, válido em até 3x sem juros; selo "5% off no Pix" logo abaixo. */
+.card-payment .card-installment,
+.catalog-page .card-payment .card-installment,
+.skin-payment .card-payment .card-installment{
+  display:block; margin-top:3px; color:var(--grafite-60);
+  font:500 .78rem/1.3 var(--sans); letter-spacing:0; text-transform:none;
+}
+.card-pix-badge{
+  display:inline-flex; align-items:center; gap:5px; margin-top:7px; padding:3px 10px;
+  border-radius:999px; background:rgba(63,107,74,.10); color:#2f5a3a;
+  font:600 .72rem/1.3 var(--sans); letter-spacing:.02em; white-space:nowrap;
+}
+.card-pix-badge::before{ content:""; width:6px; height:6px; border-radius:50%; background:#3f8a55; }
+.skin-payment .card-pix-badge{ align-self:flex-start; }
+@media(max-width:600px){
+  .catalog-page .card-payment .card-installment{ font-size:.72rem; }
+  .card-pix-badge{ font-size:.68rem; padding:3px 8px; }
+}
+.cart-total{ margin-bottom:2px; }
+.cart-installment{ margin:0 0 10px; text-align:right; color:var(--grafite-60); font:500 .85rem/1.3 var(--sans); }
+.cart-pix-note{
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; margin:0 0 14px; padding:10px 12px;
+  border-radius:12px; background:rgba(63,107,74,.08); color:var(--grafite); font:500 .85rem/1.35 var(--sans);
+}
+.cart-pix-note strong{ font-weight:700; color:#2f5a3a; }
+.cart-pix-note small{ color:var(--grafite-60); font-size:.78rem; }
+.cart-pix-tag{
+  padding:2px 8px; border-radius:999px; background:#2f5a3a; color:#fff;
+  font:600 .68rem/1.4 var(--sans); letter-spacing:.04em; text-transform:uppercase;
+}
+.cart-pix-note[hidden], .cart-installment[hidden]{ display:none; }
+
+/* ===================== QUIZ · CHEIROS (múltipla escolha) ===================== */
+.quiz-opts-notes{ grid-template-columns:repeat(4,1fr); gap:10px; }
+.quiz-opts-notes .quiz-opt{ position:relative; padding-right:30px; }
+.quiz-opts-notes .quiz-opt::after{
+  content:""; position:absolute; top:12px; right:12px; width:16px; height:16px; border-radius:50%;
+  border:1.5px solid var(--linha-ouro); background:var(--branco-puro);
+}
+.quiz-opts-notes .quiz-opt[aria-pressed="true"]{ border-color:var(--ouro); background:#FBF3DF; box-shadow:0 0 0 1px var(--ouro) inset; }
+.quiz-opts-notes .quiz-opt[aria-pressed="true"]::after{ background:var(--ouro); border-color:var(--ouro); box-shadow:0 0 0 3px #FBF3DF inset; }
+.quiz-opts-notes .quiz-opt:disabled{ opacity:.45; cursor:not-allowed; transform:none; box-shadow:none; }
+.quiz-multi-foot{ display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:18px; }
+.quiz-multi-count{ font:500 .85rem var(--sans); color:var(--grafite-60); }
+.quiz-next:disabled{ opacity:.45; cursor:not-allowed; }
+@media(max-width:900px){ .quiz-opts-notes{ grid-template-columns:repeat(2,1fr); } }
+@media(max-width:420px){ .quiz-opts-notes .quiz-opt span{ font-size:.72rem; } }
+
+/* ===================== FAMÍLIAS OLFATIVAS + SUGESTÕES DE BUSCA ===================== */
+.fam-bar{ margin:18px 0 6px; }
+.fam-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.fam-title{ font:600 .72rem/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--ouro-fundo); }
+.fam-clear{ border:0; background:none; color:var(--grafite-60); font:500 .82rem var(--sans); text-decoration:underline; cursor:pointer; }
+.fam-row{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+.fam-chip{
+  display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-height:58px; padding:10px 14px;
+  border:1px solid var(--areia); border-radius:14px; background:var(--branco-puro); color:var(--grafite);
+  text-align:left; cursor:pointer; transition:border-color .2s, background .2s, transform .2s;
+}
+.fam-chip b{ font:600 .9rem/1.2 var(--sans); }
+.fam-chip small{ font:400 .74rem/1.25 var(--sans); color:var(--grafite-60); }
+.fam-chip:hover{ border-color:var(--ouro); transform:translateY(-1px); }
+.fam-chip.active{ background:var(--tinta); border-color:var(--tinta); color:var(--branco-q); }
+.fam-chip.active small{ color:var(--creme-70); }
+.fam-sub{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.fam-sub .chip span{ opacity:.6; margin-left:2px; }
+@media(max-width:900px){
+  .fam-row{ display:flex; overflow-x:auto; scrollbar-width:none; margin:0 -20px; padding:0 20px 4px; scroll-snap-type:x proximity; }
+  .fam-row::-webkit-scrollbar{ display:none; }
+  .fam-chip{ flex:0 0 auto; min-width:150px; scroll-snap-align:start; }
+  .fam-sub{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-left:-20px; margin-right:-20px; padding:0 20px 4px; }
+  .fam-sub::-webkit-scrollbar{ display:none; }
+  .fam-sub .chip{ flex:0 0 auto; }
+}
+.cat-suggest{
+  position:absolute; z-index:40; left:0; right:0; top:calc(100% + 6px); display:flex; flex-direction:column; padding:6px;
+  border:1px solid var(--areia); border-radius:14px; background:var(--branco-puro); box-shadow:0 18px 40px -18px rgba(22,20,16,.35);
+}
+.cat-suggest[hidden]{ display:none; }
+.cat-suggest button{
+  display:flex; align-items:center; gap:10px; padding:10px 12px; border:0; border-radius:10px; background:none;
+  color:var(--grafite); font:500 .9rem var(--sans); text-align:left; cursor:pointer;
+}
+.cat-suggest button:hover, .cat-suggest button:focus-visible{ background:var(--branco-q); }
+.cat-suggest small{ min-width:52px; font:600 .66rem var(--sans); letter-spacing:.1em; text-transform:uppercase; color:var(--ouro-fundo); }
+.cat-suggest em{ margin-left:auto; font-style:normal; color:var(--grafite-45); font-size:.8rem; }
+
+/* =====================================================================
+   TERCEIRA COR + COMPACTAÇÃO (29/11/2026)
+   Esmeralda: cor de ação (comprar/adicionar/finalizar). Casa com o dourado
+   e só aparece onde o cliente decide. Para trocar, mude só as duas variáveis.
+   ===================================================================== */
+:root{ --acao:#1F5C4A; --acao-escura:#163F33; --acao-clara:rgba(31,92,74,.10); }
+
+/* Botões de compra em esmeralda */
+.card-wa:not(.card-notify), #qvAdd, .cart-send, [data-kit-add], .product-add, [data-product-add]{
+  background:var(--acao) !important; border-color:var(--acao) !important; color:#fff !important;
+  box-shadow:0 10px 22px -14px rgba(22,63,51,.9) !important;
+}
+.card-wa:not(.card-notify):hover, #qvAdd:hover, .cart-send:hover, [data-kit-add]:hover{ background:var(--acao-escura) !important; }
+.card-pix-badge{ background:var(--acao-clara); color:var(--acao); }
+.card-pix-badge::before{ background:var(--acao); }
+.cart-pix-note{ background:var(--acao-clara); }
+.cart-pix-note strong{ color:var(--acao); }
+.cart-pix-tag{ background:var(--acao); }
+
+/* ---------- Catálogo: menos topo, mais perfume ---------- */
+@media(max-width:760px){
+  .catalog-page .cat-header{ padding-top:84px !important; padding-bottom:6px !important; }
+  .catalog-page .cat-header .crumb, .catalog-page .cat-header > .wrap > p:not(.crumb){ display:none !important; }
+  .catalog-page .cat-header h1{ font-size:1.7rem !important; line-height:1.1; margin:0 !important; display:inline; }
+  .catalog-page .cat-header .wrap{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
+  .catalog-page .cat-count{ padding:2px 8px !important; font-size:.68rem !important; margin:0 !important; }
+  .catalog-page .cat-lista-link{ margin:0 0 0 auto !important; font-size:.75rem !important; }
+  .catalog-page .cat-main{ padding-top:6px !important; }
+
+  .col-nav{ margin:0 0 8px !important; }
+  .col-tabs{ display:flex !important; gap:6px !important; padding:3px !important; overflow-x:auto; scrollbar-width:none; border-radius:999px !important; }
+  .col-tabs::-webkit-scrollbar{ display:none; }
+  .col-tab-sep{ display:none !important; }
+  .col-tab{ flex:1 0 auto; min-height:34px !important; padding:6px 12px !important; font-size:.8rem !important; line-height:1.1 !important; white-space:nowrap; }
+  .col-tab small{ display:none !important; }
+  .col-tab em{ font-size:inherit !important; }
+
+  .cat-toolbar{ gap:8px !important; margin:0 !important; }
+  .cat-search input{ height:42px !important; font-size:.88rem !important; }
+  .cat-actions{ display:grid !important; grid-template-columns:1fr 1fr 1fr; gap:6px !important; }
+  .col-brand-select, .cat-filter-toggle, .cat-sort{ min-height:38px !important; height:38px !important; padding:4px 10px !important; }
+  .col-brand-select > span, .cat-sort > span{ display:none !important; }
+  .col-brand-select select, .cat-sort select{ font-size:.8rem !important; }
+  .cat-filter-toggle{ font-size:.75rem !important; }
+
+  .fam-bar{ margin:8px 0 2px; }
+  .fam-head{ display:none; }
+  .fam-chip{ min-height:34px; min-width:0; padding:7px 13px; border-radius:999px; flex-direction:row; align-items:center; }
+  .fam-chip b{ font-size:.8rem; white-space:nowrap; }
+  .fam-chip small{ display:none; }
+  .fam-sub{ margin-top:6px; gap:6px; }
+  .fam-sub .chip{ padding:5px 11px !important; font-size:.75rem !important; }
+  .cat-filter-summary{ margin:6px 0 8px !important; font-size:.75rem !important; }
+
+  .decant-offer{ display:flex !important; flex-direction:column; gap:6px !important; padding:10px 12px !important; margin:0 0 8px !important; border-radius:14px !important; }
+  .decant-offer[hidden]{ display:none !important; }
+  .decant-offer .eyebrow, .decant-offer-copy p{ display:none !important; }
+  .decant-offer-copy strong{ font-size:.92rem !important; line-height:1.25 !important; }
+  .decant-offer-copy .decant-kit-btn{ padding:7px 12px !important; min-height:0 !important; font-size:.72rem !important; margin-top:4px !important; }
+  .decant-offer-tiers{ display:flex !important; gap:6px !important; }
+  .decant-offer-tiers span{ flex:1; padding:5px 6px !important; min-height:0 !important; }
+  .decant-offer-tiers b{ font-size:.85rem !important; } .decant-offer-tiers em{ font-size:.66rem !important; }
+
+  /* card mais enxuto */
+  .catalog-page .card-hint{ display:none !important; }
+  .catalog-page .card-fam{ display:none !important; }
+  .catalog-page .card-top{ display:none !important; }
+}
+
+/* ---------- Carrinho: itens à vista, rodapé enxuto ---------- */
+.cart-foot{ padding:12px 20px 14px !important; }
+.delivery-quote{ padding:6px 0 8px !important; margin-bottom:8px !important; }
+.delivery-quote summary{ font-size:.8rem !important; }
+.cart-decant-deal{ margin-bottom:8px !important; padding:8px 12px !important; }
+.cart-decant-deal p{ margin-top:4px !important; font-size:.72rem !important; }
+.cart-deal-head strong{ font-size:.92rem !important; }
+.cart-deal-track{ margin-top:6px !important; height:4px !important; }
+.cart-deal-levels{ display:none !important; }
+details.cart-breakdown{ display:block; margin:0 0 8px !important; padding-bottom:6px !important; }
+details.cart-breakdown summary{ cursor:pointer; color:var(--grafite-60); font:500 .75rem var(--sans); text-decoration:underline; list-style:none; }
+details.cart-breakdown summary::-webkit-details-marker{ display:none; }
+details.cart-breakdown[open] summary{ margin-bottom:6px; }
+details.cart-breakdown > div{ margin-top:4px; }
+.cart-total{ margin-bottom:0 !important; }
+.cart-total strong{ font-size:1.55rem !important; }
+.cart-installment{ margin:0 0 6px; font-size:.78rem; }
+.cart-pix-note{ margin:0 0 10px; padding:7px 10px; font-size:.78rem; gap:2px 6px; }
+.cart-pix-note small{ display:none; }
+.cart-send{ min-height:48px; margin-bottom:4px !important; }
+.cart-continue{ padding:4px 0 !important; font-size:.72rem !important; }
+.cart-item{ padding:10px 0 !important; gap:10px !important; }
+.ci-name{ font-size:1rem !important; }
+.ci-thumb{ width:46px !important; height:46px !important; flex-basis:46px !important; }
+@media(max-width:760px){
+  .catalog-page .cat-header{ padding-top:100px !important; }
+  .col-brand-select, .cat-sort{ display:flex !important; align-items:center !important; }
+  .col-brand-select select, .cat-sort select{
+    width:100% !important; height:auto !important; margin:0 !important; padding:0 16px 0 0 !important;
+    line-height:1.2 !important; position:static !important; transform:none !important;
+  }
+  .decant-offer-tiers span{ display:flex !important; align-items:baseline; justify-content:center; gap:4px; white-space:nowrap; }
+}
+.cart-head{ padding:16px 20px 12px !important; }
+.cart-head h3{ font-size:1.6rem !important; }
+.cart-head .eyebrow{ font-size:.62rem !important; margin-bottom:2px !important; }
+.cart-body{ padding-left:20px !important; padding-right:20px !important; }

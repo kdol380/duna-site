@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="styles.css?v=ea8ea59b4b" />
+<link rel="stylesheet" href="styles.css?v=c225097c87" />
 <link rel="stylesheet" href="discovery.css?v=21b6904926" />
 <!-- Meta Pixel Code (não carrega se a pessoa recusou os cookies; ver consentimento.js) -->
 <script>
@@ -144,7 +144,7 @@ fbq('track', 'PageView');
         <p class="eyebrow">Perfumaria Premium · Árabes · Designer · Nicho</p>
         <h1><span>Presença que se</span><span>sente <em class="gold">à distância.</em></span></h1>
         <p class="hero-lead">Do árabe à grife, do designer ao nicho — a fragrância certa, com a <em>curadoria da Duna</em>. Entrega para todo o Brasil.</p>
-        <p class="hero-pix">5% de desconto no Pix</p>
+        <p class="hero-pix">Em até 3x sem juros · 5% off no Pix</p>
         <div class="hero-cta">
           <a href="catalogo.html" class="btn btn-gold">Ver perfumes
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -295,7 +295,7 @@ fbq('track', 'PageView');
     <div class="section-head section-head--center reveal">
       <div class="diamond"><i></i></div>
       <h2>Não sabe qual escolher?</h2>
-      <p>Cinco perguntas rápidas, incluindo seu orçamento. No fim, a fragrância da Duna com a sua cara — e mais duas opções que combinam.</p>
+      <p>Cinco perguntas rápidas: pra quem é, ocasião, intensidade, os cheiros que você ama e seu orçamento. No fim, a fragrância com a sua cara, o porquê da escolha e mais duas opções.</p>
     </div>
 
     <div class="quiz-card reveal">
@@ -334,19 +334,27 @@ fbq('track', 'PageView');
       </div>
 
       <div class="quiz-step" data-step="3">
-        <h3 class="quiz-q">Qual família te atrai?</h3>
-        <p class="quiz-hint">O universo de notas que mais te agrada</p>
-        <div class="quiz-opts">
-          <button class="quiz-opt" data-key="fam" data-val="Amadeirado"><b>Amadeirado</b><span>Oud, sândalo, couro, âmbar</span></button>
-          <button class="quiz-opt" data-key="fam" data-val="Floral"><b>Floral</b><span>Rosa, peônia, jasmim, lírio</span></button>
-          <button class="quiz-opt" data-key="fam" data-val="Gourmand"><b>Doce / Gourmand</b><span>Baunilha, caramelo, café</span></button>
-          <button class="quiz-opt" data-key="fam" data-val="Cítrico"><b>Fresco / Cítrico</b><span>Bergamota, limão, marinho</span></button>
+        <h3 class="quiz-q">Quais cheiros você ama?</h3>
+        <p class="quiz-hint">Escolha até 3. A gente cruza com as notas de cada perfume.</p>
+        <div class="quiz-opts quiz-opts-notes" data-multi="notes" data-max="3" role="group" aria-label="Cheiros preferidos">
+          <button class="quiz-opt" type="button" data-note="baunilha" aria-pressed="false"><b>Baunilha &amp; doces</b><span>Caramelo, praliné, mel, tonka</span></button>
+          <button class="quiz-opt" type="button" data-note="cafe" aria-pressed="false"><b>Café &amp; chocolate</b><span>Gourmand intenso</span></button>
+          <button class="quiz-opt" type="button" data-note="flores" aria-pressed="false"><b>Rosa &amp; flores</b><span>Rosa, jasmim, peônia, flor de laranjeira</span></button>
+          <button class="quiz-opt" type="button" data-note="frutas" aria-pressed="false"><b>Frutas</b><span>Maçã, pera, lichia, abacaxi, frutas vermelhas</span></button>
+          <button class="quiz-opt" type="button" data-note="citricos" aria-pressed="false"><b>Cítricos</b><span>Bergamota, limão, mandarina, toranja</span></button>
+          <button class="quiz-opt" type="button" data-note="frescor" aria-pressed="false"><b>Marinho &amp; verde</b><span>Notas marinhas, chá verde, lavanda</span></button>
+          <button class="quiz-opt" type="button" data-note="madeiras" aria-pressed="false"><b>Madeiras &amp; oud</b><span>Cedro, sândalo, vetiver, patchouli</span></button>
+          <button class="quiz-opt" type="button" data-note="especiarias" aria-pressed="false"><b>Especiarias &amp; âmbar</b><span>Canela, açafrão, pimenta, incenso, tabaco</span></button>
+        </div>
+        <div class="quiz-multi-foot">
+          <span class="quiz-multi-count" data-multi-count>Nenhum escolhido</span>
+          <button type="button" class="btn btn-gold quiz-next" data-multi-next disabled>Continuar</button>
         </div>
       </div>
 
       <div class="quiz-step" data-step="4">
         <h3 class="quiz-q">Quanto quer investir?</h3>
-        <p class="quiz-hint">Valor do frasco no Pix, sem frete</p>
+        <p class="quiz-hint">Preço do frasco (o mesmo das 3x sem juros), sem frete</p>
         <div class="quiz-opts">
           <button class="quiz-opt" data-key="budget" data-val="150"><b>Até R$ 150</b><span>Uma escolha acessível</span></button>
           <button class="quiz-opt" data-key="budget" data-val="250"><b>Até R$ 250</b><span>Dentro do meu orçamento</span></button>
@@ -512,9 +520,9 @@ fbq('track', 'PageView');
 </a>
 
 <script defer src="consentimento.js?v=8df215de4c"></script>
-<script defer src="shop-core.js?v=dd72ac7ce4"></script>
+<script defer src="shop-core.js?v=1fc5054aa8"></script>
 <script defer src="skincare-data.js?v=b455ab543a"></script>
-<script defer src="app.js?v=0fc541d622"></script>
-<script defer src="discovery.js?v=7bfff45c87"></script>
+<script defer src="app.js?v=2d1642b107"></script>
+<script defer src="discovery.js?v=7f0dfc7445"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@ test('régua de decants: preço por ml do frasco, ml mais caro nos tamanhos meno
  const ml=p=>{const m=String(p.tamanho||'').match(/(\d+(?:[.,]\d+)?)\s*ml/i);return m?Number(m[1].replace(',','.')):100;};
  const mult=v=>v<=3.5?1.6:v>=6?1.3:1.6-.12*(v-3.5);
  for(const d of decants){const p=perfumes.find(p=>p.nome===d.base);const v=p.precoDecantBase/ml(p);const cheio=Math.round(v*mult(v)*pesos[d.decantMl]*d.decantMl)+8;const expected=p.descontoDecant?Math.round(cheio*(1-p.descontoDecant)):cheio;
- assert.equal(d.preco,expected);assert.ok(Math.abs(d.precoLiquido+8-d.preco)<1e-8);assert.equal(S.orderSummary([{product:d,quantity:1}]).total,expected);
+ assert.equal(d.preco,expected);assert.ok(Math.abs(d.precoLiquido+8-d.preco)<1e-8);assert.equal(S.orderSummary([{product:d,quantity:1}]).totalCartao,S.cardPrice(expected));
  if(p.descontoDecant)assert.equal(S.promotion(d).percent,Math.floor((1-d.preco/d.precoAnterior)*100+1e-8));else assert.equal(S.promotion(d),null);
  }
  // Quanto menor o decant, mais caro o ml: o 5 ml custa mais que metade do 10 ml, e o 3 ml mais que 3/10 dele.

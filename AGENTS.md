@@ -32,6 +32,10 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 - Nos decants, o termo é “vidrinho de decant” (não “frasco incluso”, que confunde com o frasco do perfume).
 - Logo do cabeçalho: `assets/logo-assinatura.png` (assinatura horizontal oficial); não esticar.
 - Botão flutuante de WhatsApp no celular.
+- Preço único (29/11/2026): um preço em até 3x sem juros + selo “5% off no Pix”; sem escolha Pix/cartão no carrinho. Ver `docs/sincronizacao-central.md`.
+- Cor de ação esmeralda (`--acao` em `styles.css`) só nos botões de compra; dourado e grafite seguem como cores da marca.
+- Catálogo: famílias olfativas em barra visível (família → estilo/acorde); busca com sinônimos e tolerância a erro de digitação.
+- Quiz: pergunta “Quais cheiros você ama?” (até 3) cruza com as notas reais; o orçamento compara com o preço exibido.
 
 ## Onde cada informação fica
 
@@ -39,7 +43,7 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 |---|---|---|
 | Perfumes, preços e estoque | `app.js` | Array `PERFUMES`, no início do arquivo |
 | Número do WhatsApp | `app.js` | Objeto `CONFIG` |
-| Preço padrão = base Pix × 1,05 arredondado ao real mais próximo, vidrinho de decant (R$ 8), faixas de desconto de decants | `shop-core.js` | Fonte única. Se mudar, ajuste também os textos de `catalogo.html` e as mensagens em `app.js`; o teste avisa se ficarem diferentes |
+| Preço único = base à vista ÷ 0,95 arredondado ao real (vale em até 3x sem juros); Pix = preço − 5%; vidrinho de decant (R$ 8), faixas de desconto de decants | `shop-core.js` | Fonte única. Se mudar, ajuste também os textos de `catalogo.html` e as mensagens em `app.js`; o teste avisa se ficarem diferentes |
 | Produtos de skincare | `skincare.html` | Cards HTML dentro de `.skin-grid` |
 | Imagens | `assets/` | Use caminho relativo `assets/nome-do-arquivo.ext` |
 | Página inicial | `index.html` | Não duplicar o catálogo manualmente |

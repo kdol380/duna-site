@@ -8,10 +8,11 @@ const root=path.resolve(__dirname,'..');
 const source=fs.readFileSync(path.join(root,'app.js'),'utf8');
 const perfumes=vm.runInNewContext('('+source.match(/const PERFUMES = (\[[\s\S]*?\n\]);/)[1]+')');
 
-test('orçamento distingue Pix e total no cartão, incluindo o limite exato',()=>{
-  assert.equal(S.matchesBudget({preco:100},100),true);
-  assert.equal(S.matchesBudget({preco:100},100,'cartao'),false);
-  assert.equal(S.matchesBudget({preco:100},106,'cartao'),true);
+test('orçamento compara com o preço exibido (preço único), incluindo o limite exato',()=>{
+  // à vista 100 → preço exibido 105 (100 ÷ 0,95 = 105,26)
+  assert.equal(S.matchesBudget({preco:100},105),true);
+  assert.equal(S.matchesBudget({preco:100},104),false);
+  assert.equal(S.matchesBudget({preco:100},104,'cartao'),false);
   assert.equal(S.matchesBudget({preco:null},250),false);
   assert.equal(S.matchesBudget({preco:500},null),true);
   assert.equal(S.budget('Infinity'),null);
@@ -23,14 +24,16 @@ test('kits aplicam desconto apenas ao líquido e preservam outros produtos',()=>
     const r=S.orderSummary([{product,quantity},{product:{preco:100},quantity:1}]);
     assert.equal(r.descontoDecants,discount);
     assert.equal(r.frascosDecants,quantity*8);
-    assert.equal(r.total,100+quantity*28-discount);
+    assert.equal(r.totalCartao,S.cardPrice(100)+quantity*S.cardPrice(28)-S.cardPrice(discount));
+    assert.equal(r.totalPix,S.pixPrice(r.totalCartao));
+    assert.equal(r.total,r.totalPix);
   }
 });
 
 test('kit novo recalcula faixa junto aos decants já existentes',()=>{
   const product={decant:true,precoLiquido:20,preco:28};
   const result=S.orderSummary([{product,quantity:2},{product,quantity:3}]);
-  assert.equal(result.taxa,.10);assert.equal(result.total,130);
+  assert.equal(result.taxa,.10);assert.equal(result.descontoDecants,10);assert.equal(result.totalCartao,5*S.cardPrice(28)-S.cardPrice(10));
 });
 
 test('centenas de perfis do quiz nunca ultrapassam orçamento nem recomendam esgotado ou body spray',()=>{
@@ -98,8 +101,8 @@ test('textos fixos das páginas batem com as regras de shop-core.js',()=>{
   const cards=(skincare.match(/class="skin-card/g)||[]).length;
   assert.match(skincare,new RegExp(`>${cards} produtos de skincare<`),'contagem em skincare.html');
   assert.match(source,new RegExp(`"${cards} produtos de skincare"`),'contagem de skincare em app.js');
-  // Preço padrão = base + 5%, arredondado ao real mais próximo
-  assert.equal(S.cardPrice(100),105); assert.equal(S.cardPrice(279),293);
+  // Preço único = à vista ÷ 0,95, arredondado ao real mais próximo
+  assert.equal(S.cardPrice(100),105); assert.equal(S.cardPrice(279),294);
 });
 
 test('todos os skincare possuem guia completo, fonte e página com finalidade e uso',()=>{
@@ -130,14 +133,20 @@ test('todos os skincare possuem guia completo, fonte e página com finalidade e 
   for(const name of ['La Vie Est Belle','Lady Million','212 VIP Black','Sauvage EDP'])assert.equal(perfumes.find(p=>p.nome===name).colecao,'designer');
 });
 
-test('preço padrão aplica 5% à base, arredondado ao real mais próximo, inclusive nos kits',()=>{
-  assert.equal(S.cardPrice(339),356);
+test('preço único = à vista ÷ 0,95; Pix = preço − 5%; 3x sem juros sobre o preço exibido',()=>{
+  assert.equal(S.cardPrice(389),409);   // Club de Nuit Iconic: à vista 389 → R$ 409
+  assert.equal(S.pixPrice(409),388.55); // 5% exatos sobre o preço exibido
+  assert.equal(S.installment(409),136.33);
+  assert.equal(S.cardPrice(339),357);
   assert.equal(S.cardPrice(76.076),80);
   assert.equal(S.cardPrice(95),100);
   assert.equal(S.cardPrice(0.10),0);
-  assert.equal(S.orderSummary([{product:{preco:339},quantity:2}]).totalCartao,712);
+  const dois=S.orderSummary([{product:{preco:339},quantity:2}]);
+  assert.equal(dois.totalCartao,714); assert.equal(dois.totalPix,678.3); assert.equal(dois.economiaPix,35.7); assert.equal(dois.parcela,238);
   for(const quantity of [1,3,5,10]){
     const r=S.orderSummary([{product:{preco:29,precoLiquido:21,decant:true},quantity},{product:{preco:339},quantity:2}]);
-    assert.equal(r.totalCartao,Math.round((S.cardPrice(29)*quantity+712-S.cardPrice(r.descontoDecants))*100)/100);
+    assert.equal(r.totalCartao,Math.round((S.cardPrice(29)*quantity+714-S.cardPrice(r.descontoDecants))*100)/100);
+    assert.equal(r.totalPix,Math.round(r.totalCartao*95)/100);
+    // Pix nunca fica mais de R$ 0,50 por item acima do valor à vista da Central (efeito do arredondamento)
   }
 });
