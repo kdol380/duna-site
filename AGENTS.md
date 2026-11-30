@@ -36,6 +36,7 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 - Cor de ação esmeralda (`--acao` em `styles.css`) só nos botões de compra; dourado e grafite seguem como cores da marca.
 - Catálogo: famílias olfativas em barra visível (família → estilo/acorde); busca com sinônimos e tolerância a erro de digitação.
 - Quiz: pergunta “Quais cheiros você ama?” (até 3) cruza com as notas reais; o orçamento compara com o preço exibido.
+- Compra rápida no celular (30/11/2026): card com “+” esmeralda sobre a foto (tocar no card abre os detalhes; no computador segue o botão “Adicionar”); home com categorias em foto logo abaixo do hero; campo de busca fixo no topo (fora do catálogo, que tem o próprio); página de produto com barra de compra fixa ao rolar, convite para o decant e notas em etiquetas.
 
 ## Onde cada informação fica
 

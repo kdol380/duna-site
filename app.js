@@ -1177,6 +1177,7 @@ function cardHTML(p,i){
     <div class="bottle-stage">
       <div class="discovery-actions card-fav"><button type="button" class="fav-icon" data-favorite="${DunaShop.escape(p.nome)}" aria-pressed="false" aria-label="Salvar ${DunaShop.escape(p.nome)} nos favoritos"></button></div>
       <div class="bottle">${frascoVisual(p)}</div>
+      ${disponivel ? `<button type="button" class="card-plus" ${p.decant?`data-add-decant="${p.base}" data-volume="${opcaoDecantPadrao.ml}"`:`data-add="${p.nome}"`} aria-label="Adicionar ${DunaShop.escape(p.decant?p.base+" (decant)":p.nome)} ao pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>` : ""}
       ${p.decant?`<div class="decant-vial-detail" aria-hidden="true">
         <svg class="decant-vial-arrow" viewBox="0 0 42 30" fill="none">
           <path d="M3 5c13 1 22 7 29 19"/>
@@ -1487,6 +1488,13 @@ document.querySelectorAll(".skin-wa[data-product]").forEach(link=>{
   link.insertAdjacentHTML("afterbegin", WHATSAPP_ICON);
 });
 
+// "+" sobre a foto: sem texto, então confirma com um ✓ rápido
+function marcarAdicionado(btn){
+  if(!btn.classList.contains("card-plus") || btn.classList.contains("added")) return;
+  btn.classList.add("added");
+  setTimeout(()=>btn.classList.remove("added"), 1100);
+}
+
 if(grid){
   // botão "limpar filtros" do estado vazio
   grid.addEventListener("click", e=>{ if(e.target.closest(".grid-reset")) resetFiltros(); });
@@ -1508,13 +1516,14 @@ if(grid){
       });
       card.querySelector("[data-decant-unit]").textContent = `R$ ${dinheiroDecimal(opcao.precoMl)} por ml`;
       card.querySelector("[data-decant-total]").outerHTML = precoComPagamentoHTML(opcao.preco, true, 'data-decant-total=""', {...decant,...opcao});
-      card.querySelector("[data-add-decant]").dataset.volume = opcao.ml;
+      card.querySelectorAll("[data-add-decant]").forEach(b=>{ b.dataset.volume = opcao.ml; });
       return;
     }
     const btnDecant = e.target.closest("[data-add-decant]");
     if(btnDecant){
       const variante = decantPorBaseEVolume.get(`${btnDecant.dataset.addDecant}|${btnDecant.dataset.volume}`);
       if(variante) addToCart(variante.nome);
+      marcarAdicionado(btnDecant);
       const lbl = btnDecant.querySelector(".lbl");
       if(lbl && !btnDecant.classList.contains("added")){
         const orig = lbl.textContent;
@@ -1526,6 +1535,7 @@ if(grid){
     const btn = e.target.closest("[data-add]");
     if(btn){
       addToCart(btn.dataset.add);
+      marcarAdicionado(btn);
       const lbl = btn.querySelector(".lbl");
       if(lbl && !btn.classList.contains("added")){
         const orig = lbl.textContent;
@@ -2593,6 +2603,15 @@ function fecharBusca(){
     b.addEventListener("click", abrirBusca);
     const antes = navEl.querySelector(".btn-wa-nav") || navEl.querySelector(".nav-burger");
     navEl.insertBefore(b, antes);
+    // Celular: campo de busca sempre à vista no topo (o catálogo já tem o próprio campo)
+    if(!document.querySelector(".cat-search")){
+      const pill = document.createElement("button");
+      pill.type = "button"; pill.className = "nav-searchpill";
+      pill.innerHTML = `${ICON_BUSCA}<span>Buscar perfume, marca ou nota</span>`;
+      pill.addEventListener("click", abrirBusca);
+      navEl.appendChild(pill);
+      document.body.classList.add("has-searchpill");
+    }
   }
   // barra inferior (aparece só no celular, via CSS)
   const q = new URLSearchParams(location.search);
