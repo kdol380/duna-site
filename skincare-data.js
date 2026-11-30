@@ -85,7 +85,7 @@ globalThis.DUNA_SKINCARE = [
     "marca": "Medicube",
     "preco": 210,
     "tamanho": "70 unidades / 155 g",
-    "foto": "assets/s-medicube-red-succinic-acid-peeling-pad.png",
+    "foto": "assets/s-medicube-red-succinic-acid-peeling-pad.webp",
     "desc": "Discos esfoliantes com ácido succínico, niacinamida e pantenol.",
     "disponivel": true,
     "tipo": "skincare"
@@ -95,7 +95,7 @@ globalThis.DUNA_SKINCARE = [
     "marca": "Medicube",
     "preco": 189,
     "tamanho": "70 unidades / 150 g",
-    "foto": "assets/s-medicube-deep-vita-c-pad.png",
+    "foto": "assets/s-medicube-deep-vita-c-pad.webp",
     "desc": "Discos de tônico com derivado de vitamina C e niacinamida.",
     "disponivel": true,
     "tipo": "skincare"
@@ -105,7 +105,7 @@ globalThis.DUNA_SKINCARE = [
     "marca": "Medicube",
     "preco": 219,
     "tamanho": "Caixa com 4 máscaras de 28 g",
-    "foto": "assets/s-medicube-pdrn-pink-collagen-gel-mask.png",
+    "foto": "assets/s-medicube-pdrn-pink-collagen-gel-mask.webp",
     "desc": "Máscara facial de hidrogel com PDRN e colágeno. Caixa com 4 máscaras.",
     "disponivel": true,
     "tipo": "skincare"
@@ -115,7 +115,7 @@ globalThis.DUNA_SKINCARE = [
     "marca": "Medicube",
     "preco": 169,
     "tamanho": "55 g",
-    "foto": "assets/s-medicube-txa-niacinamide-capsule-cream.png",
+    "foto": "assets/s-medicube-txa-niacinamide-capsule-cream.webp",
     "desc": "Hidratante facial em cápsulas e gel com ácido tranexâmico e niacinamida.",
     "disponivel": true,
     "tipo": "skincare"
@@ -125,7 +125,7 @@ globalThis.DUNA_SKINCARE = [
     "marca": "Medicube",
     "preco": 199,
     "tamanho": "55 g",
-    "foto": "assets/s-medicube-hyaluronic-moisturizing-capsule-cream.png",
+    "foto": "assets/s-medicube-hyaluronic-moisturizing-capsule-cream.webp",
     "desc": "Hidratante em cápsulas e gel com ácido hialurônico e pantenol.",
     "disponivel": true,
     "tipo": "skincare"
@@ -135,7 +135,7 @@ globalThis.DUNA_SKINCARE = [
     "marca": "Dr. Althea",
     "preco": 299,
     "tamanho": "50 ml",
-    "foto": "assets/s-dr-althea-147-barrier-cream.png",
+    "foto": "assets/s-dr-althea-147-barrier-cream.webp",
     "desc": "Creme facial hidratante com ceramidas e ácido hialurônico.",
     "disponivel": true,
     "tipo": "skincare"
@@ -145,7 +145,7 @@ globalThis.DUNA_SKINCARE = [
     "marca": "Numbuzin",
     "preco": 219,
     "tamanho": "Caixa com 4 máscaras",
-    "foto": "assets/s-numbuzin-no9-nad-bio-lifting-sil-full-face-mask.png",
+    "foto": "assets/s-numbuzin-no9-nad-bio-lifting-sil-full-face-mask.webp",
     "desc": "Máscara facial em duas partes com NAD+, colágeno e peptídeos. Caixa com 4 máscaras.",
     "disponivel": true,
     "tipo": "skincare"
@@ -155,7 +155,7 @@ globalThis.DUNA_SKINCARE = [
     "marca": "Dr. Melaxin",
     "preco": 199,
     "tamanho": "60 unidades / 30 pares",
-    "foto": "assets/s-dr-melaxin-calcium-volume-eye-patch.png",
+    "foto": "assets/s-dr-melaxin-calcium-volume-eye-patch.webp",
     "desc": "Patches de hidrogel para a área dos olhos, com complexo de cálcio da marca.",
     "disponivel": true,
     "tipo": "skincare"
@@ -165,7 +165,7 @@ globalThis.DUNA_SKINCARE = [
     "marca": "Medicube",
     "preco": 209,
     "tamanho": "75 ml",
-    "foto": "assets/s-medicube-collagen-night-wrapping-mask.png",
+    "foto": "assets/s-medicube-collagen-night-wrapping-mask.webp",
     "desc": "Máscara facial noturna que seca formando uma película, com colágeno e niacinamida.",
     "disponivel": true,
     "tipo": "skincare"

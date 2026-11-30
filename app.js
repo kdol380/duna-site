@@ -36,17 +36,17 @@ const MAIS_PROCURADOS = [   // escolhidos pelo Josué em 30/11/2026; esgotado fi
 ];
 
 const PERFUMES = [
-  { nome:"Shagaf Al Ward", marca:"Al Wataniah", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:259, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-shagaf-al-ward.png", desc:"Shagaf Al Ward, de Al Wataniah, em frasco de 100 ml." },
-  { nome:"Shagaf Al Ward Gardenia", marca:"Al Wataniah", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:399, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-shagaf-al-ward-gardenia.png", desc:"Shagaf Al Ward Gardenia, de Al Wataniah, em frasco de 100 ml." },
-  { nome:"Club de Nuit Iconic", marca:"Armaf", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:389, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-club-de-nuit-iconic.png", desc:"Club de Nuit Iconic, de Armaf, em frasco de 105 ml." },
+  { nome:"Shagaf Al Ward", marca:"Al Wataniah", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:259, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-shagaf-al-ward.webp", desc:"Shagaf Al Ward, de Al Wataniah, em frasco de 100 ml." },
+  { nome:"Shagaf Al Ward Gardenia", marca:"Al Wataniah", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:399, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-shagaf-al-ward-gardenia.webp", desc:"Shagaf Al Ward Gardenia, de Al Wataniah, em frasco de 100 ml." },
+  { nome:"Club de Nuit Iconic", marca:"Armaf", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:389, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-club-de-nuit-iconic.webp", desc:"Club de Nuit Iconic, de Armaf, em frasco de 105 ml." },
   { nome:"Delilah Viola", marca:"Maison Alhambra", inspiracao:"pera, violeta e baunilha", familia:"Floral", acorde:"Frutado", genero:"Feminino", periodo:"",
     ocasiao:"", intensidade:"", preco:369, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:369, disponivelDecant:true,
     notas:{ topo:"Pera · Mandarina · Bergamota · Pêssego", coracao:"Lilás · Violeta · Lírio-do-vale · Lavanda", fundo:"Almíscar Branco · Creme · Sândalo · Patchouli · Baunilha" },
-    accent:"#8b167c", foto:"assets/p-delilah-viola.png", desc:"Frutas na abertura, um coração de violeta, lilás e lavanda e um fundo de almíscar, sândalo e baunilha. Fragrância floral frutada compartilhável." },
+    accent:"#8b167c", foto:"assets/p-delilah-viola.webp", desc:"Frutas na abertura, um coração de violeta, lilás e lavanda e um fundo de almíscar, sândalo e baunilha. Fragrância floral frutada compartilhável." },
 
-  { nome:"Gris", marca:"Bidaya", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:509, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:509, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-bidaya-gris.png", desc:"Eau de Parfum masculino de perfil cítrico, aromático e amadeirado." },
-  { nome:"Hawas Kobra", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:339, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:339, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-hawas-kobra.png", desc:"Hawas Kobra, de Rasasi, em frasco de 100 ml." },
+  { nome:"Gris", marca:"Bidaya", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:509, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:509, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-bidaya-gris.webp", desc:"Eau de Parfum masculino de perfil cítrico, aromático e amadeirado." },
+  { nome:"Hawas Kobra", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:339, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:339, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-hawas-kobra.webp", desc:"Hawas Kobra, de Rasasi, em frasco de 100 ml." },
   { nome:"Emir Noir", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:329, tamanho:"80 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:329, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-emir-noir.jpg", desc:"Perfume masculino com abertura cítrica e especiada, coração amadeirado e fundo de musgo, fava-tonca e couro." },
   { nome:"Hawas Thunder", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:479, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:479, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-hawas-thunder.jpg", desc:"Hawas Thunder, de Rasasi, em frasco de 100 ml." },
   { nome:"Club de Nuit Woman", marca:"Armaf", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:349, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:330, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-club-de-nuit-woman.jpg", desc:"Eau de Parfum feminino com notas cítricas e pêssego, coração floral e fundo de baunilha, almíscar, patchouli e vetiver." },
@@ -58,7 +58,7 @@ const PERFUMES = [
     ocasiao:"", intensidade:"", preco:469, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:469, disponivelDecant:true,
     notas:{ topo:"Lichia · Gengibre · Bergamota", coracao:"Peônia · Rosa · Baunilha", fundo:"Patchouli · Chocolate" },
-    accent:"#b9944c", foto:"assets/p-rayhaan-divine.png", desc:"Lichia, gengibre e bergamota na abertura, com peônia, rosa e baunilha no coração. O fundo combina patchouli e chocolate." },
+    accent:"#b9944c", foto:"assets/p-rayhaan-divine.webp", desc:"Lichia, gengibre e bergamota na abertura, com peônia, rosa e baunilha no coração. O fundo combina patchouli e chocolate." },
   { nome:"Club de Nuit Elite", marca:"Armaf", inspiracao:"chá verde, pimentas e vetiver", familia:"Cítrico", acorde:"Cítrico", genero:"Unissex", periodo:"",
     ocasiao:"", intensidade:"", preco:439, precoAnterior:549, precoPromocional:439, descontoDecant:0.2, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:549, disponivelDecant:true,
@@ -88,27 +88,27 @@ const PERFUMES = [
     ocasiao:"", intensidade:"", preco:369, tamanho:"100 ml · Extrait de Parfum", selo:"Novo", disponivel:true,
     precoDecantBase:369, disponivelDecant:true,
     notas:{ topo:"Bergamota · Abacaxi · Maçã", coracao:"Toranja · Lavanda · Artemísia · Lírio-do-vale · Pimenta Rosa · Baunilha · Jasmim", fundo:"Patchouli · Baunilha · Almíscar" },
-    accent:"#b9944c", foto:"assets/p-mykonos-glitch.png", desc:"Fragrância cítrica com bergamota, abacaxi e maçã, notas aromáticas e florais e um fundo de patchouli, baunilha e almíscar." },
+    accent:"#b9944c", foto:"assets/p-mykonos-glitch.webp", desc:"Fragrância cítrica com bergamota, abacaxi e maçã, notas aromáticas e florais e um fundo de patchouli, baunilha e almíscar." },
   { nome:"Reflection", marca:"Mykonos", inspiracao:"toranja, gengibre e notas marinhas", familia:"Cítrico", acorde:"Aquático", genero:"Unissex", periodo:"",
     ocasiao:"", intensidade:"", preco:369, tamanho:"100 ml · Extrait de Parfum", selo:"Novo", disponivel:true,
     precoDecantBase:369, disponivelDecant:true,
     notas:{ topo:"Toranja · Gengibre · Bergamota", coracao:"Notas Marinhas · Cardamomo · Lírio-do-vale", fundo:"Almíscar · Patchouli · Âmbar · Ambroxan" },
-    accent:"#b9944c", foto:"assets/p-mykonos-reflection.png", desc:"Toranja, gengibre e bergamota abrem uma composição com notas marinhas e cardamomo. Almíscar, patchouli, âmbar e ambroxan formam o fundo." },
+    accent:"#b9944c", foto:"assets/p-mykonos-reflection.webp", desc:"Toranja, gengibre e bergamota abrem uma composição com notas marinhas e cardamomo. Almíscar, patchouli, âmbar e ambroxan formam o fundo." },
   { nome:"Léonie", marca:"Maison Alhambra", inspiracao:"lavanda, flor de laranjeira e baunilha", familia:"Floral", acorde:"Floral branco", genero:"Feminino", periodo:"",
     ocasiao:"", intensidade:"", preco:359, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:359, disponivelDecant:true,
     notas:{ topo:"Lavanda · Mandarina · Petitgrain · Cassis", coracao:"Lavanda · Flor de Laranjeira · Jasmim", fundo:"Almíscar · Baunilha · Cedro · Âmbar-gris" },
-    accent:"#b9944c", foto:"assets/p-maison-alhambra-leonie.png", desc:"Lavanda e cítricos encontram flor de laranjeira e jasmim. O fundo reúne baunilha, almíscar, cedro e âmbar-gris." },
+    accent:"#b9944c", foto:"assets/p-maison-alhambra-leonie.webp", desc:"Lavanda e cítricos encontram flor de laranjeira e jasmim. O fundo reúne baunilha, almíscar, cedro e âmbar-gris." },
   { nome:"Muharib", marca:"Maison Asrar", inspiracao:"mel, canela e tabaco", familia:"Oriental", acorde:"Especiado", genero:"Unissex", periodo:"",
     ocasiao:"", intensidade:"", preco:549, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:549, disponivelDecant:true,
     notas:{ topo:"Limão · Bergamota · Lavandin", coracao:"Cashmere · Canela · Mel", fundo:"Fava Tonka · Jasmim · Tabaco" },
-    accent:"#b9944c", foto:"assets/p-maison-asrar-muharib.png", desc:"Limão, bergamota e lavandin na abertura. Mel, canela e cashmere compõem o coração, sobre um fundo de tonka, jasmim e tabaco." },
+    accent:"#b9944c", foto:"assets/p-maison-asrar-muharib.webp", desc:"Limão, bergamota e lavandin na abertura. Mel, canela e cashmere compõem o coração, sobre um fundo de tonka, jasmim e tabaco." },
   { nome:"Hawas Diva", marca:"Rasasi", inspiracao:"lichia, rosa e baunilha", familia:"Floral", acorde:"Frutado", genero:"Feminino", periodo:"",
     ocasiao:"", intensidade:"", preco:359, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:359, disponivelDecant:true,
     notas:{ topo:"Frutas Vermelhas · Lichia · Ruibarbo", coracao:"Incenso · Rosa · Cedro", fundo:"Almíscar · Âmbar-gris · Baunilha" },
-    accent:"#b9944c", foto:"assets/p-rasasi-hawas-diva.png", desc:"Frutas vermelhas, lichia e ruibarbo abrem um coração de incenso, rosa e cedro. Baunilha, almíscar e âmbar-gris completam a composição." },
+    accent:"#b9944c", foto:"assets/p-rasasi-hawas-diva.webp", desc:"Frutas vermelhas, lichia e ruibarbo abrem um coração de incenso, rosa e cedro. Baunilha, almíscar e âmbar-gris completam a composição." },
 
   { nome:"Evoke Gold", marca:"Ajmal", inspiracao:"neróli, pimenta e íris", familia:"Amadeirado", acorde:"Íris", genero:"Masculino", periodo:"Versátil",
     ocasiao:"trabalho", intensidade:"equilibrado", preco:330, tamanho:"90 ml · EDP", selo:"Novo", disponivel:true,
@@ -348,7 +348,7 @@ const PERFUMES = [
     ocasiao:"especial", intensidade:"marcante", preco:169, precoAnterior:199, precoPromocional:169, descontoDecant:0.15, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:199, disponivelDecant:true,
     notas:{ topo:"Pera · Cassis", coracao:"Íris · Jasmim · Flor de Laranjeira", fundo:"Praliné · Baunilha · Fava Tonka" },
-    accent:"#bd7b5c", foto:"assets/p-la-vivacite-intensa.png", desc:"Pera e cassis dão brilho à íris e às flores brancas, sobre uma base cremosa de praliné, baunilha e tonka. Feminino doce e intenso." },
+    accent:"#bd7b5c", foto:"assets/p-la-vivacite-intensa.webp", desc:"Pera e cassis dão brilho à íris e às flores brancas, sobre uma base cremosa de praliné, baunilha e tonka. Feminino doce e intenso." },
 
   { nome:"L'Intrude", marca:"Maison Alhambra", inspiracao:"flores brancas e baunilha", familia:"Floral", acorde:"Floral branco", genero:"Feminino", periodo:"Versátil",
     ocasiao:"especial", intensidade:"marcante", preco:189, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
@@ -1285,7 +1285,7 @@ function renderGrid(){
     : (bsVazio
       ? `<div class="col-empty reveal is-in">
           <div class="col-empty-arch" aria-hidden="true">
-            <img src="assets/logo-emblem.png" alt="" />
+            <img src="assets/logo-emblem.webp" alt="" />
             <span class="cea-ring"></span><span class="cea-ring cea-ring-2"></span>
           </div>
           <p class="eyebrow">Body Spray · Em breve no catálogo</p>
@@ -1299,7 +1299,7 @@ function renderGrid(){
       : colVazia
       ? `<div class="col-empty reveal is-in">
           <div class="col-empty-arch" aria-hidden="true">
-            <img src="assets/logo-emblem.png" alt="" />
+            <img src="assets/logo-emblem.webp" alt="" />
             <span class="cea-ring"></span><span class="cea-ring cea-ring-2"></span>
           </div>
           <p class="eyebrow">${COLECOES[colecaoAtiva].label} · Curadoria sob encomenda</p>

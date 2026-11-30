@@ -39,7 +39,7 @@ const mini=p=>`<article class="discovery-mini"><a href="${S.productURL(p)}"><img
 await fs.mkdir(path.join(root,'produtos'),{recursive:true});
 const urls=new Set();
 for(const p of all){
-  const relative=S.productURL(p),url=new URL(relative,site).href;
+  const relative=S.productURL(p),url=new URL(relative,site).href.replace(/\.html$/,''); // endereço final (a Cloudflare tira o .html com 308)
   if(urls.has(url))throw Error('URL duplicada: '+url);urls.add(url);
   await fs.access(path.join(root,p.foto.split("?")[0]));
   const available=p.disponivel!==false,description=p.desc||p.inspiracao||full(p),g=guide[p.nome];

@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="styles.css?v=590509df72" />
+<link rel="stylesheet" href="styles.css?v=c06eacb569" />
 <link rel="stylesheet" href="discovery.css?v=21b6904926" />
 <!-- Meta Pixel Code (não carrega se a pessoa recusou os cookies; ver consentimento.js) -->
 <script>
@@ -97,7 +97,7 @@ fbq('track', 'PageView');
 <!-- ===================== GAVETA MOBILE ===================== -->
 <div class="mm-overlay" id="mmOverlay"></div>
 <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <img class="mm-emblem" src="assets/logo-emblem.png" alt="" />
+  <img class="mm-emblem" src="assets/logo-emblem.webp" alt="" />
   <div class="mm-tag">Duna · Fragrâncias</div>
   <nav>
     <a href="catalogo.html">Perfumes</a>
@@ -117,10 +117,11 @@ fbq('track', 'PageView');
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="top">
   <div class="hero-bg">
-    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-cinematic.png">
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-cinematic.jpg">
+      <source src="assets/hero-video-celular.mp4" type="video/mp4" media="(max-width: 760px)" />
       <source src="assets/hero-video.mp4" type="video/mp4" />
     </video>
-    <img src="assets/hero-cinematic.png" alt="" id="heroImg" />
+    <img src="assets/hero-cinematic.jpg" alt="" id="heroImg" />
   </div>
   <div class="hero-veil"></div>
 
@@ -171,7 +172,7 @@ fbq('track', 'PageView');
       <a href="catalogo.html?genero=Masculino"><span class="at-foto"><img src="assets/p-hawas-for-him.webp" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Masculino</span></a>
       <a href="catalogo.html?colecao=nicho"><span class="at-foto"><img src="assets/col-nicho.webp" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Nicho</span></a>
       <a href="catalogo.html?colecao=designer"><span class="at-foto"><img src="assets/col-designer.webp" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Designer</span></a>
-      <a href="catalogo.html?ate=250"><span class="at-foto"><img src="assets/dunes-bg.png" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Até R$ 250</span></a>
+      <a href="catalogo.html?ate=250"><span class="at-foto"><img src="assets/dunes-bg.webp" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Até R$ 250</span></a>
       <a href="skincare.html"><span class="at-foto"><img src="assets/s-dr-althea-345-relief-cream.jpg" alt="" loading="lazy" width="72" height="72"></span><span class="at-nome">Skincare</span></a>
     </div>
     <p class="atalhos-extra"><a href="catalogo.html?genero=Unissex">Unissex</a> · <a href="lista.html">Lista de preços</a></p>
@@ -332,7 +333,7 @@ fbq('track', 'PageView');
     <div class="col-grid">
       <!-- Card grande: toda a coleção -->
       <a class="col-card col-hero reveal" href="catalogo.html" aria-label="Ver toda a coleção de perfumes">
-        <div class="col-art"><img src="assets/dunes-bg.png" alt="" loading="lazy" /></div>
+        <div class="col-art"><img src="assets/dunes-bg.webp" alt="" loading="lazy" /></div>
         <div class="col-veil"></div>
         <div class="col-body">
           <p class="col-kicker">A curadoria completa</p>
@@ -531,8 +532,8 @@ fbq('track', 'PageView');
 
 <script defer src="consentimento.js?v=8df215de4c"></script>
 <script defer src="shop-core.js?v=99c766da29"></script>
-<script defer src="skincare-data.js?v=b455ab543a"></script>
-<script defer src="app.js?v=8bb9676f9f"></script>
+<script defer src="skincare-data.js?v=4fd6f9ea69"></script>
+<script defer src="app.js?v=c11a0424a3"></script>
 <script defer src="discovery.js?v=bc17d451c7"></script>
 </body>
 </html>

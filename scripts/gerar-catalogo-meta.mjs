@@ -94,7 +94,7 @@ function feedRow(product, kind) {
     availability: product.disponivel === false ? "out of stock" : "in stock",
     condition: "new",
     price: `${globalThis.DunaShop.cardPrice(product.preco).toFixed(2)} BRL`,
-    link: `${siteBase}/produtos/${productSlug}.html`,
+    link: `${siteBase}/produtos/${productSlug}`, // sem .html: é o endereço final (a Cloudflare redireciona o .html)
     image_link: `${siteBase}/${product.foto}`,
     brand: product.marca,
     product_type: productType,
@@ -155,7 +155,7 @@ for (const row of rows) {
   ids.add(row.id);
   if (!/^(in stock|out of stock)$/.test(row.availability)) throw new Error(`Disponibilidade inválida: ${row.id}`);
   if (!/^\d+\.\d{2} BRL$/.test(row.price)) throw new Error(`Preço inválido: ${row.id}`);
-  const productPath = new URL(row.link).pathname;
+  const productPath = new URL(row.link).pathname + ".html";
   await fs.access(path.join(rootDir, productPath));
   new URL(row.image_link);
   const imageRelativePath = new URL(row.image_link).pathname.replace("/duna-site/", "");
@@ -177,7 +177,45 @@ const csv = [
 
 await fs.writeFile(path.join(rootDir, "catalogo-meta.csv"), csv, "utf8");
 
-console.log(`Feed criado com ${rows.length} produtos: ${rows.filter((row) => row.custom_label_0 === "perfume").length} perfumes e ${skincare.length} itens de skincare.`);
+// Google Merchant Center (listagens grátis do Google Shopping): mesmo conteúdo, formato RSS 2.0.
+// Categoria Google: 479 = Perfumes e colônias; 567 = Cuidados com a pele. Sem GTIN, então identifier_exists = no.
+const xml = value => String(value ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const googleItems = rows.map((row) => {
+  const fields = {
+    "g:id": row.id,
+    "g:title": row.title.slice(0, 150),
+    "g:description": row.description.slice(0, 5000),
+    "g:link": row.link,
+    "g:image_link": row.image_link,
+    "g:availability": row.availability.replace(" ", "_"),
+    "g:condition": "new",
+    "g:price": row.price,
+    "g:brand": row.brand,
+    "g:identifier_exists": "no",
+    "g:google_product_category": row.custom_label_0 === "skincare" ? "567" : "479",
+    "g:product_type": row.product_type,
+    "g:gender": row.gender,
+    "g:age_group": row.age_group,
+    "g:size": row.size,
+    "g:custom_label_0": row.custom_label_0,
+    "g:custom_label_1": row.custom_label_1,
+  };
+  return "    <item>\n" + Object.entries(fields).filter(([, v]) => v).map(([k, v]) => `      <${k}>${xml(v)}</${k}>`).join("\n") + "\n    </item>";
+});
+const googleFeed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Duna Fragrâncias</title>
+    <link>${siteBase}/</link>
+    <description>Perfumes árabes, designer e nicho, e skincare — Duna Fragrâncias</description>
+${googleItems.join("\n")}
+  </channel>
+</rss>
+`;
+await fs.writeFile(path.join(rootDir, "google-merchant.xml"), googleFeed, "utf8");
+
+console.log(`Feeds (Meta e Google) criados com ${rows.length} produtos: ${rows.filter((row) => row.custom_label_0 === "perfume").length} perfumes e ${skincare.length} itens de skincare.`);
 if (excluded.length) {
   console.log(`Fora do feed por falta de preço (${excluded.length}): ${excluded.map(fullName).join(", ")}`);
 }
