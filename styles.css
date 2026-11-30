@@ -2554,3 +2554,37 @@ details.cart-breakdown > div{ margin-top:4px; }
 }
 @media (max-width:760px){ .grid .card .card-top{ display:none !important; } }
 @media (max-width:760px){ #colecao .card .card-fam{ display:none !important; } }
+
+/* =====================================================================
+   VITRINES DA HOME (30/11/2026): Mais procurados em 3 por linha no
+   computador; Ofertas e Novidades compactas com "+" no celular.
+   ===================================================================== */
+@media (min-width:1000px){
+  #colecao .grid{ grid-template-columns:repeat(3,minmax(0,1fr)) !important; max-width:1080px; margin-left:auto; margin-right:auto; }
+}
+.nov-open{ display:block; width:100%; padding:0; border:0; background:none; font:inherit; color:inherit;
+  text-align:center; text-decoration:none; cursor:pointer; }
+.offer-card .nov-open{ display:flex; flex-direction:column; gap:10px; }
+@media (max-width:760px){
+  .nov-grid{ gap:10px !important; }
+  .nov-card{ flex:0 0 46vw !important; max-width:200px !important; padding:10px 8px 12px !important; border-radius:12px; }
+  .nov-card .nov-thumb{ height:120px; margin:10px 0 10px; background:#fff; border-radius:10px; align-items:center; }
+  .nov-card .nov-thumb img{ height:88%; }
+  .nov-card .nov-brand{ font-size:.66rem; letter-spacing:.1em; }
+  .nov-card .nov-name{ font-size:1.02rem; min-height:2.3em; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+  .nov-card .card-payment{ margin-top:4px; }
+  .nov-card .card-payment .card-card-price{ font-size:1.15rem !important; }
+  .nov-card .card-installment{ font-size:.66rem !important; margin-top:0 !important; }
+  .nov-card .card-pix-badge{ font-size:.64rem !important; padding:3px 7px !important; margin-top:3px; }
+  .nov-card .nov-tag{ top:10px; left:10px; font-size:.6rem; padding:3px 8px; z-index:2; }
+  .offer-card .nov-open{ gap:4px; }
+  .offer-card .promo-badge{ top:10px !important; left:10px !important; font-size:.72rem !important; padding:3px 7px !important; z-index:2; }
+  .offer-card .promo-before{ font-size:.72rem; }
+  .offer-card .offer-link{ font-size:.72rem; margin-top:2px; }
+  /* "+" sobre a foto: 10 (padding) + 10 (margem) + 120 (foto) − 40 (botão) − 6 = 94 */
+  .nov-card .nov-plus{ top:94px; bottom:auto; right:14px; }
+  #ofertas .section-head p, #ofertas .section-head .eyebrow{ display:none; }
+  #ofertas, #novidades{ padding-top:28px !important; padding-bottom:20px !important; }
+  #ofertas .section-head, #novidades .section-head{ margin-bottom:12px !important; flex-direction:row !important; align-items:baseline; justify-content:space-between; }
+  #ofertas .section-head h2, #novidades .section-head h2{ font-size:1.9rem; }
+}
