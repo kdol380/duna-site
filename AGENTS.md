@@ -37,6 +37,7 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 - Catálogo: famílias olfativas em barra visível (família → estilo/acorde); busca com sinônimos e tolerância a erro de digitação.
 - Quiz: pergunta “Quais cheiros você ama?” (até 3) cruza com as notas reais; o orçamento compara com o preço exibido.
 - Compra rápida no celular (30/11/2026): card com “+” esmeralda sobre a foto (tocar no card abre os detalhes; no computador segue o botão “Adicionar”); home com categorias em foto logo abaixo do hero; campo de busca fixo no topo (fora do catálogo, que tem o próprio); página de produto com barra de compra fixa ao rolar, convite para o decant e notas em etiquetas.
+- Card já no pedido (30/11/2026): fica verde-claro com borda esmeralda e selo “✓ Adicionado”; o botão vira “− quantidade +” (celular: sobre a foto; computador: no lugar de “Adicionar”). Nos decants, conta por volume.
 
 ## Onde cada informação fica
 

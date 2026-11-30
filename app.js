@@ -1177,7 +1177,7 @@ function cardHTML(p,i){
     <div class="bottle-stage">
       <div class="discovery-actions card-fav"><button type="button" class="fav-icon" data-favorite="${DunaShop.escape(p.nome)}" aria-pressed="false" aria-label="Salvar ${DunaShop.escape(p.nome)} nos favoritos"></button></div>
       <div class="bottle">${frascoVisual(p)}</div>
-      ${disponivel ? `<button type="button" class="card-plus" ${p.decant?`data-add-decant="${p.base}" data-volume="${opcaoDecantPadrao.ml}"`:`data-add="${p.nome}"`} aria-label="Adicionar ${DunaShop.escape(p.decant?p.base+" (decant)":p.nome)} ao pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button>` : ""}
+      ${disponivel ? `<button type="button" class="card-plus" ${p.decant?`data-add-decant="${p.base}" data-volume="${opcaoDecantPadrao.ml}"`:`data-add="${p.nome}"`} aria-label="Adicionar ${DunaShop.escape(p.decant?p.base+" (decant)":p.nome)} ao pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></button><div class="card-qty card-qty-foto" data-card-qty hidden><button type="button" data-card-dec aria-label="Tirar um do pedido">−</button><span data-card-n aria-live="polite">1</span><button type="button" data-card-inc aria-label="Mais um no pedido">+</button></div><span class="card-added-tag" aria-hidden="true">✓ Adicionado</span>` : ""}
       ${p.decant?`<div class="decant-vial-detail" aria-hidden="true">
         <svg class="decant-vial-arrow" viewBox="0 0 42 30" fill="none">
           <path d="M3 5c13 1 22 7 29 19"/>
@@ -1199,7 +1199,7 @@ function cardHTML(p,i){
       ${disponivel ? `<button class="card-wa" ${p.decant?`data-add-decant="${p.base}" data-volume="${opcaoDecantPadrao.ml}"`:`data-add="${p.nome}"`}>
         <svg class="ic-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
         <span class="lbl">Adicionar</span>
-      </button>` : `<a class="card-wa card-notify" href="${waAvisoEstoque(nomeCompleto(p))}" target="_blank" rel="noopener">
+      </button><div class="card-qty card-qty-foot" data-card-qty hidden><button type="button" data-card-dec aria-label="Tirar um do pedido">−</button><span data-card-n aria-live="polite">1</span><button type="button" data-card-inc aria-label="Mais um no pedido">+</button></div>` : `<a class="card-wa card-notify" href="${waAvisoEstoque(nomeCompleto(p))}" target="_blank" rel="noopener">
         ${WHATSAPP_ICON}<span class="lbl"><span class="label-wide">Avise-me quando voltar</span><span class="label-compact">Avise-me</span></span>
       </a>`}
     </div>
@@ -1289,6 +1289,7 @@ function renderGrid(){
   }
   renderPaginacao(totalPaginas, total, paginado);
   renderFamilias(base);
+  syncCardsComCarrinho();
   const ativos = Object.values(sel).filter(v=>v!=="Todos" && v!=="Todas").length + Number(!!budgetMax) + Number(!!familiaAtiva);
   if(filterBadge){
     filterBadge.textContent = ativos;
@@ -1488,6 +1489,24 @@ document.querySelectorAll(".skin-wa[data-product]").forEach(link=>{
   link.insertAdjacentHTML("afterbegin", WHATSAPP_ICON);
 });
 
+// Card que já está no pedido: fica verde, mostra "Adicionado" e troca o botão por − quantidade +
+function chaveCarrinhoDoCard(card){
+  if(!card) return null;
+  const btnDecant = card.querySelector("[data-add-decant]");
+  if(btnDecant) return decantPorBaseEVolume.get(`${btnDecant.dataset.addDecant}|${btnDecant.dataset.volume}`)?.nome || null;
+  return card.querySelector("[data-add]")?.dataset.add || null;
+}
+function syncCardsComCarrinho(){
+  if(!grid) return;
+  let itens;
+  try{ itens = cart; }catch(e){ return; }   // primeira pintura do grid acontece antes do carrinho carregar
+  grid.querySelectorAll(".card[data-nome]").forEach(card=>{
+    const nome = chaveCarrinhoDoCard(card), n = (nome && itens[nome]) || 0;
+    card.classList.toggle("in-cart", n>0);
+    card.querySelectorAll("[data-card-qty]").forEach(q=>{ q.hidden = n===0; q.querySelector("[data-card-n]").textContent = n; });
+  });
+}
+
 // "+" sobre a foto: sem texto, então confirma com um ✓ rápido
 function marcarAdicionado(btn){
   if(!btn.classList.contains("card-plus") || btn.classList.contains("added")) return;
@@ -1503,6 +1522,12 @@ if(grid){
   // adicionar ao pedido a partir dos cards / abrir detalhes
   grid.addEventListener("click", e=>{
     if(e.target.closest(".discovery-actions, .card-name a")) return;
+    const qtyBtn = e.target.closest("[data-card-inc], [data-card-dec]");
+    if(qtyBtn){
+      const nome = chaveCarrinhoDoCard(qtyBtn.closest(".card"));
+      if(nome) setQty(nome, qtyBtn.hasAttribute("data-card-inc") ? 1 : -1);
+      return;
+    }
     const volumeBtn = e.target.closest("[data-decant-volume]");
     if(volumeBtn){
       const card = volumeBtn.closest(".card.is-decant");
@@ -1517,6 +1542,7 @@ if(grid){
       card.querySelector("[data-decant-unit]").textContent = `R$ ${dinheiroDecimal(opcao.precoMl)} por ml`;
       card.querySelector("[data-decant-total]").outerHTML = precoComPagamentoHTML(opcao.preco, true, 'data-decant-total=""', {...decant,...opcao});
       card.querySelectorAll("[data-add-decant]").forEach(b=>{ b.dataset.volume = opcao.ml; });
+      syncCardsComCarrinho();
       return;
     }
     const btnDecant = e.target.closest("[data-add-decant]");
@@ -1709,6 +1735,7 @@ function msgPedido(){
 function renderCart(){
   const removidos = Object.keys(cart).filter(nome=>!estaDisponivel(porNome[nome]));
   if(removidos.length){ removidos.forEach(nome=>delete cart[nome]); salvarCart(); }
+  syncCardsComCarrinho();
   if(!cartEl) return;
   const itens = Object.entries(cart).filter(([n])=>porNome[n]);
   const n = totalItens();
