@@ -49,7 +49,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="styles.css?v=38c459b06e" />
+<link rel="stylesheet" href="styles.css?v=c399e4e9d4" />
 <link rel="stylesheet" href="discovery.css?v=21b6904926" />
 <!-- Meta Pixel Code (não carrega se a pessoa recusou os cookies; ver consentimento.js) -->
 <script>
@@ -141,7 +141,7 @@ fbq('track', 'PageView');
   <div class="hero-inner">
     <div class="wrap">
       <div class="hero-content">
-        <p class="eyebrow">Perfumaria Premium · Árabes · Designer · Nicho</p>
+        <p class="eyebrow"><span class="eb-long">Perfumaria Premium · </span>Árabes · Designer · Nicho</p>
         <h1><span>Presença que se</span><span>sente <em class="gold">à distância.</em></span></h1>
         <p class="hero-lead">Do árabe à grife, do designer ao nicho — a fragrância certa, com a <em>curadoria da Duna</em>. Entrega para todo o Brasil.</p>
         <p class="hero-pix">Em até 3x sem juros · 5% OFF no Pix</p>
@@ -149,9 +149,9 @@ fbq('track', 'PageView');
           <a href="catalogo.html" class="btn btn-gold">Ver perfumes
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a href="#" class="btn btn-ghost" id="waHero" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm4.4 12c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.8 1-.3.1-.5 0a6.5 6.5 0 01-1.9-1.2 7.3 7.3 0 01-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.4.2-.4a.4.4 0 000-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1A5 5 0 009 12.5a11 11 0 004.2 3.7c1.6.6 1.9.5 2.3.5s1.4-.6 1.6-1.1.2-1 .1-1.1z"/></svg>
-            Pedir pelo WhatsApp
+          <a href="#quiz" class="btn btn-ghost hero-quiz">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" stroke-linejoin="round"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" stroke-linejoin="round"/></svg>
+            Fazer o quiz
           </a>
         </div>
       </div>
@@ -178,93 +178,23 @@ fbq('track', 'PageView');
   </div>
 </nav>
 
-<!-- ===================== NOVIDADES DA SEMANA ===================== -->
-  <section class="section-pad ofertas" id="ofertas" hidden>
-    <div class="wrap"><div class="section-head section-head--row"><div><p class="eyebrow">Preços especiais</p><h2>Ofertas em destaque</h2><p>Frascos selecionados e descontos também nos decants.</p></div><a href="catalogo.html?tipo=decants" class="text-link">Ver decants →</a></div><div class="nov-grid" id="ofertasGrid"></div></div>
-  </section>
-
-<section class="section-pad novidades" id="novidades">
+<div class="trust-strip" aria-label="Vantagens">
   <div class="wrap">
-    <div class="section-head section-head--row reveal">
-      <h2>Novidades</h2>
-      <a class="section-link" href="catalogo.html">Ver catálogo completo →</a>
-    </div>
-    <div class="nov-grid" id="novGrid"></div>
+    <span><b>5% OFF</b> no Pix</span>
+    <span><b>3x</b> sem juros</span>
+    <span><b>Entrega</b> para todo o Brasil</span>
   </div>
-</section>
-
-<!-- ===================== COLEÇÕES (navegação editorial) ===================== -->
-<section class="section-pad collections" id="colecoes">
-  <div class="wrap">
-    <div class="section-head section-head--row reveal">
-      <h2>Por onde começar</h2>
-      <p>Quatro caminhos pela coleção.</p>
-    </div>
-
-    <div class="col-grid">
-      <!-- Card grande: toda a coleção -->
-      <a class="col-card col-hero reveal" href="catalogo.html" aria-label="Ver toda a coleção de perfumes">
-        <div class="col-art"><img src="assets/dunes-bg.png" alt="" loading="lazy" /></div>
-        <div class="col-veil"></div>
-        <div class="col-body">
-          <p class="col-kicker">A curadoria completa</p>
-          <h3>Toda a coleção</h3>
-          <p class="col-desc">Cada fragrância da Duna num só lugar — com busca e filtros por gênero, ocasião e família olfativa.</p>
-          <span class="col-cta"><span class="col-count" data-count="todos"></span><i class="col-arrow" aria-hidden="true">→</i></span>
-        </div>
-      </a>
-
-      <!-- Arco: Marcas Árabes -->
-      <a class="col-card col-arch reveal" data-d="1" href="catalogo.html?colecao=arabes" aria-label="Ver perfumes de marcas árabes">
-        <div class="col-arch-window">
-          <div class="col-art"><img src="assets/p-atheeri.webp" alt="" loading="lazy" /></div>
-          <span class="col-arch-ring" aria-hidden="true"></span>
-        </div>
-        <div class="col-arch-info">
-          <p class="col-kicker">Lattafa · Armaf · Alhambra…</p>
-          <h3>Marcas árabes</h3>
-          <span class="col-cta"><span class="col-count" data-count="arabes"></span><i class="col-arrow" aria-hidden="true">→</i></span>
-        </div>
-      </a>
-
-      <!-- Arco: Nicho -->
-      <a class="col-card col-arch reveal" data-d="2" href="catalogo.html?colecao=nicho" aria-label="Ver perfumes de nicho">
-        <div class="col-arch-window">
-          <div class="col-art"><img src="assets/col-nicho.webp" alt="" loading="lazy" /></div>
-          <span class="col-arch-ring" aria-hidden="true"></span>
-        </div>
-        <div class="col-arch-info">
-          <p class="col-kicker">Casas autorais e raras</p>
-          <h3>Nicho</h3>
-          <span class="col-cta"><span class="col-count" data-count="nicho"></span><i class="col-arrow" aria-hidden="true">→</i></span>
-        </div>
-      </a>
-
-      <!-- Arco: Designer -->
-      <a class="col-card col-arch reveal" data-d="3" href="catalogo.html?colecao=designer" aria-label="Ver perfumes de designer">
-        <div class="col-arch-window">
-          <div class="col-art"><img src="assets/col-designer.webp" alt="" loading="lazy" /></div>
-          <span class="col-arch-ring" aria-hidden="true"></span>
-        </div>
-        <div class="col-arch-info">
-          <p class="col-kicker">As grifes que você ama</p>
-          <h3>Designer</h3>
-          <span class="col-cta"><span class="col-count" data-count="designer"></span><i class="col-arrow" aria-hidden="true">→</i></span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
+</div>
 
 <!-- ===================== COLEÇÃO ===================== -->
 <section class="section-pad" id="colecao">
   <div class="wrap">
     <div class="section-head section-head--row reveal">
-      <h2>Da coleção</h2>
-      <p>No catálogo você filtra por gênero, ocasião, família e orçamento.</p>
+      <h2 id="destaqueTitulo">Destaques</h2>
+      <a class="section-link" href="catalogo.html">Ver todos →</a>
     </div>
 
-    <div class="grid" id="grid" data-limit="6"></div>
+    <div class="grid" id="grid" data-limit="6" data-destaque></div>
 
     <div class="ver-todos reveal">
       <a href="catalogo.html" class="btn btn-gold btn-gold-lg">Ver todos os perfumes
@@ -372,6 +302,84 @@ fbq('track', 'PageView');
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Voltar
       </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NOVIDADES DA SEMANA ===================== -->
+  <section class="section-pad ofertas" id="ofertas" hidden>
+    <div class="wrap"><div class="section-head section-head--row"><div><p class="eyebrow">Preços especiais</p><h2>Ofertas em destaque</h2><p>Frascos selecionados e descontos também nos decants.</p></div><a href="catalogo.html?tipo=decants" class="text-link">Ver decants →</a></div><div class="nov-grid" id="ofertasGrid"></div></div>
+  </section>
+
+<section class="section-pad novidades" id="novidades">
+  <div class="wrap">
+    <div class="section-head section-head--row reveal">
+      <h2>Novidades</h2>
+      <a class="section-link" href="catalogo.html">Ver catálogo completo →</a>
+    </div>
+    <div class="nov-grid" id="novGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== COLEÇÕES (navegação editorial) ===================== -->
+<section class="section-pad collections" id="colecoes">
+  <div class="wrap">
+    <div class="section-head section-head--row reveal">
+      <h2>Por onde começar</h2>
+      <p>Quatro caminhos pela coleção.</p>
+    </div>
+
+    <div class="col-grid">
+      <!-- Card grande: toda a coleção -->
+      <a class="col-card col-hero reveal" href="catalogo.html" aria-label="Ver toda a coleção de perfumes">
+        <div class="col-art"><img src="assets/dunes-bg.png" alt="" loading="lazy" /></div>
+        <div class="col-veil"></div>
+        <div class="col-body">
+          <p class="col-kicker">A curadoria completa</p>
+          <h3>Toda a coleção</h3>
+          <p class="col-desc">Cada fragrância da Duna num só lugar — com busca e filtros por gênero, ocasião e família olfativa.</p>
+          <span class="col-cta"><span class="col-count" data-count="todos"></span><i class="col-arrow" aria-hidden="true">→</i></span>
+        </div>
+      </a>
+
+      <!-- Arco: Marcas Árabes -->
+      <a class="col-card col-arch reveal" data-d="1" href="catalogo.html?colecao=arabes" aria-label="Ver perfumes de marcas árabes">
+        <div class="col-arch-window">
+          <div class="col-art"><img src="assets/p-atheeri.webp" alt="" loading="lazy" /></div>
+          <span class="col-arch-ring" aria-hidden="true"></span>
+        </div>
+        <div class="col-arch-info">
+          <p class="col-kicker">Lattafa · Armaf · Alhambra…</p>
+          <h3>Marcas árabes</h3>
+          <span class="col-cta"><span class="col-count" data-count="arabes"></span><i class="col-arrow" aria-hidden="true">→</i></span>
+        </div>
+      </a>
+
+      <!-- Arco: Nicho -->
+      <a class="col-card col-arch reveal" data-d="2" href="catalogo.html?colecao=nicho" aria-label="Ver perfumes de nicho">
+        <div class="col-arch-window">
+          <div class="col-art"><img src="assets/col-nicho.webp" alt="" loading="lazy" /></div>
+          <span class="col-arch-ring" aria-hidden="true"></span>
+        </div>
+        <div class="col-arch-info">
+          <p class="col-kicker">Casas autorais e raras</p>
+          <h3>Nicho</h3>
+          <span class="col-cta"><span class="col-count" data-count="nicho"></span><i class="col-arrow" aria-hidden="true">→</i></span>
+        </div>
+      </a>
+
+      <!-- Arco: Designer -->
+      <a class="col-card col-arch reveal" data-d="3" href="catalogo.html?colecao=designer" aria-label="Ver perfumes de designer">
+        <div class="col-arch-window">
+          <div class="col-art"><img src="assets/col-designer.webp" alt="" loading="lazy" /></div>
+          <span class="col-arch-ring" aria-hidden="true"></span>
+        </div>
+        <div class="col-arch-info">
+          <p class="col-kicker">As grifes que você ama</p>
+          <h3>Designer</h3>
+          <span class="col-cta"><span class="col-count" data-count="designer"></span><i class="col-arrow" aria-hidden="true">→</i></span>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -524,7 +532,7 @@ fbq('track', 'PageView');
 <script defer src="consentimento.js?v=8df215de4c"></script>
 <script defer src="shop-core.js?v=99c766da29"></script>
 <script defer src="skincare-data.js?v=b455ab543a"></script>
-<script defer src="app.js?v=c5ea1c2611"></script>
+<script defer src="app.js?v=ee0c71c887"></script>
 <script defer src="discovery.js?v=bc17d451c7"></script>
 </body>
 </html>

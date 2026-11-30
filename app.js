@@ -22,6 +22,19 @@ const compactMobile = window.matchMedia("(max-width: 620px)").matches;
    ===================================================================== */
 // preco: null  →  mostra "Sob consulta" (troque pelo valor, ex: preco:199, quando tiver os preços)
 // campo opcional: colecao:"arabes" | "nicho" | "designer"  → sem o campo, o perfume conta como "arabes"
+/* ⭐ MAIS PROCURADOS (home) — o Josué escolhe a ordem.
+   Escreva o nome como está em PERFUMES (ex.: "Khamrah") ou com a marca (ex.: "Lattafa Khamrah").
+   Com a lista vazia, a seção aparece como "Destaques" (perfumes Novos em estoque). */
+const MAIS_PROCURADOS = [   // escolhidos pelo Josué em 30/11/2026; esgotado fica de fora até voltar
+  "Supremacy Collector’s Edition",
+  "Afeef",
+  "Atheeri",
+  "Regent",
+  "Dalal",
+  "Sabah Al Ward",
+  "Club de Nuit Intense Man",
+];
+
 const PERFUMES = [
   { nome:"Shagaf Al Ward", marca:"Al Wataniah", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:259, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-shagaf-al-ward.png", desc:"Shagaf Al Ward, de Al Wataniah, em frasco de 100 ml." },
   { nome:"Shagaf Al Ward Gardenia", marca:"Al Wataniah", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:399, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-shagaf-al-ward-gardenia.png", desc:"Shagaf Al Ward Gardenia, de Al Wataniah, em frasco de 100 ml." },
@@ -1206,6 +1219,17 @@ function cardHTML(p,i){
   </article>`;
 }
 
+// Home: "Mais procurados" (lista do Josué) e, sem lista, "Destaques" (Novos em estoque)
+function listaDestaque(list){
+  const chave = p => [normaliza(p.nome), normaliza(nomeCompleto(p))];
+  const escolhidos = MAIS_PROCURADOS.map(n=>normaliza(n))
+    .map(n=>list.find(p=>estaDisponivel(p) && chave(p).includes(n))).filter(Boolean);
+  const titulo = document.getElementById("destaqueTitulo");
+  if(titulo) titulo.textContent = escolhidos.length ? "Mais procurados" : "Destaques";
+  const resto = list.filter(p=>!escolhidos.includes(p));
+  return [...new Set([...escolhidos, ...resto])];
+}
+
 // Versátil aparece tanto em Dia quanto em Noite
 function passaFiltros(p, ignorarFamilia=false){
   if(!DunaShop.matchesBudget(p, budgetMax)) return false;
@@ -1238,6 +1262,7 @@ function renderGrid(){
     if(paginaAtual>1) url.searchParams.set("pagina", paginaAtual); else url.searchParams.delete("pagina");
     history.replaceState(null,"",url);
   }
+  if(lim>0 && grid.hasAttribute("data-destaque") && !busca) list = listaDestaque(list);
   if(lim>0) list = list.slice(0, lim);
   else if(paginado) list = list.slice((paginaAtual-1)*ITENS_POR_PAGINA, paginaAtual*ITENS_POR_PAGINA);
 

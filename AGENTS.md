@@ -26,7 +26,8 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 
 ## Decisões do projeto (já aprovadas — não refazer sem pedido)
 
-- Manter o hero original da página inicial. Três redesenhos foram recusados.
+- Manter o hero original da página inicial (vídeo, frase “Presença que se sente à distância”). Três redesenhos foram recusados. Em 30/11/2026 o Josué aprovou a capa compacta no celular (só frase + “Ver perfumes” e “Fazer o quiz”) e o botão do quiz no lugar do WhatsApp em todas as telas.
+- Home (30/11/2026): capa → categorias com foto → faixa “5% OFF no Pix · 3x sem juros · Entrega” → **Mais procurados** → quiz → ofertas/novidades → resto. A lista dos Mais procurados é `MAIS_PROCURADOS` no topo do `app.js` (o Josué escolhe; esgotado some até voltar; lista vazia mostra “Destaques”).
 - Sem depoimentos/avaliações no site até existirem clientes reais.
 - Barra inferior no celular: Perfumes, Decants, Skincare, Buscar, Pedido. A aba da página atual fica marcada.
 - Nos decants, o termo é “vidrinho de decant” (não “frasco incluso”, que confunde com o frasco do perfume). Não mostrar ao cliente o preço do vidrinho (decisão de 30/11/2026): só dizer que ele vem incluso e que não é o frasco original.

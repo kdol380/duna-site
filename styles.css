@@ -2524,3 +2524,33 @@ details.cart-breakdown > div{ margin-top:4px; }
   .card.in-cart .card-added-tag{ font-size:.66rem; padding:4px 8px; }
 }
 .card.in-cart .card-top{ visibility:hidden; }
+
+/* =====================================================================
+   CAPA + QUIZ + MAIS PROCURADOS (30/11/2026)
+   Capa compacta no celular (frase + Ver perfumes / Fazer o quiz), faixa de
+   vantagens e o quiz logo depois dos Mais procurados.
+   ===================================================================== */
+.trust-strip{ background:var(--grafite, #161410); color:var(--branco-q); }
+.trust-strip .wrap{ display:flex; justify-content:center; gap:28px; padding-top:12px; padding-bottom:12px; flex-wrap:wrap; }
+.trust-strip span{ font:400 .82rem/1.2 var(--sans); color:rgba(246,240,225,.78); white-space:nowrap; }
+.trust-strip b{ font-weight:700; color:var(--ouro-claro, #CDAB63); }
+.trust-strip span:first-child b{ color:#fff; background:var(--pix); padding:2px 7px; border-radius:6px; }
+.hero-quiz svg{ width:18px; height:18px; }
+@media (max-width:760px){
+  body.has-searchpill .hero, .hero{ min-height:0 !important; padding:150px 0 30px !important; }
+  .hero .eb-long{ display:none; }
+  .hero h1{ font-size:2.35rem !important; line-height:1.04; margin:8px 0 0; }
+  .hero-lead, .hero-pix, .hero .scroll-hint{ display:none !important; }
+  .hero-cta{ flex-direction:row !important; gap:10px !important; margin-top:20px !important; }
+  .hero-cta .btn{ flex:1; min-width:0; padding:13px 10px !important; font-size:.74rem !important; letter-spacing:.08em; }
+  .hero-cta .btn svg{ width:15px; height:15px; }
+  .trust-strip .wrap{ justify-content:space-between; gap:6px; padding:10px 16px; flex-wrap:nowrap; }
+  .trust-strip span{ font-size:.7rem; white-space:normal; text-align:center; line-height:1.25; }
+  .trust-strip span:first-child b{ padding:1px 5px; }
+  #colecao{ padding-top:26px !important; padding-bottom:22px !important; }
+  #colecao .section-head{ margin-bottom:14px !important; align-items:baseline; }
+  #colecao .section-head h2{ font-size:1.9rem; }
+  #colecao .ver-todos{ margin-top:16px; }
+}
+@media (max-width:760px){ .grid .card .card-top{ display:none !important; } }
+@media (max-width:760px){ #colecao .card .card-fam{ display:none !important; } }
