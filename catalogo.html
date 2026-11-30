@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="styles.css?v=ea8ea59b4b" />
+<link rel="stylesheet" href="styles.css?v=94a16b8cea" />
 <link rel="stylesheet" href="discovery.css?v=21b6904926" />
 <!-- Meta Pixel Code (não carrega se a pessoa recusou os cookies; ver consentimento.js) -->
 <script>
@@ -56,7 +56,7 @@ fbq('track', 'PageView');
 
 <!-- ===================== BARRA DE ANÚNCIO ===================== -->
 <div class="announce" role="note">
-  <span>Entrega para todo o Brasil</span><i aria-hidden="true"></i><span>Pedido fácil pelo WhatsApp</span><i aria-hidden="true" class="an-3"></i><span class="an-3">Curadoria honesta</span>
+  <span class="an-pix"><b>5% OFF no Pix</b><em> · Entrega para todo o Brasil</em></span><i aria-hidden="true"></i><span>Pedido fácil pelo WhatsApp</span><i aria-hidden="true" class="an-3"></i><span class="an-3">Curadoria honesta</span>
 </div>
 
 <!-- ===================== PRÉ-LOADER ===================== -->
@@ -162,7 +162,8 @@ fbq('track', 'PageView');
     <div class="cat-toolbar">
       <div class="cat-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
-        <input type="search" id="catSearch" placeholder="Buscar por nome, marca ou nota…" aria-label="Buscar perfume" autocomplete="off" />
+        <input type="search" id="catSearch" placeholder="Busque por nome, marca, nota ou estilo (ex.: doce, baunilha)" aria-label="Buscar perfume" autocomplete="off" aria-controls="catSuggest" />
+        <div class="cat-suggest" id="catSuggest" hidden></div>
       </div>
       <div class="cat-actions">
         <div class="col-brands" id="colBrands">
@@ -189,6 +190,7 @@ fbq('track', 'PageView');
         </label>
       </div>
     </div>
+    <div class="fam-bar" id="famBar" hidden></div>
     <div class="cat-filter-summary" aria-live="polite">
       <span id="catResultCount">—</span>
       <button id="catClearFilters" type="button" hidden>Limpar filtros</button>
@@ -272,9 +274,9 @@ fbq('track', 'PageView');
 </a>
 
 <script defer src="consentimento.js?v=8df215de4c"></script>
-<script defer src="shop-core.js?v=dd72ac7ce4"></script>
+<script defer src="shop-core.js?v=99c766da29"></script>
 <script defer src="skincare-data.js?v=b455ab543a"></script>
-<script defer src="app.js?v=7955b6ddc9"></script>
-<script defer src="discovery.js?v=7bfff45c87"></script>
+<script defer src="app.js?v=2aba2a043b"></script>
+<script defer src="discovery.js?v=7a5db257e8"></script>
 </body>
 </html>

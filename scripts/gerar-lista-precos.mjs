@@ -1,4 +1,4 @@
-// Gera lista.html: todos os perfumes, decants e skincare numa página só, com preço padrão e desconto no Pix.
+// Gera lista.html: todos os perfumes, decants e skincare numa página só, com preço em até 3x sem juros e 5% OFF no Pix.
 // A mesma página é a fonte do PDF (scripts/gerar-lista-pdf.mjs). Não edite lista.html à mão.
 // Uso: node scripts/gerar-lista-precos.mjs   (gerar-paginas-produtos.mjs já chama este script)
 import fs from 'node:fs/promises';
@@ -28,7 +28,7 @@ for (const p of [...perfumes, ...skincare]) {
 
 function precoHTML(p) {
   if (!disponivel(p)) return '<div class="li-preco is-esgotado"><strong>Esgotado</strong></div>';
-  return `<div class="li-preco"><strong>${money(S.cardPrice(p.preco))}</strong><small>até 3x sem juros</small><small>5% de desconto no Pix</small></div>`;
+  return `<div class="li-preco"><strong>${money(S.cardPrice(p.preco))}</strong><small>em até ${S.INSTALLMENTS}x de ${money(S.installment(S.cardPrice(p.preco)))} sem juros</small><small>5% OFF no Pix</small></div>`;
 }
 function pedirHTML(p, msg) {
   const href = disponivel(p) ? waLink(msg) : waLink(`Olá, Duna! Gostaria de saber sobre a disponibilidade do ${nomeCompleto(p)}, avise-me quando o produto voltar ao estoque !`);
@@ -37,7 +37,7 @@ function pedirHTML(p, msg) {
 function itemProduto(p) {
   const meta = p.tipo === 'skincare' ? p.resumo : [perfilOlfativo(p), p.tamanho].filter(Boolean).join(' · ');
   const q = p.tipo === 'skincare' ? busca(p.nome, p.marca, p.resumo) : busca(p.nome, p.marca, p.genero, p.familia, p.acorde, p.inspiracao, p.notas?.topo, p.notas?.coracao, p.notas?.fundo, p.tamanho);
-  const msg = `Olá, Duna! Vi na lista de preços e tenho interesse no ${nomeCompleto(p)} (${p.tamanho}) — ${money(p.preco)} no Pix. Pode confirmar disponibilidade, frete e prazo?`;
+  const msg = `Olá, Duna! Vi na lista de preços e tenho interesse no ${nomeCompleto(p)} (${p.tamanho}) — ${money(S.cardPrice(p.preco))} em até ${S.INSTALLMENTS}x sem juros ou ${money(S.pixPrice(S.cardPrice(p.preco)))} no Pix. Pode confirmar disponibilidade, frete e prazo?`;
   return `<li class="li${disponivel(p) ? '' : ' is-esgotado'}" data-g="${esc(p.genero || '')}" data-m="${esc(marcaBase(p))}" data-d="${disponivel(p) ? 1 : 0}" data-q="${esc(q)}">`
     + `<img src="${esc(p.foto)}" alt="" width="44" height="44" loading="lazy" decoding="async">`
     + `<div class="li-info"><a class="li-nome" href="${S.productURL(p)}"><span class="li-marca">${esc(p.marca)}</span> ${esc(p.nome)}</a><span class="li-meta">${esc(meta)}</span>${p.inspiracao ? `<span class="li-notas so-pdf">${esc(p.inspiracao)}</span>` : ''}</div>`
@@ -48,12 +48,12 @@ function itemDecant(d) {
   const msg = `Olá, Duna! Vi na lista de preços e tenho interesse no decant de ${nomeCompleto(d)}. Pode confirmar disponibilidade, frete e prazo?`;
   return `<li class="li li-decant" data-g="${esc(d.genero || '')}" data-m="${esc(marcaBase(d))}" data-d="1" data-q="${esc(q)}">`
     + `<div class="li-info"><a class="li-nome" href="${S.productURL(d)}"><span class="li-marca">${esc(d.marca)}</span> ${esc(d.base)}</a><span class="li-meta">${esc(perfilOlfativo(d))}</span></div>`
-    + `<div class="li-ml">${d.opcoes.map(o => `<span><b>${o.ml} ml</b>${money(S.cardPrice(o.preco))}<small>até 3x sem juros</small><small>5% de desconto no Pix</small></span>`).join('')}</div>`
+    + `<div class="li-ml">${d.opcoes.map(o => `<span><b>${o.ml} ml</b>${money(S.cardPrice(o.preco))}<small>em até 3x sem juros</small><small>5% OFF no Pix</small></span>`).join('')}</div>`
     + pedirHTML(d, msg) + '</li>';
 }
 const lista = itens => `<ul class="lista-itens">${itens.join('')}</ul>`;
 
-// ---- Perfumes: gênero → faixa de preço no Pix; esgotados no fim de cada gênero.
+// ---- Perfumes: gênero → faixa de preço; esgotados no fim de cada gênero.
 const indicePerfumes = [];
 const blocosPerfumes = GENEROS.map(([genero, slug, titulo]) => {
   const todos = perfumes.filter(p => p.genero === genero);
@@ -103,12 +103,12 @@ const main = `<main class="lista-main" id="conteudo">
 <img class="lista-logo so-pdf" src="assets/logo-assinatura.png" alt="Duna Fragrâncias" width="472" height="112">
 <p class="lista-eyebrow so-pdf">Perfumes · Decants · Skincare</p>
 <h1>Lista de <span class="gold">preços</span></h1>
-<p class="lista-lead">Perfumes, decants e skincare da Duna numa página só. Preço por unidade, sem frete. 5% de desconto no Pix.</p>
+<p class="lista-lead">Perfumes, decants e skincare da Duna numa página só. Um preço só, por unidade e sem frete: vale em até 3x sem juros, e no Pix você ganha 5% OFF.</p>
 <p class="lista-data so-pdf" data-lista-data>Lista atualizada em <time></time>. A versão mais recente fica em dunafragrancias.com.br/lista.</p>
 <div class="lista-acoes so-web"><a class="btn btn-gold" href="${PDF_ARQUIVO}?v=${versaoPDF}" download="Duna-Lista-de-Precos.pdf" data-lista-pdf>Baixar PDF</a><button type="button" class="btn btn-line-dark" data-lista-enviar hidden>Enviar o PDF</button></div>
 <ul class="lista-regras so-pdf">
 <li>Preço por unidade, sem frete. Frete e prazo a confirmar no atendimento.</li>
-<li>Preço padrão em destaque. 5% de desconto no Pix.</li>
+<li>O preço em destaque vale em até 3x sem juros. No Pix, 5% OFF.</li>
 <li>Toque no nome para ver notas e detalhes. Em “Pedir”, a mensagem vai pronta para o WhatsApp.</li>
 </ul>
 ${indice}
@@ -129,7 +129,7 @@ ${conteudo}
 
 // ---- Casca: mesmo cabeçalho, menu, rodapé, pedido e scripts do catálogo.
 let html = await fs.readFile(path.join(root, 'catalogo.html'), 'utf8');
-const descricao = 'Lista de preços da Duna Fragrâncias: perfumes árabes, decants e skincare com preço padrão e desconto no Pix. Baixe em PDF ou peça pelo WhatsApp.';
+const descricao = 'Lista de preços da Duna Fragrâncias: perfumes árabes, decants e skincare com preço em até 3x sem juros e 5% OFF no Pix. Baixe em PDF ou peça pelo WhatsApp.';
 const url = new URL('lista', SITE).href;
 html = html.replace(/<title>[\s\S]*?<\/title>/, '<title>Lista de preços · Duna Fragrâncias</title>')
   .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(descricao)}" />`)

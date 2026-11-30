@@ -26,7 +26,7 @@ const PERFUMES = [
   { nome:"Shagaf Al Ward", marca:"Al Wataniah", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:259, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-shagaf-al-ward.png", desc:"Shagaf Al Ward, de Al Wataniah, em frasco de 100 ml." },
   { nome:"Shagaf Al Ward Gardenia", marca:"Al Wataniah", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:399, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-shagaf-al-ward-gardenia.png", desc:"Shagaf Al Ward Gardenia, de Al Wataniah, em frasco de 100 ml." },
   { nome:"Club de Nuit Iconic", marca:"Armaf", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:389, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{topo:"", coracao:"", fundo:""}, accent:"#b9944c", foto:"assets/p-club-de-nuit-iconic.png", desc:"Club de Nuit Iconic, de Armaf, em frasco de 105 ml." },
-  { nome:"Delilah Viola", marca:"Maison Alhambra", inspiracao:"pera, violeta e baunilha", familia:"Floral", acorde:"Frutado", genero:"Unissex", periodo:"",
+  { nome:"Delilah Viola", marca:"Maison Alhambra", inspiracao:"pera, violeta e baunilha", familia:"Floral", acorde:"Frutado", genero:"Feminino", periodo:"",
     ocasiao:"", intensidade:"", preco:369, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:369, disponivelDecant:true,
     notas:{ topo:"Pera · Mandarina · Bergamota · Pêssego", coracao:"Lilás · Violeta · Lírio-do-vale · Lavanda", fundo:"Almíscar Branco · Creme · Sândalo · Patchouli · Baunilha" },
@@ -627,10 +627,12 @@ const precoCartao = valorPix => DunaShop.cardPrice(valorPix); // regra em shop-c
 function precoComPagamentoHTML(valorPix, disponivel=true, attrs="", produto=null){
   if(!(typeof valorPix === "number" && valorPix > 0)) return `<span class="preco-consulta">Sob consulta</span>`;
   if(!disponivel) return `<span class="card-price card-price-soldout"><s>${moeda(precoCartao(valorPix))}</s></span>`;
-  const cartao = precoCartao(valorPix);
+  // Preço único: o valor exibido vale em até 3x sem juros; no Pix entra 5% off.
+  const preco = precoCartao(valorPix);
   return `<div class="card-payment" ${attrs}>${DunaShop.promotionHTML(produto)}
-    <span class="card-card-price">${moeda(cartao)} <small>até 3x sem juros</small></span>
-    <span class="card-pix-price"><span>5% de desconto no Pix</span></span>
+    <span class="card-card-price">${moeda(preco)}</span>
+    <span class="card-installment">${DunaShop.INSTALLMENTS}x de ${moeda(DunaShop.installment(preco))} sem juros</span>
+    <span class="card-pix-badge">${DunaShop.PIX_DISCOUNT_PCT}% OFF no Pix</span>
   </div>`;
 }
 // nome com marca, para mensagens
@@ -680,7 +682,7 @@ function piramideHTML(p){
 }
 
 function waProduto(p){
-  return waLink(`Olá, Duna! Tenho interesse no ${nomeCompleto(p)} (${p.tamanho}) — ${temPreco(p) ? moeda(precoCartao(p.preco))+" no cartão" : "valor a combinar"}. Ainda está disponível?`);
+  return waLink(`Olá, Duna! Tenho interesse no ${nomeCompleto(p)} (${p.tamanho}) — ${temPreco(p) ? moeda(precoCartao(p.preco))+` (em até ${DunaShop.INSTALLMENTS}x sem juros ou ${DunaShop.PIX_DISCOUNT_PCT}% OFF no Pix)` : "valor a combinar"}. Ainda está disponível?`);
 }
 // liga os botões fixos de WhatsApp (só os que existirem na página)
 ["waNav","waHero","waBottom","waFloat","waFoot1","waFoot2","waMobile"].forEach(id=>{
@@ -816,15 +818,29 @@ const perfisUnicos = Array.from(new Set(PERFUMES.map(perfilOlfativo)));
 const GRUPOS = [
   { key:"estoque", label:"Disponibilidade", opts:["Todos","Disponível agora"] },
   { key:"genero",  label:"Gênero",          opts:["Todos","Masculino","Feminino","Unissex"] },
-  { key:"periodo", label:"Ocasião",         opts:["Todas","Dia","Noite","Versátil"] },
-  { key:"perfil",  label:"Perfil olfativo", opts:["Todos", ...perfisUnicos], secondary:true }
+  { key:"periodo", label:"Ocasião",         opts:["Todas","Dia","Noite","Versátil"] }
 ];
 const sel = { estoque:"Todos", genero:"Todos", periodo:"Todas", perfil:"Todos" };
+/* Famílias olfativas (29/11/2026): barra visível no catálogo, em dois níveis.
+   Nível 1 = campo "familia" do produto; nível 2 = "acorde" (só os que existem nos dados). */
+const FAMILIAS = [
+  { key:"Floral",     label:"Floral",               dica:"rosa, jasmim, frutas" },
+  { key:"Gourmand",   label:"Doce · Gourmand",      dica:"baunilha, caramelo, café" },
+  { key:"Amadeirado", label:"Amadeirado",           dica:"madeiras, âmbar, oud" },
+  { key:"Cítrico",    label:"Fresco · Cítrico",     dica:"cítricos, marinho, verde" },
+  { key:"Oriental",   label:"Oriental · Especiado", dica:"especiarias, tabaco" }
+];
+let familiaAtiva = null, acordeAtivo = null;
+{
+  const q = new URLSearchParams(location.search);
+  const f = q.get("familia");
+  if(f && FAMILIAS.some(x=>x.key===f)){ familiaAtiva = f; acordeAtivo = q.get("acorde") || null; }
+}
 let busca = "";          // texto da busca (normalizado)
 let ordem = "padrao";    // ordenação atual
 const ITENS_POR_PAGINA = 32;
 let budgetMax = DunaShop.budget(new URLSearchParams(location.search).get("ate"));
-let budgetPayment = new URLSearchParams(location.search).get("pagamento")==="cartao" ? "cartao" : "pix";
+let budgetPayment = "preco"; // orçamento compara com o preço exibido (antes havia Pix/cartão)
 let shippingCEP = "";
 let paginaAtual = Math.max(1, Number(new URLSearchParams(location.search).get("pagina")) || 1);
 
@@ -899,7 +915,7 @@ const DECANTS = PERFUMES.filter(podeDecant).map(p => {
 const DECANT_VARIANTS = DECANTS.flatMap(d=>d.opcoes.map(opcao=>({
   ...d,
   nome:`${d.base} · Decant ${opcao.ml}ml`,
-  tamanho:`${opcao.ml} ml · vidrinho de decant incluso`,
+  tamanho:`${opcao.ml} ml`,
   preco:opcao.preco,
   precoAnterior:opcao.precoAnterior, precoPromocional:opcao.precoPromocional,
   precoLiquido:opcao.precoLiquido,
@@ -1013,18 +1029,79 @@ function limparProdutoDaURL(){
   url.searchParams.delete("produto");
   history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
 }
-function passaBusca(p){
-  if(!busca) return true;
-  const alvo = normaliza([p.nome, p.marca, perfilOlfativo(p), p.familia, p.inspiracao, p.notas.topo, p.notas.coracao, p.notas.fundo].join(" "));
-  return busca.split(/\s+/).every(t => alvo.includes(t));
+/* Busca (29/11/2026): sem acento, com sinônimos ("doce" acha gourmand/baunilha),
+   tolerância a um erro de digitação ("bauniha", "lataffa") e resultado mais relevante primeiro. */
+const BUSCA_SINONIMOS = {
+  doce:["gourmand","doce","caramelo","pralin"], adocicado:["gourmand","doce","caramelo"],
+  gourmand:["gourmand","baunilha","caramelo","cafe","chocolate"],
+  fresco:["citric","aquatic","marinh","verde","fresc"], refrescante:["citric","aquatic","marinh","verde","fresc"],
+  citrico:["citric","bergamota","limao","mandarina","toranja"], aquatico:["aquatic","marinh"],
+  amadeirado:["amadeirad","madeira","cedro","sandalo","vetiver","oud"], madeira:["amadeirad","madeira","cedro","sandalo"],
+  floral:["floral","flor","rosa","jasmim"], flor:["floral","flor","rosa","jasmim"], florais:["floral","flor"],
+  especiado:["especiad","canela","acafrao","pimenta","cardamomo"], oriental:["oriental","especiad","ambar","incenso"],
+  frutado:["frutad","fruta","maca","pera","lichia","abacaxi"], fruta:["frutad","fruta","maca","pera","lichia","abacaxi"],
+  arabe:["arabe"], arabes:["arabe"], cafe:["cafe","qahwa"], ambar:["ambar"], couro:["couro"],
+  masculino:["masculino","unissex"], feminino:["feminino","unissex"], homem:["masculino"], mulher:["feminino"]
+};
+const BUSCA_IGNORAR = new Set(["de","da","do","das","dos","e","com","para","pra","o","a","um","uma","perfume","perfumes"]);
+const _textoBusca = new WeakMap();
+function textoBusca(p){
+  if(!_textoBusca.has(p)){
+    const t = normaliza([nomeCompleto(p), p.base, perfilOlfativo(p), p.familia, p.acorde, p.inspiracao, p.genero, p.periodo,
+      colecaoDe(p)==="arabes" ? "arabe" : colecaoDe(p), p.decant ? "decant" : "", p.notas?.topo, p.notas?.coracao, p.notas?.fundo].join(" "));
+    _textoBusca.set(p, { alvo:t, palavras:t.split(/[^a-z0-9]+/).filter(w=>w.length>=3) });
+  }
+  return _textoBusca.get(p);
 }
+// distância de edição com troca de letras vizinhas (lataffa ↔ lattafa = 1)
+function distancia(a,b,max){
+  if(Math.abs(a.length-b.length)>max) return max+1;
+  const d = Array.from({length:a.length+1},(_,i)=>{ const r=new Array(b.length+1).fill(0); r[0]=i; return r; });
+  for(let j=0;j<=b.length;j++) d[0][j]=j;
+  for(let i=1;i<=a.length;i++){
+    let menor=Infinity;
+    for(let j=1;j<=b.length;j++){
+      const c = a[i-1]===b[j-1] ? 0 : 1;
+      d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+c);
+      if(i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2]+1);
+      menor = Math.min(menor, d[i][j]);
+    }
+    if(menor>max) return max+1;
+  }
+  return d[a.length][b.length];
+}
+const termosBusca = termo => normaliza(termo).split(/\s+/).filter(t=>t && !BUSCA_IGNORAR.has(t));
+function pontuacaoTermo(p, termo){
+  const termos = termosBusca(termo);
+  if(!termos.length) return 1;
+  const {alvo, palavras} = textoBusca(p);
+  let score = 0;
+  for(const t of termos){
+    const raiz = t.length>4 ? t.replace(/s$/,"") : t;
+    const sinonimos = BUSCA_SINONIMOS[t] || BUSCA_SINONIMOS[raiz];
+    if(alvo.includes(raiz)){ score += 3; continue; }
+    if(sinonimos){
+      const hits = sinonimos.filter(a=>a.includes(" ") ? alvo.includes(a) : palavras.some(w=>w.startsWith(a))).length;
+      if(hits){ score += 1 + Math.min(hits,3)*.5; continue; }
+    }
+    const tol = raiz.length>=7 ? 2 : (raiz.length>=5 ? 1 : 0);
+    if(tol && palavras.some(w=>distancia(w.slice(0,raiz.length+tol),raiz,tol)<=tol)){ score += 1; continue; }
+    return 0;
+  }
+  const nome = normaliza(nomeCompleto(p));
+  if(nome.includes(termos.join(" "))) score += 6;
+  else if(termos.every(t=>nome.includes(t))) score += 3;
+  return score;
+}
+function pontuacaoBusca(p){ return busca ? pontuacaoTermo(p, busca) : 1; }
+function passaBusca(p){ return !busca || pontuacaoBusca(p)>0; }
 function ordenar(list){
   const arr = list.slice();
   arr.sort((a,b)=>{
     // Produtos disponíveis sempre aparecem antes dos esgotados.
     const estoque = Number(estaDisponivel(b)) - Number(estaDisponivel(a));
     if(estoque) return estoque;
-    if(ordem==="padrao")          return Number(b.selo==="Novo") - Number(a.selo==="Novo");
+    if(ordem==="padrao")          return (busca ? pontuacaoBusca(b)-pontuacaoBusca(a) : 0) || Number(b.selo==="Novo") - Number(a.selo==="Novo");
     if(ordem==="preco-asc")       return (temPreco(a)?a.preco:Infinity) - (temPreco(b)?b.preco:Infinity);
     if(ordem==="preco-desc")      return (temPreco(b)?b.preco:-Infinity) - (temPreco(a)?a.preco:-Infinity);
     if(ordem==="nome")            return nomeCompleto(a).localeCompare(nomeCompleto(b), "pt");
@@ -1110,14 +1187,13 @@ function cardHTML(p,i){
     </div>
     ${p.marca ? `<p class="card-brand">${p.marca}</p>` : ""}
     <h3 class="card-name"><a href="${DunaShop.productURL(p)}">${p.decant?p.base:p.nome}</a></h3>
-    <p class="card-fam">${p.decant?"Perfume original em vidrinho de decant":p.inspiracao}</p>
+    <p class="card-fam">${p.decant?"O perfume original, em decant":p.inspiracao}</p>
     <button type="button" class="card-hint" data-quick="${p.nome}">Ver detalhes</button>
     ${seletorDecantHTML(p)}
     <div class="card-foot">
       <div class="card-meta">
         <span class="card-size" ${p.decant?"data-decant-unit":""}>${p.decant?`R$ ${dinheiroDecimal(opcaoDecantPadrao.precoMl)} por ml`:p.tamanho}</span>
         ${precoComPagamentoHTML(p.decant?opcaoDecantPadrao.preco:p.preco, disponivel, p.decant?'data-decant-total=""':"", p)}
-        ${p.decant?`<span class="decant-bottle-note">inclui o vidrinho de decant (R$ ${DECANT_FRASCO})</span>`:""}
       </div>
       ${disponivel ? `<button class="card-wa" ${p.decant?`data-add-decant="${p.base}" data-volume="${opcaoDecantPadrao.ml}"`:`data-add="${p.nome}"`}>
         <svg class="ic-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
@@ -1130,8 +1206,10 @@ function cardHTML(p,i){
 }
 
 // Versátil aparece tanto em Dia quanto em Noite
-function passaFiltros(p){
-  if(!DunaShop.matchesBudget(p, budgetMax, budgetPayment)) return false;
+function passaFiltros(p, ignorarFamilia=false){
+  if(!DunaShop.matchesBudget(p, budgetMax)) return false;
+  if(!ignorarFamilia && familiaAtiva && p.familia!==familiaAtiva) return false;
+  if(!ignorarFamilia && familiaAtiva && acordeAtivo && p.acorde!==acordeAtivo) return false;
   if(colecaoAtiva!=="todos" && colecaoDe(p)!==colecaoAtiva) return false;
   if(marcaAtiva && marcaBase(p)!==marcaAtiva) return false;
   if(tipoAtivo==="bodyspray" && !ehBodySpray(p)) return false;
@@ -1148,7 +1226,7 @@ function passaFiltros(p){
 function renderGrid(){
   if(!grid) return;
   const base = tipoAtivo==="decants" ? DECANTS : PERFUMES;
-  let list = ordenar(base.filter(passaFiltros).filter(passaBusca));
+  let list = ordenar(base.filter(p=>passaFiltros(p)).filter(passaBusca));
   const total = list.length;
   const lim = parseInt(grid.dataset.limit||"0", 10);   // prévia da home
   const paginado = lim===0 && !!paginationEl;
@@ -1203,13 +1281,14 @@ function renderGrid(){
   if(resultCountEl){
     const inicio = total ? (paginaAtual-1)*ITENS_POR_PAGINA+1 : 0;
     const fim = Math.min(paginaAtual*ITENS_POR_PAGINA, total);
-    const faixaOrcamento = budgetMax ? ` · até ${moeda(budgetMax)} ${budgetPayment==="cartao" ? "no cartão" : "no Pix"}` : "";
+    const faixaOrcamento = budgetMax ? ` · até ${moeda(budgetMax)}` : "";
     resultCountEl.textContent = (paginado && total>ITENS_POR_PAGINA
       ? `${inicio}–${fim} de ${total} resultados`
       : total + (total===1 ? " resultado" : " resultados")) + faixaOrcamento;
   }
   renderPaginacao(totalPaginas, total, paginado);
-  const ativos = Object.values(sel).filter(v=>v!=="Todos" && v!=="Todas").length + Number(!!budgetMax);
+  renderFamilias(base);
+  const ativos = Object.values(sel).filter(v=>v!=="Todos" && v!=="Todas").length + Number(!!budgetMax) + Number(!!familiaAtiva);
   if(filterBadge){
     filterBadge.textContent = ativos;
     filterBadge.hidden = ativos===0;
@@ -1258,8 +1337,50 @@ if(paginationEl){
   });
 }
 
+const famBar = document.getElementById("famBar");
+function renderFamilias(base){
+  if(!famBar) return;
+  const universo = base.filter(p=>passaFiltros(p,true) && passaBusca(p));
+  const conta = f => universo.filter(p=>p.familia===f).length;
+  const familias = FAMILIAS.map(f=>({...f, n:conta(f.key)})).filter(f=>f.n>0 || f.key===familiaAtiva);
+  const acordes = familiaAtiva
+    ? Array.from(universo.filter(p=>p.familia===familiaAtiva && p.acorde).reduce((m,p)=>m.set(p.acorde,(m.get(p.acorde)||0)+1), new Map()))
+        .sort((a,b)=>b[1]-a[1])
+    : [];
+  famBar.hidden = !familias.length;
+  famBar.innerHTML = `
+    <div class="fam-head"><span class="fam-title">Famílias olfativas</span>${familiaAtiva?`<button type="button" class="fam-clear" data-fam="">Ver todas</button>`:""}</div>
+    <div class="fam-row" role="group" aria-label="Filtrar por família olfativa">
+      ${familias.map(f=>`<button type="button" class="fam-chip ${f.key===familiaAtiva?"active":""}" data-fam="${f.key}" aria-pressed="${f.key===familiaAtiva}">
+        <b>${f.label}</b><small>${f.dica} · ${f.n}</small></button>`).join("")}
+    </div>
+    ${acordes.length>1 ? `<div class="fam-sub" role="group" aria-label="Estilo dentro da família">
+      <button type="button" class="chip ${!acordeAtivo?"active":""}" data-acorde="">Todos</button>
+      ${acordes.map(([a,n])=>`<button type="button" class="chip ${a===acordeAtivo?"active":""}" data-acorde="${a}">${a} <span>${n}</span></button>`).join("")}
+    </div>` : ""}`;
+}
+function setFamilia(f, acorde=null){
+  familiaAtiva = f || null;
+  acordeAtivo = familiaAtiva ? acorde : null;
+  paginaAtual = 1;
+  const url = new URL(location.href);
+  familiaAtiva ? url.searchParams.set("familia", familiaAtiva) : url.searchParams.delete("familia");
+  acordeAtivo ? url.searchParams.set("acorde", acordeAtivo) : url.searchParams.delete("acorde");
+  url.searchParams.delete("pagina");
+  history.replaceState(null, "", url);
+  renderGrid();
+}
+famBar?.addEventListener("click", e=>{
+  const f = e.target.closest("[data-fam]");
+  if(f){ setFamilia(f.dataset.fam && f.dataset.fam!==familiaAtiva ? f.dataset.fam : null); return; }
+  const a = e.target.closest("[data-acorde]");
+  if(a) setFamilia(familiaAtiva, a.dataset.acorde || null);
+});
+
 function resetFiltros(){
   sel.estoque="Todos"; sel.genero="Todos"; sel.periodo="Todas"; sel.perfil="Todos";
+  familiaAtiva=null; acordeAtivo=null;
+  { const u=new URL(location.href); u.searchParams.delete("familia"); u.searchParams.delete("acorde"); history.replaceState(null,"",u); }
   busca=""; ordem="padrao"; paginaAtual=1;
   budgetMax=null;
   const budgetInput=document.getElementById("budgetMax"); if(budgetInput) budgetInput.value="";
@@ -1278,6 +1399,44 @@ if(buscaInput){
   buscaInput.addEventListener("input", ()=>{
     clearTimeout(_bt);
     _bt = setTimeout(()=>{ busca = normaliza(buscaInput.value.trim()); paginaAtual=1; renderGrid(); }, 180);
+  });
+}
+/* Sugestões enquanto digita: famílias, notas e marcas que existem no catálogo */
+const catSuggest = document.getElementById("catSuggest");
+const INDICE_NOTAS = (()=>{
+  const m = new Map();
+  PERFUMES.forEach(p=>[p.notas?.topo,p.notas?.coracao,p.notas?.fundo].join("·").split(/·|,/).map(x=>x.trim()).filter(x=>x.length>2).forEach(n=>{
+    const k = normaliza(n); if(!m.has(k)) m.set(k,{label:n.charAt(0).toUpperCase()+n.slice(1),n:0}); m.get(k).n++;
+  }));
+  return m;
+})();
+function renderSugestoes(){
+  if(!catSuggest || !buscaInput) return;
+  const t = normaliza(buscaInput.value.trim());
+  if(t.length<2){ catSuggest.hidden = true; catSuggest.innerHTML=""; return; }
+  const fams = FAMILIAS.filter(f=>normaliza(f.label+" "+f.dica).includes(t) || (BUSCA_SINONIMOS[t]||[]).some(a=>normaliza(f.label).includes(a)));
+  const notas = [...INDICE_NOTAS.entries()].filter(([k])=>k.includes(t)).sort((a,b)=>b[1].n-a[1].n).slice(0,5);
+  const marcas = [...new Set(PERFUMES.map(marcaBase))].filter(m=>m && normaliza(m).includes(t)).slice(0,3);
+  const itens = [
+    ...fams.map(f=>`<button type="button" data-sug-fam="${f.key}"><small>Família</small>${f.label}</button>`),
+    ...notas.map(([,v])=>`<button type="button" data-sug-q="${DunaShop.escape(v.label)}"><small>Nota</small>${DunaShop.escape(v.label)} <em>${v.n}</em></button>`),
+    ...marcas.map(m=>`<button type="button" data-sug-marca="${DunaShop.escape(m)}"><small>Marca</small>${DunaShop.escape(m)}</button>`)
+  ];
+  catSuggest.innerHTML = itens.join("");
+  catSuggest.hidden = !itens.length;
+}
+if(buscaInput && catSuggest){
+  buscaInput.addEventListener("input", renderSugestoes);
+  buscaInput.addEventListener("focus", renderSugestoes);
+  buscaInput.addEventListener("keydown", e=>{ if(e.key==="Escape"){ catSuggest.hidden=true; } });
+  document.addEventListener("click", e=>{ if(!e.target.closest(".cat-search")) catSuggest.hidden = true; });
+  catSuggest.addEventListener("click", e=>{
+    const b = e.target.closest("button"); if(!b) return;
+    catSuggest.hidden = true;
+    if(b.dataset.sugFam){ buscaInput.value=""; busca=""; setFamilia(b.dataset.sugFam); }
+    else if(b.dataset.sugMarca){ buscaInput.value=""; busca=""; setMarca(b.dataset.sugMarca); }
+    else if(b.dataset.sugQ){ buscaInput.value=b.dataset.sugQ; busca=normaliza(b.dataset.sugQ); paginaAtual=1; renderGrid(); }
+    const url=new URL(location.href); buscaInput.value.trim()?url.searchParams.set("q",buscaInput.value.trim()):url.searchParams.delete("q"); history.replaceState(null,"",url);
   });
 }
 const ordemSel = document.getElementById("catSort");
@@ -1442,30 +1601,25 @@ const cartTemSemPreco = ()=> Object.keys(cart).some(n=> porNome[n] && !temPreco(
 
 const cartTotalRow = cartTotalEl?.closest(".cart-total");
 const cartTotalLabelEl = cartTotalRow?.querySelector("span");
-let formaPagamento = "cartao";
-try{ formaPagamento = localStorage.getItem("duna_payment_method") || "cartao"; }catch(e){ formaPagamento="cartao"; }
-if(!["pix","cartao"].includes(formaPagamento)) formaPagamento="cartao";
 const cartDealEl = document.createElement("div");
 cartDealEl.className = "cart-decant-deal";
 cartDealEl.hidden = true;
-const cartBreakdownEl = document.createElement("div");
+// detalhamento do total recolhido por padrão, para o pedido ficar à vista
+const cartBreakdownEl = document.createElement("details");
 cartBreakdownEl.className = "cart-breakdown";
 cartBreakdownEl.hidden = true;
-const cartPaymentEl = document.createElement("fieldset");
-cartPaymentEl.className = "cart-payment-method";
-cartPaymentEl.innerHTML = `<legend>Forma de pagamento</legend>
-  <div class="cart-payment-options">
-    <label><input type="radio" name="payment-method" value="pix" ${formaPagamento==="pix"?"checked":""}><span><b>Pix</b><small data-payment-pix>pagamento à vista</small></span></label>
-    <label><input type="radio" name="payment-method" value="cartao" ${formaPagamento==="cartao"?"checked":""}><span><b>Cartão</b><small data-payment-card>preço no cartão</small></span></label>
-  </div>`;
+// Preço único: sem escolha de pagamento no carrinho. O total vale em até 3x; no Pix entra 5% off.
+const cartInstallmentEl = document.createElement("p");
+cartInstallmentEl.className = "cart-installment";
 const cartSavingsEl = document.createElement("p");
-cartSavingsEl.className = "cart-payment-savings";
+cartSavingsEl.className = "cart-pix-note";
 if(cartFoot && cartTotalRow){
   cartFoot.insertBefore(cartDealEl, cartTotalRow);
   cartFoot.insertBefore(cartBreakdownEl, cartTotalRow);
-  cartFoot.insertBefore(cartPaymentEl, cartTotalRow);
-  cartFoot.insertBefore(cartSavingsEl, cartTotalRow);
+  cartTotalRow.after(cartInstallmentEl, cartSavingsEl);
 }
+if(cartTotalLabelEl) cartTotalLabelEl.textContent = "Total";
+try{ localStorage.removeItem("duna_payment_method"); }catch(e){}
 
 function mensagemProgressoDecants(qtd){
   if(qtd<3){
@@ -1514,41 +1668,31 @@ function removeItem(nome){ delete cart[nome]; salvarCart(); renderCart(); }
 function abrirCart(){ if(!cartEl) return; cartEl.classList.add("open"); cartOverlay.classList.add("open"); document.body.classList.add("no-scroll"); }
 function fecharCart(){ if(!cartEl) return; cartEl.classList.remove("open"); cartOverlay.classList.remove("open"); document.body.classList.remove("no-scroll"); }
 
-function totalPorPagamento(resumo=resumoCarrinho()){
-  return formaPagamento==="cartao" ? resumo.totalCartao : resumo.total;
-}
+// valor de referência do pedido (preço exibido, o mesmo das parcelas)
+function totalPorPagamento(resumo=resumoCarrinho()){ return resumo.totalCartao; }
 function precoItemCarrinho(p){
   if(!temPreco(p)) return `<span class="preco-consulta">Sob consulta</span>`;
-  const valor = formaPagamento==="cartao" ? precoCartao(p.preco) : p.preco;
-  return `${moeda(valor)} <small>${formaPagamento==="cartao"?"no cartão":"no Pix"}</small>`;
+  return moeda(precoCartao(p.preco));
 }
-function atualizarValoresPagamento(totalPix){
-  const totalCartao = resumoCarrinho().totalCartao;
-  const pixEl = cartPaymentEl.querySelector("[data-payment-pix]");
-  const cardEl = cartPaymentEl.querySelector("[data-payment-card]");
-  if(pixEl) pixEl.textContent = `${moeda(totalPix)} à vista`;
-  if(cardEl) cardEl.textContent = `${moeda(totalCartao)}`;
-  const economia = totalCartao-totalPix;
-  cartSavingsEl.textContent = formaPagamento==="cartao"
-    ? `Economize ${moeda(economia)} pagando pelo Pix`
-    : `Você economizou ${moeda(economia)} pagando pelo Pix`;
-  if(cartTotalLabelEl) cartTotalLabelEl.textContent = formaPagamento==="cartao" ? "Total no cartão" : "Total no Pix";
+function atualizarValoresPagamento(resumo){
+  cartInstallmentEl.textContent = `em até ${DunaShop.INSTALLMENTS}x de ${moeda(resumo.parcela)} sem juros`;
+  cartSavingsEl.innerHTML = `<span class="cart-pix-tag">${DunaShop.PIX_DISCOUNT_PCT}% OFF no Pix</span> Pagando no Pix: <strong>${moeda(resumo.totalPix)}</strong> <small>(você economiza ${moeda(resumo.economiaPix)})</small>`;
 }
 
 function msgPedido(){
   const linhas = Object.entries(cart).filter(([n])=>porNome[n]).map(([n,q])=>{
     const p = porNome[n];
-    const preco = temPreco(p) ? `${moeda(formaPagamento==="cartao" ? precoCartao(p.preco) : p.preco)} cada` : "valor a combinar";
+    const preco = temPreco(p) ? `${moeda(precoCartao(p.preco))} cada` : "valor a combinar";
     return `• ${q}x ${nomeCompleto(p)} (${p.tamanho}) — ${preco}`;
   });
   const resumo = resumoCarrinho();
   const descontoLinha = resumo.descontoDecants
-    ? `\nDesconto do kit decant (${Math.round(resumo.taxa*100)}% sobre a fragrância): - ${moeda(formaPagamento==="cartao" ? precoCartao(resumo.descontoDecants) : resumo.descontoDecants)}`
+    ? `\nDesconto do kit decant (${Math.round(resumo.taxa*100)}% sobre a fragrância): - ${moeda(resumo.descontoDecantsPreco)}`
     : "";
-  const totalSelecionado = totalPorPagamento(resumo);
   const totalLinha = cartTemSemPreco()
     ? "Total: a combinar no atendimento"
-    : `Total estimado ${formaPagamento==="cartao"?"no cartão":"no Pix"}: ${moeda(totalSelecionado)}`;
+    // A 1ª linha precisa ficar exatamente assim: a Central lê "Total estimado no cartão: R$ X" ao colar o pedido.
+    : `Total estimado no cartão: ${moeda(resumo.totalCartao)}\nEm até ${DunaShop.INSTALLMENTS}x de ${moeda(resumo.parcela)} sem juros\nNo Pix, com ${DunaShop.PIX_DISCOUNT_PCT}% OFF: ${moeda(resumo.totalPix)}`;
   return `Olá, Duna! Quero fazer um pedido:\n\n${linhas.join("\n")}${descontoLinha}\n\n${totalLinha}\n\nPode confirmar a disponibilidade e o frete?${shippingCEP ? "\nCEP de entrega: "+DunaShop.formatCEP(shippingCEP) : ""}\nFrete e prazo a confirmar no atendimento.`;
 }
 
@@ -1578,7 +1722,7 @@ function renderCart(){
       <div class="ci-info">
         <div class="ci-name">${p.marca ? p.marca+" " : ""}${nome}</div>
         <div class="ci-meta">${p.tamanho}</div>
-        <div class="ci-price">${precoItemCarrinho(p)}${p.decant&&Number.isFinite(p.precoLiquido)?` <small>· vidrinho de decant incluso</small>`:""}</div>
+        <div class="ci-price">${precoItemCarrinho(p)}</div>
       </div>
       <div class="ci-side">
         <div class="ci-qty">
@@ -1602,20 +1746,21 @@ function renderCart(){
     <div class="cart-deal-track" aria-hidden="true"><i style="width:${progresso}%"></i></div>
     <div class="cart-deal-levels"><span>3 = 5%</span><span>5 = 10%</span><span>10 = 15%</span></div>`;
     const linhasResumo = [];
-    if(resumo.outros) linhasResumo.push(`<div><span>Outros produtos</span><strong>R$ ${resumo.outros}</strong></div>`);
-    linhasResumo.push(`<div><span>Fragrância · ${resumo.qtdDecants} ${resumo.qtdDecants===1?"decant":"decants"}</span><strong>R$ ${resumo.liquidoDecants}</strong></div>`);
-    linhasResumo.push(`<div><span>Vidrinhos de decant · ${resumo.qtdDecants} × R$ ${DECANT_FRASCO}</span><strong>R$ ${resumo.frascosDecants}</strong></div>`);
-    if(resumo.descontoDecants) linhasResumo.push(`<div class="is-discount"><span>Desconto decants · ${pct}%</span><strong>− R$ ${resumo.descontoDecants}</strong></div>`);
-    if(formaPagamento==="cartao") linhasResumo.push(`<div class="is-card-adjustment"><span>Diferença para cartão</span><strong>+ ${moeda(totalPorPagamento(resumo)-resumo.total)}</strong></div>`);
+    if(resumo.outrosPreco) linhasResumo.push(`<div><span>Outros produtos</span><strong>${moeda(resumo.outrosPreco)}</strong></div>`);
+    linhasResumo.push(`<div><span>${resumo.qtdDecants} ${resumo.qtdDecants===1?"decant":"decants"}</span><strong>${moeda(resumo.decantsPreco)}</strong></div>`);
+    if(resumo.descontoDecants) linhasResumo.push(`<div class="is-discount"><span>Desconto do kit · ${pct}% na fragrância</span><strong>− ${moeda(resumo.descontoDecantsPreco)}</strong></div>`);
     cartBreakdownEl.hidden = false;
-    cartBreakdownEl.innerHTML = linhasResumo.join("");
+    const aberto = cartBreakdownEl.open;
+    cartBreakdownEl.innerHTML = `<summary>Ver como chegamos no total</summary>${linhasResumo.join("")}`;
+    cartBreakdownEl.open = aberto;
   }else{
     cartDealEl.hidden = true;
     cartBreakdownEl.hidden = true;
   }
   cartFoot.classList.remove("hidden");
-  atualizarValoresPagamento(resumo.total);
+  atualizarValoresPagamento(resumo);
   cartSavingsEl.hidden = cartTemSemPreco();
+  cartInstallmentEl.hidden = cartTemSemPreco();
   if(cartTemSemPreco()){ cancelAnimationFrame(cartTotalAnimFrame); cartTotalEl.textContent = "A combinar"; }
   else { animateTotal(cartTotalEl, totalPorPagamento(resumo)); }
   cartSend.href = waLink(msgPedido());
@@ -1647,12 +1792,6 @@ if(cartEl){
   document.getElementById("cartClose").addEventListener("click", fecharCart);
   document.getElementById("cartContinue").addEventListener("click", fecharCart);
   cartOverlay.addEventListener("click", fecharCart);
-  cartPaymentEl.addEventListener("change", e=>{
-    if(!e.target.matches('[name="payment-method"]')) return;
-    formaPagamento = e.target.value;
-    try{ localStorage.setItem("duna_payment_method", formaPagamento); }catch(err){}
-    renderCart();
-  });
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && cartEl.classList.contains("open")) fecharCart(); });
   renderCart();
 }
@@ -1662,7 +1801,7 @@ if(cartEl){
    ===================================================================== */
 const steps = document.querySelectorAll(".quiz-step");
 if(steps.length){
-  const answers = { gen:null, occ:null, int:null, fam:null, budget:null };
+  const answers = { gen:null, occ:null, int:null, fam:null, notes:[], budget:null };
   let stepIdx = 0;
   const progress = document.querySelectorAll("#quizProgress i");
   const resultBox = document.getElementById("quizResult");
@@ -1672,24 +1811,53 @@ if(steps.length){
     if(quizBack) quizBack.classList.toggle("show", stepIdx>0 && !resultBox.classList.contains("active"));
   }
 
-  document.querySelectorAll(".quiz-opt").forEach(opt=>{
+  function avancarQuiz(){
+    document.getElementById("quizEmpty").hidden=true;
+    if(stepIdx < steps.length-1){
+      steps[stepIdx].classList.remove("active");
+      stepIdx++;
+      steps[stepIdx].classList.add("active");
+      progress[stepIdx].classList.add("on");
+      steps[stepIdx].querySelector(".quiz-q").setAttribute("tabindex","-1");
+      steps[stepIdx].querySelector(".quiz-q").focus();
+    } else {
+      mostrarResultado();
+    }
+    updateBack();
+  }
+  document.querySelectorAll(".quiz-opt[data-key]").forEach(opt=>{
     opt.addEventListener("click", ()=>{
       answers[opt.dataset.key] = opt.dataset.val;
       opt.closest(".quiz-opts").querySelectorAll(".quiz-opt").forEach(button=>button.setAttribute("aria-pressed",String(button===opt)));
-      document.getElementById("quizEmpty").hidden=true;
-      if(stepIdx < steps.length-1){
-        steps[stepIdx].classList.remove("active");
-        stepIdx++;
-        steps[stepIdx].classList.add("active");
-        progress[stepIdx].classList.add("on");
-        steps[stepIdx].querySelector(".quiz-q").setAttribute("tabindex","-1");
-        steps[stepIdx].querySelector(".quiz-q").focus();
-      } else {
-        mostrarResultado();
-      }
-      updateBack();
+      avancarQuiz();
     });
   });
+  // Pergunta de múltipla escolha: cheiros preferidos (até 3)
+  const notesBox = document.querySelector('[data-multi="notes"]');
+  const notesCount = document.querySelector("[data-multi-count]");
+  const notesNext = document.querySelector("[data-multi-next]");
+  function syncNotes(){
+    if(!notesBox) return;
+    const max = Number(notesBox.dataset.max)||3;
+    notesBox.querySelectorAll("[data-note]").forEach(b=>{
+      const on = answers.notes.includes(b.dataset.note);
+      b.setAttribute("aria-pressed", String(on));
+      b.disabled = !on && answers.notes.length>=max;
+    });
+    const n = answers.notes.length;
+    if(notesCount) notesCount.textContent = n ? `${n} de ${max} escolhido${n>1?"s":""}` : "Nenhum escolhido";
+    if(notesNext) notesNext.disabled = n===0;
+    const fams = answers.notes.map(k=>DunaShop.NOTE_GROUPS[k]?.fam).filter(Boolean);
+    answers.fam = fams.sort((a,b)=>fams.filter(f=>f===b).length-fams.filter(f=>f===a).length)[0] || null;
+  }
+  notesBox?.addEventListener("click", e=>{
+    const b = e.target.closest("[data-note]");
+    if(!b) return;
+    const k = b.dataset.note;
+    answers.notes = answers.notes.includes(k) ? answers.notes.filter(x=>x!==k) : [...answers.notes, k];
+    syncNotes();
+  });
+  notesNext?.addEventListener("click", ()=>{ if(answers.notes.length) avancarQuiz(); });
 
   if(quizBack) quizBack.addEventListener("click", ()=>{
     if(stepIdx===0) return;
@@ -1727,7 +1895,7 @@ if(steps.length){
     document.getElementById("rDesc").textContent = best.desc;
     document.getElementById("rPrice").innerHTML = precoComPagamentoHTML(best.preco, true, "", best) + " · " + best.tamanho;
     document.getElementById("rWa").href = waLink(
-      `Olá, Duna! Fiz o teste no site e o resultado foi o *${nomeCompleto(best)}* (${best.tamanho})${temPreco(best) ? " — R$ " + best.preco : ""}. Quero saber mais! 🌙`
+      `Olá, Duna! Fiz o teste no site e o resultado foi o *${nomeCompleto(best)}* (${best.tamanho})${temPreco(best) ? " — " + moeda(precoCartao(best.preco)) : ""}. Quero saber mais! 🌙`
     );
 
     // alternativas que também combinam
@@ -1755,7 +1923,8 @@ if(steps.length){
 
   const rRestart = document.getElementById("rRestart");
   if(rRestart) rRestart.addEventListener("click", ()=>{
-    stepIdx=0; answers.gen=answers.occ=answers.int=answers.fam=answers.budget=null;
+    stepIdx=0; answers.gen=answers.occ=answers.int=answers.fam=answers.budget=null; answers.notes=[]; syncNotes();
+    document.querySelectorAll(".quiz-opt[aria-pressed]").forEach(b=>b.setAttribute("aria-pressed","false"));
     document.getElementById("quizEmpty").hidden=true;
     resultBox.classList.remove("active");
     steps.forEach((st,i)=>st.classList.toggle("active", i===0));
@@ -2393,10 +2562,8 @@ function abrirBusca(){
     const render = ()=>{
       const t = normaliza(input.value.trim());
       if(!t){ out.innerHTML = `<p class="search-hint">Experimente: <a href="catalogo.html?q=baunilha">baunilha</a> · <a href="catalogo.html?q=lattafa">Lattafa</a> · <a href="catalogo.html?q=oud">oud</a> · <a href="catalogo.html?q=citrico">cítrico</a></p>`; return; }
-      const achados = lista.filter(p=>{
-        const alvo = normaliza([p.nome,p.marca,p.familia,p.acorde,p.inspiracao,p.notas.topo,p.notas.coracao,p.notas.fundo].join(" "));
-        return t.split(/\s+/).every(x=>alvo.includes(x));
-      }).sort((a,b)=>Number(estaDisponivel(b))-Number(estaDisponivel(a)));
+      const achados = lista.map(p=>[p,pontuacaoTermo(p,t)]).filter(([,n])=>n>0)
+        .sort((a,b)=>Number(estaDisponivel(b[0]))-Number(estaDisponivel(a[0])) || b[1]-a[1]).map(([p])=>p);
       out.innerHTML = achados.length
         ? achados.slice(0,6).map(p=>`<a class="search-item" href="${DunaShop.productURL(p)}"><img src="${p.foto}" alt="" loading="lazy"><span><small>${p.marca||""}</small><b>${p.nome}</b></span><em>${estaDisponivel(p)?moeda(precoCartao(p.preco)):"Esgotado"}</em></a>`).join("")
           + `<a class="search-all" href="catalogo.html?q=${encodeURIComponent(input.value.trim())}">Ver ${achados.length} ${achados.length===1?"resultado":"resultados"} no catálogo →</a>`
