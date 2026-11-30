@@ -1692,7 +1692,8 @@ function msgPedido(){
     : "";
   const totalLinha = cartTemSemPreco()
     ? "Total: a combinar no atendimento"
-    : `Total: ${moeda(resumo.totalCartao)} (em até ${DunaShop.INSTALLMENTS}x de ${moeda(resumo.parcela)} sem juros)\nNo Pix, com ${DunaShop.PIX_DISCOUNT_PCT}% off: ${moeda(resumo.totalPix)}`;
+    // A 1ª linha precisa ficar exatamente assim: a Central lê "Total estimado no cartão: R$ X" ao colar o pedido.
+    : `Total estimado no cartão: ${moeda(resumo.totalCartao)}\nEm até ${DunaShop.INSTALLMENTS}x de ${moeda(resumo.parcela)} sem juros\nNo Pix, com ${DunaShop.PIX_DISCOUNT_PCT}% off: ${moeda(resumo.totalPix)}`;
   return `Olá, Duna! Quero fazer um pedido:\n\n${linhas.join("\n")}${descontoLinha}\n\n${totalLinha}\n\nPode confirmar a disponibilidade e o frete?${shippingCEP ? "\nCEP de entrega: "+DunaShop.formatCEP(shippingCEP) : ""}\nFrete e prazo a confirmar no atendimento.`;
 }
 
