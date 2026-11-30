@@ -2493,3 +2493,34 @@ details.cart-breakdown > div{ margin-top:4px; }
     font:600 .82rem/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; }
   body.has-product-sticky .wa-float{ transform:translateY(-70px); }
 }
+
+/* =====================================================================
+   CARD NO PEDIDO (30/11/2026): fica verde, mostra "Adicionado" e o botão
+   vira − quantidade +. No celular o seletor fica sobre a foto; no
+   computador, no lugar do botão "Adicionar".
+   ===================================================================== */
+.card-added-tag, .card-qty{ display:none; }
+.grid .card.in-cart{ background:#CFE7DB !important; border-color:var(--acao) !important;
+  box-shadow:0 0 0 2px var(--acao), 0 10px 24px rgba(31,92,74,.18) !important; transition:background .3s, box-shadow .3s; }
+.card.in-cart .card-plus, .card.in-cart .card-foot .card-wa:not(.card-notify){ display:none !important; }
+.card.in-cart .card-added-tag{ display:inline-flex; position:absolute; z-index:5; top:8px; left:8px; align-items:center;
+  padding:4px 9px; border-radius:999px; background:var(--acao); color:#fff; font:600 .7rem/1 var(--sans); letter-spacing:.02em;
+  box-shadow:0 4px 10px rgba(31,92,74,.25); }
+.card-qty:not([hidden]){ display:flex; align-items:center; justify-content:space-between; background:var(--acao); color:#fff;
+  border-radius:999px; font-variant-numeric:tabular-nums; }
+.card-qty button{ width:44px; height:100%; display:grid; place-items:center; border:0; background:transparent; color:#fff;
+  font:500 1.35rem/1 var(--sans); cursor:pointer; border-radius:999px; }
+.card-qty button:hover{ background:rgba(255,255,255,.14); }
+.card-qty button:active{ background:rgba(255,255,255,.24); }
+.card-qty span{ min-width:28px; text-align:center; font:700 1rem/1 var(--sans); }
+.card-qty-foot:not([hidden]){ height:46px; }
+.card-qty-foto{ display:none !important; }
+@media (max-width:760px){
+  .card-qty-foot{ display:none !important; }
+  .card-qty-foto:not([hidden]){ display:flex !important; position:absolute; z-index:5; left:8px; right:8px; bottom:8px; height:40px;
+    box-shadow:0 6px 16px rgba(22,20,16,.22); }
+  .card-qty-foto button{ width:40px; }
+  .card.in-cart .bottle-stage .discovery-actions.card-fav{ top:8px !important; }
+  .card.in-cart .card-added-tag{ font-size:.66rem; padding:4px 8px; }
+}
+.card.in-cart .card-top{ visibility:hidden; }

@@ -84,7 +84,7 @@ const blocosSkincare = lista([...skincare].sort((a, b) => Number(disponivel(b)) 
 
 const marcas = [...new Set([...perfumes, ...skincare].map(marcaBase).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const conteudo = `<section class="lista-sec" id="perfumes" aria-labelledby="perfumes-t"><div class="wrap"><h2 id="perfumes-t">Perfumes <small>${perfumes.length}</small></h2>${blocosPerfumes}</div></section>
-<section class="lista-sec" id="decants" aria-labelledby="decants-t"><div class="wrap"><h2 id="decants-t">Decants <small>${decants.length}</small></h2><p class="lista-nota">A mesma fragrância original, num vidrinho de decant (borrifador) de 3, 5 ou 10 ml. O vidrinho, de ${money(S.BOTTLE_PRICE)}, já está incluído nos preços abaixo. Não acompanha o frasco original do perfume.</p><p class="lista-nota"><strong>Quanto mais decants, maior o desconto sobre o líquido:</strong> ${tiers}.</p>${blocosDecants}</div></section>
+<section class="lista-sec" id="decants" aria-labelledby="decants-t"><div class="wrap"><h2 id="decants-t">Decants <small>${decants.length}</small></h2><p class="lista-nota">A mesma fragrância original, num vidrinho de decant (borrifador) de 3, 5 ou 10 ml. O vidrinho já está incluído nos preços abaixo. Não acompanha o frasco original do perfume.</p><p class="lista-nota"><strong>Quanto mais decants, maior o desconto sobre o líquido:</strong> ${tiers}.</p>${blocosDecants}</div></section>
 <section class="lista-sec" id="skincare" aria-labelledby="skincare-t"><div class="wrap"><h2 id="skincare-t">Skincare <small>${skincare.length}</small></h2>${blocosSkincare}</div></section>`;
 const versaoPDF = crypto.createHash('sha1').update(conteudo).digest('hex').slice(0, 10);
 
