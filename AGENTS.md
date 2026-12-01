@@ -53,7 +53,7 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 | Catálogo de perfumes | `catalogo.html` | Os cards são gerados a partir de `PERFUMES` |
 | Aparência e responsividade | `styles.css` | Preserve desktop e celular |
 | Feed do catálogo Meta | `catalogo-meta.csv` | Gerado pelo script `scripts/gerar-catalogo-meta.mjs` |
-| Feed do Google Shopping | `google-merchant.xml` | Gerado pelo mesmo `scripts/gerar-catalogo-meta.mjs`. Passo a passo em `docs/google-merchant.md` |
+| Feed do Google Shopping | `google-merchant.xml` | Gerado pelo mesmo `scripts/gerar-catalogo-meta.mjs`, com os decants (só no Google). Passo a passo em `docs/google-merchant.md` |
 | Lista de preços (página `/lista`) | `lista.html`, `lista.css`, `lista.js` | `lista.html` é gerado por `scripts/gerar-lista-precos.mjs` (chamado por `gerar-paginas-produtos.mjs`). Não editar à mão |
 | Lista de preços em PDF | `duna-lista-de-precos.pdf` | Gerado por `scripts/gerar-lista-pdf.mjs` a partir de `lista.html`, com o Chrome instalado. Na `main`, o workflow `atualizar-pdf-lista.yml` refaz o PDF minutos depois de qualquer mudança em `lista.html` (e a sincronização da Central também) |
 | Publicação | Cloudflare | Site estático publicado a partir da branch `main`; URLs sem `.html` |
