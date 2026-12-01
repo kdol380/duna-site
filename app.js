@@ -123,7 +123,7 @@ const PERFUMES = [
     accent:"#d8bba8", foto:"assets/p-lattafa-eclaire.jpg", desc:"Gourmand feminino cremoso: caramelo, leite e açúcar encontram flores brancas e mel, finalizados por baunilha, praliné e almíscar." },
 
   { nome:"Belgravia", marca:"Maison Asrar", inspiracao:"bergamota, vetiver e almíscar", familia:"Amadeirado", acorde:"Cítrico", genero:"Unissex", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"marcante", preco:600, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:600, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:600, disponivelDecant:true,
     notas:{ topo:"Bergamota · Cassis · Limão", coracao:"Lírio-do-vale · Frésia · Sândalo · Caramelo", fundo:"Vetiver · Cedro · Musgo · Almíscar" },
     accent:"#cbc5b6", foto:"assets/p-maison-asrar-belgravia.jpg", desc:"Bergamota luminosa e cassis abrem uma composição amadeirada e almiscarada, com flores delicadas, sândalo, vetiver, cedro e musgo." },
