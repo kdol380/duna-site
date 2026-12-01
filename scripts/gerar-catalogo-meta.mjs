@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import "../shop-core.js";
 import { fileURLToPath } from "node:url";
@@ -181,9 +182,16 @@ await fs.writeFile(path.join(rootDir, "catalogo-meta.csv"), csv, "utf8");
 // Categoria Google: 479 = Perfumes e colônias; 567 = Cuidados com a pele. Sem GTIN, então identifier_exists = no.
 const xml = value => String(value ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// O Google aceita id de até 50 caracteres. Ids maiores viram 41 caracteres + "-" + 8 do hash (estável e único).
+const googleId = (id) => id.length <= 50 ? id
+  : `${id.slice(0, 41).replace(/-+$/, "")}-${createHash("sha1").update(id).digest("hex").slice(0, 8)}`;
+const googleIds = new Set();
 const googleItems = rows.map((row) => {
+  const gid = googleId(row.id);
+  if (gid.length > 50 || googleIds.has(gid)) throw new Error(`ID inválido no feed do Google: ${gid}`);
+  googleIds.add(gid);
   const fields = {
-    "g:id": row.id,
+    "g:id": gid,
     "g:title": row.title.slice(0, 150),
     "g:description": row.description.slice(0, 5000),
     "g:link": row.link,
