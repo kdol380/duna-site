@@ -1,5 +1,7 @@
 import fs from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
+import vm from "node:vm";
 import "../shop-core.js";
 import { fileURLToPath } from "node:url";
 
@@ -145,9 +147,30 @@ const rows = [
   ...skincare.map((product) => feedRow(product, "skincare")),
 ];
 
+// Decants (só no feed do Google): mesma régua do app.js, preço do decant de 3 ml, igual ao da página do decant.
+const decantSource = appSource.slice(appSource.indexOf("const DECANT_FRASCO ="), appSource.indexOf("const colNav ="));
+const decants = vm.runInNewContext(`${decantSource};DECANTS;`, {
+  DunaShop: globalThis.DunaShop,
+  PERFUMES: perfumes,
+  estaDisponivel: (product) => product && product.disponivel !== false,
+  temPreco: (product) => typeof product.preco === "number" && product.preco > 0,
+  ehBodySpray: (product) => /body spray/i.test(product.nome),
+}, { timeout: 1000 });
+const decantRows = decants.map((product) => {
+  const row = feedRow(product, "decant");
+  const ml = product.opcoes[0].ml;
+  return {
+    ...row,
+    title: `${product.marca} ${product.base} · Decant ${ml} ml`,
+    product_type: "Perfumes > Decant",
+    size: `${ml} ml`,
+    gender: genderForMeta(product.genero),
+  };
+});
+
 const requiredFields = ["id", "title", "description", "availability", "condition", "price", "link", "image_link", "brand"];
 const ids = new Set();
-for (const row of rows) {
+for (const row of [...rows, ...decantRows]) {
   for (const field of requiredFields) {
     if (!row[field]) throw new Error(`Campo obrigatório vazio (${field}) no produto ${row.id || row.title || "sem identificação"}.`);
   }
@@ -181,14 +204,21 @@ await fs.writeFile(path.join(rootDir, "catalogo-meta.csv"), csv, "utf8");
 // Categoria Google: 479 = Perfumes e colônias; 567 = Cuidados com a pele. Sem GTIN, então identifier_exists = no.
 const xml = value => String(value ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "")
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const googleItems = rows.map((row) => {
+// O Google aceita id de até 50 caracteres. Ids maiores viram 41 caracteres + "-" + 8 do hash (estável e único).
+const googleId = (id) => id.length <= 50 ? id
+  : `${id.slice(0, 41).replace(/-+$/, "")}-${createHash("sha1").update(id).digest("hex").slice(0, 8)}`;
+const googleIds = new Set();
+const googleItems = [...rows, ...decantRows].map((row) => {
+  const gid = googleId(row.id);
+  if (gid.length > 50 || googleIds.has(gid)) throw new Error(`ID inválido no feed do Google: ${gid}`);
+  googleIds.add(gid);
   const fields = {
-    "g:id": row.id,
+    "g:id": gid,
     "g:title": row.title.slice(0, 150),
     "g:description": row.description.slice(0, 5000),
     "g:link": row.link,
-    "g:image_link": row.image_link,
-    "g:availability": row.availability.replace(" ", "_"),
+    "g:image_link": row.image_link.split("?")[0],
+    "g:availability": row.availability.replace(/ /g, "_"),
     "g:condition": "new",
     "g:price": row.price,
     "g:brand": row.brand,
@@ -215,7 +245,7 @@ ${googleItems.join("\n")}
 `;
 await fs.writeFile(path.join(rootDir, "google-merchant.xml"), googleFeed, "utf8");
 
-console.log(`Feeds (Meta e Google) criados com ${rows.length} produtos: ${rows.filter((row) => row.custom_label_0 === "perfume").length} perfumes e ${skincare.length} itens de skincare.`);
+console.log(`Feeds (Meta e Google) criados com ${rows.length} produtos: ${rows.filter((row) => row.custom_label_0 === "perfume").length} perfumes e ${skincare.length} itens de skincare. O feed do Google também leva ${decantRows.length} decants.`);
 if (excluded.length) {
   console.log(`Fora do feed por falta de preço (${excluded.length}): ${excluded.map(fullName).join(", ")}`);
 }
