@@ -867,6 +867,8 @@ const ITENS_POR_PAGINA = 32;
 let budgetMax = DunaShop.budget(new URLSearchParams(location.search).get("ate"));
 let budgetPayment = "preco"; // orçamento compara com o preço exibido (antes havia Pix/cartão)
 let shippingCEP = "";
+// Frete escolhido no carrinho (cotação do Melhor Envio pelo /api/frete). Vazio = frete a confirmar.
+let freteEscolhido = null;
 let paginaAtual = Math.max(1, Number(new URLSearchParams(location.search).get("pagina")) || 1);
 
 // seleção ativa do catálogo: coleção (todos|arabes|nicho|designer), marca ou body spray
@@ -1792,13 +1794,17 @@ function msgPedido(){
     ? "Total: a combinar no atendimento"
     // A 1ª linha precisa ficar exatamente assim: a Central lê "Total estimado no cartão: R$ X" ao colar o pedido.
     : `Total estimado no cartão: ${moeda(resumo.totalCartao)}\nEm até ${DunaShop.INSTALLMENTS}x de ${moeda(resumo.parcela)} sem juros\nNo Pix, com ${DunaShop.PIX_DISCOUNT_PCT}% OFF: ${moeda(resumo.totalPix)}`;
-  return `Olá, Duna! Quero fazer um pedido:\n\n${linhas.join("\n")}${descontoLinha}\n\n${totalLinha}\n\nPode confirmar a disponibilidade e o frete?${shippingCEP ? "\nCEP de entrega: "+DunaShop.formatCEP(shippingCEP) : ""}\nFrete e prazo a confirmar no atendimento.`;
+  return `Olá, Duna! Quero fazer um pedido:\n\n${linhas.join("\n")}${descontoLinha}\n\n${totalLinha}\n\nPode confirmar a disponibilidade e o frete?${shippingCEP ? "\nCEP de entrega: "+DunaShop.formatCEP(shippingCEP) : ""}${freteEscolhido
+    // Linha própria, fora do "Total estimado": a Central lê só a linha do total.
+    ? `\nFrete escolhido no site: ${freteEscolhido.nome} — ${moeda(freteEscolhido.preco)}${freteEscolhido.prazo ? ` (até ${freteEscolhido.prazo} dias úteis)` : ""}`
+    : "\nFrete e prazo a confirmar no atendimento."}`;
 }
 
 function renderCart(){
   const removidos = Object.keys(cart).filter(nome=>!estaDisponivel(porNome[nome]));
   if(removidos.length){ removidos.forEach(nome=>delete cart[nome]); salvarCart(); }
   syncCardsComCarrinho();
+  globalThis.dunaFreteCarrinhoMudou?.();
   if(!cartEl) return;
   const itens = Object.entries(cart).filter(([n])=>porNome[n]);
   const n = totalItens();
