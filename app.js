@@ -1381,7 +1381,9 @@ function renderFamilias(base){
   if(!famBar) return;
   const universo = base.filter(p=>passaFiltros(p,true) && passaBusca(p));
   const conta = f => universo.filter(p=>p.familia===f).length;
-  const familias = FAMILIAS.map(f=>({...f, n:conta(f.key)})).filter(f=>f.n>0 || f.key===familiaAtiva);
+  // No catálogo inteiro, família com menos de 3 perfumes não vira botão (os perfumes continuam em "Todos").
+  const minimo = universo.length >= 20 ? 3 : 1;
+  const familias = FAMILIAS.map(f=>({...f, n:conta(f.key)})).filter(f=>f.n>=minimo || f.key===familiaAtiva);
   const acordes = familiaAtiva
     ? Array.from(universo.filter(p=>p.familia===familiaAtiva && p.acorde).reduce((m,p)=>m.set(p.acorde,(m.get(p.acorde)||0)+1), new Map()))
         .sort((a,b)=>b[1]-a[1])
