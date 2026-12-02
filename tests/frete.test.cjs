@@ -14,6 +14,7 @@ const respostaME = [
   { id: 2, name: "SEDEX", price: "58.00", custom_price: "55.10", custom_delivery_time: 2, company: { id: 1, name: "Correios" } },
   { id: 3, name: ".Package", price: "20.00", custom_price: "19.00", custom_delivery_time: 5, company: { id: 2, name: "Jadlog" } },
   { id: 33, name: "Standard", price: "24.00", custom_price: "23.40", custom_delivery_time: 6, company: { id: 9, name: "J&T Express" } },
+  { id: 34, name: "Standard", price: "30.00", custom_price: "30.00", custom_delivery_time: 4, company: { id: 10, name: "JeT" } },
   { id: 17, name: "Mini Envios", error: "Serviço indisponível para o trecho.", company: { id: 1, name: "Correios" } },
 ];
 
@@ -53,6 +54,7 @@ test("opções: só Correios e J&T, sem erro, da mais barata para a mais cara", 
   assert.deepEqual(opcoes.map((o) => [o.nome, o.preco, o.prazo]), [
     ["J&T Express · Standard", 23.4, 6],
     ["Correios · PAC", 29.9, 7],
+    ["J&T Express · Standard", 30, 4],
     ["Correios · SEDEX", 55.1, 2],
   ]);
   assert.deepEqual(filtrarOpcoes({ message: "Unauthenticated." }), []);
