@@ -56,6 +56,7 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 | Feed do Google Shopping | `google-merchant.xml` | Gerado pelo mesmo `scripts/gerar-catalogo-meta.mjs`, com os decants (só no Google). Passo a passo em `docs/google-merchant.md` |
 | Lista de preços (página `/lista`) | `lista.html`, `lista.css`, `lista.js` | `lista.html` é gerado por `scripts/gerar-lista-precos.mjs` (chamado por `gerar-paginas-produtos.mjs`). Não editar à mão |
 | Lista de preços em PDF | `duna-lista-de-precos.pdf` | Gerado por `scripts/gerar-lista-pdf.mjs` a partir de `lista.html`, com o Chrome instalado. Na `main`, o workflow `atualizar-pdf-lista.yml` refaz o PDF minutos depois de qualquer mudança em `lista.html` (e a sincronização da Central também) |
+| Frete no carrinho | `frete-core.js`, `functions/api/frete.js` | Cotação do Melhor Envio (só decants por enquanto). Token e CEP de origem ficam nas variáveis da Cloudflare. Ver `docs/melhor-envio.md` |
 | Publicação | Cloudflare | Site estático publicado a partir da branch `main`; URLs sem `.html` |
 
 ## Integração com a Central

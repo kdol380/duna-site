@@ -110,14 +110,56 @@
     if(e.target.closest('[data-kit-add]')){if(kitSelected.size!==kitTarget)return;const entries=kitEntries();if(entries.length!==kitTarget||entries.some(({product:p})=>!estaDisponivel(p))){announce('Uma fragrância ficou indisponível. Revise o kit.');return;}for(const {product:p} of entries)cart[p.nome]=(cart[p.nome]||0)+1;salvarCart();renderCart();kitDialog.el.close();kitSelected.clear();kitStep=1;abrirCart();announce('Kit adicionado ao pedido. Confira o pagamento e informe o CEP para cotar o frete.');}
   });
 
-  // Cotação manual: valida somente o formato; não promete endereço, preço ou prazo.
+  // Entrega: valida o CEP e, para pedido só de decants, cota o frete no Melhor Envio (/api/frete).
+  // Sem a função ligada (token não configurado, prévia do Netlify, servidor local), fica a cotação pelo WhatsApp.
   if(cartFoot){
     const delivery=document.createElement('details');delivery.className='delivery-quote';delivery.open=false;
-    delivery.innerHTML='<summary>Entrega · cotação pelo WhatsApp</summary><label for="deliveryCEP">CEP de entrega <small>(opcional)</small></label><input id="deliveryCEP" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="deliveryHelp deliveryError"><p id="deliveryHelp">Informe o CEP para a Duna cotar o frete. Valor e prazo serão confirmados no atendimento; não estão incluídos no total.</p><p id="deliveryError" role="status"></p>';
+    delivery.innerHTML='<summary>Entrega · cotação pelo WhatsApp</summary><label for="deliveryCEP">CEP de entrega <small>(opcional)</small></label><input id="deliveryCEP" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="deliveryHelp deliveryError"><button type="button" class="frete-calc" data-frete-calc hidden>Calcular frete</button><div class="frete-opcoes" data-frete-opcoes role="radiogroup" aria-label="Opções de frete" hidden></div><p id="deliveryHelp">Informe o CEP para a Duna cotar o frete. Valor e prazo serão confirmados no atendimento; não estão incluídos no total.</p><p id="deliveryError" role="status"></p>';
     cartFoot.prepend(delivery);
-    const input=delivery.querySelector('input'),error=delivery.querySelector('#deliveryError');
-    input.addEventListener('input',()=>{input.value=S.formatCEP(input.value);shippingCEP=S.validCEP(input.value)?input.value:'';error.textContent='';input.removeAttribute('aria-invalid');cartSend.href=waLink(msgPedido());});
-    cartSend.addEventListener('click',e=>{if(input.value&&!S.validCEP(input.value)){e.preventDefault();delivery.open=true;error.textContent='Confira o CEP: ele precisa ter 8 números.';input.setAttribute('aria-invalid','true');input.focus();return;}cartSend.href=waLink(msgPedido());});
+    const input=delivery.querySelector('input'),error=delivery.querySelector('#deliveryError'),help=delivery.querySelector('#deliveryHelp'),summary=delivery.querySelector('summary');
+    const calcBtn=delivery.querySelector('[data-frete-calc]'),opcoesEl=delivery.querySelector('[data-frete-opcoes]');
+    const textoPadrao=help.textContent;
+    let freteAtivo=false,opcoes=[],assinatura='',pedidoAtual=0;
+    const atualizarLink=()=>{cartSend.href=waLink(msgPedido());};
+    // Só decants por enquanto: é a única embalagem com medida e peso informados.
+    const pedidoFrete=()=>{const itens=Object.entries(cart).filter(([n])=>porNome[n]);if(!itens.length||!itens.every(([n])=>porNome[n].decant))return null;return {itens:[{tipo:'decant',quantidade:itens.reduce((t,[,q])=>t+q,0)}],valor:resumoCarrinho().totalCartao};};
+    const limparCotacao=()=>{pedidoAtual++;opcoes=[];freteEscolhido=null;opcoesEl.hidden=true;opcoesEl.innerHTML='';};
+    const atualizarEstado=()=>{
+      const pode=freteAtivo&&!!pedidoFrete();
+      summary.textContent=pode?'Entrega · calcule o frete':'Entrega · cotação pelo WhatsApp';
+      calcBtn.hidden=!pode||!S.validCEP(input.value)||opcoes.length>0;
+      if(!opcoes.length)help.textContent=pode?'Digite o CEP e toque em "Calcular frete" para ver o valor dos Correios e da J&T.':(freteAtivo&&Object.keys(cart).length?'Para perfumes inteiros e skincare, a Duna cota o frete no WhatsApp. Valor e prazo não estão incluídos no total.':textoPadrao);
+    };
+    const mostrarOpcoes=()=>{
+      opcoesEl.innerHTML=opcoes.map((o,i)=>`<label class="frete-opcao"><input type="radio" name="freteOpcao" value="${i}" ${freteEscolhido&&freteEscolhido.id===o.id?'checked':''}><span><b>${esc(o.nome)}</b><small>${o.prazo?`até ${o.prazo} dias úteis`:'prazo a confirmar'}</small></span><strong>${S.money(o.preco)}</strong></label>`).join('');
+      opcoesEl.hidden=false;
+      help.textContent='O frete escolhido vai na mensagem do pedido. Ele não está incluído no total acima.';
+    };
+    async function calcular(){
+      const pedido=pedidoFrete();if(!pedido||!S.validCEP(input.value))return;
+      const meu=++pedidoAtual;
+      calcBtn.disabled=true;calcBtn.textContent='Calculando…';error.textContent='';
+      let dados=null;
+      try{const r=await fetch('/api/frete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cep:S.cep(input.value),...pedido})});dados=await r.json();}catch{dados=null;}
+      if(meu!==pedidoAtual)return;
+      calcBtn.disabled=false;calcBtn.textContent='Calcular frete';
+      if(dados&&dados.ok&&Array.isArray(dados.opcoes)&&dados.opcoes.length){
+        opcoes=dados.opcoes;freteEscolhido=opcoes[0];mostrarOpcoes();
+      }else{
+        opcoes=[];freteEscolhido=null;
+        error.textContent=dados&&dados.motivo==='cep'?'Confira o CEP: ele precisa ter 8 números.':(dados&&dados.motivo==='a_confirmar'?'Para esse pedido a Duna cota o frete no WhatsApp.':'Não deu para calcular agora. A Duna cota o frete no WhatsApp.');
+      }
+      atualizarEstado();atualizarLink();
+    }
+    calcBtn.addEventListener('click',calcular);
+    opcoesEl.addEventListener('change',e=>{const i=Number(e.target.value);if(opcoes[i]){freteEscolhido=opcoes[i];atualizarLink();}});
+    input.addEventListener('input',()=>{input.value=S.formatCEP(input.value);shippingCEP=S.validCEP(input.value)?input.value:'';error.textContent='';input.removeAttribute('aria-invalid');limparCotacao();atualizarEstado();atualizarLink();});
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!calcBtn.hidden){e.preventDefault();calcular();}});
+    cartSend.addEventListener('click',e=>{if(input.value&&!S.validCEP(input.value)){e.preventDefault();delivery.open=true;error.textContent='Confira o CEP: ele precisa ter 8 números.';input.setAttribute('aria-invalid','true');input.focus();return;}atualizarLink();});
+    // Pedido mudou (item, quantidade ou volume): a cotação antiga deixa de valer.
+    globalThis.dunaFreteCarrinhoMudou=()=>{const nova=JSON.stringify(cart);if(nova===assinatura)return;assinatura=nova;if(opcoes.length||freteEscolhido)limparCotacao();atualizarEstado();};
+    assinatura=JSON.stringify(cart);
+    fetch('/api/frete',{headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():null).then(d=>{freteAtivo=!!(d&&d.ativo===true);atualizarEstado();}).catch(()=>{});
   }
   document.querySelectorAll('.skin-card').forEach(card=>{
     const product=produtoSkincareDoCard(card);if(!product)return;

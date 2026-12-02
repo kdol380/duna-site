@@ -58,3 +58,13 @@
 body.discovery-modal-open{overflow:hidden}
 .dialog-feedback{position:sticky;top:0;z-index:12;margin:0;padding:12px 22px;background:var(--grafite);color:var(--branco-puro);font-size:.9rem}.dialog-feedback:empty{display:none}
 @media(max-width:760px){.kit-options label span{font-size:.9rem;padding:18px 8px}.kit-options small{font-size:.75rem}.budget-filter{display:block}.budget-filter>label{display:block;margin-bottom:12px}.budget-filter>div{display:flex}.budget-filter>div input{width:90px;flex:1}.budget-filter select{max-width:100%;flex:1}.cart-foot{max-height:62svh}}
+/* Frete no carrinho (Melhor Envio) */
+.delivery-quote .frete-calc{display:block;width:100%;min-height:44px;margin-top:8px;border:1px solid var(--grafite);border-radius:6px;background:transparent;color:var(--grafite);font:500 .9rem var(--sans);cursor:pointer}
+.delivery-quote .frete-calc:disabled{opacity:.6;cursor:progress}
+.frete-opcoes{display:grid;gap:6px;margin-top:10px}
+.delivery-quote .frete-opcao{display:flex;margin:0;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--areia);border-radius:8px;background:var(--branco-puro);cursor:pointer;font-size:.88rem}
+.frete-opcao input{width:auto;min-height:0;margin:0;padding:0;border:0;accent-color:var(--acao)}
+.frete-opcao span{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.frete-opcao small{font-size:.78rem;color:#6b604f}
+.frete-opcao strong{white-space:nowrap}
+.frete-opcao:has(input:checked){border-color:var(--acao);background:#EEF6F2}
