@@ -2,9 +2,11 @@
 // Sem segredos aqui: token, CEP de origem e contato ficam nas variáveis da Cloudflare.
 
 // Embalagem informada pelo Josué em 02/12/2026: pedido só de decants sai numa caixa
-// de 15 × 12 × 4 cm com cerca de 500 g. Medidas em cm e peso em kg, como a API pede.
+// de 15 × 12 × 4 cm com cerca de 500 g, onde cabem 3 decants. De 4 a 6 decants, as
+// medidas dobram (cotado como 2 caixas). Acima disso, o frete fica para o WhatsApp.
+// Medidas em cm e peso em kg, como a API pede.
 export const EMBALAGENS = {
-  decant: { comprimento: 15, largura: 12, altura: 4, peso: 0.5, maxItens: 6 },
+  decant: { comprimento: 15, largura: 12, altura: 4, peso: 0.5, porCaixa: 3, maxItens: 6 },
 };
 
 // Transportadoras que a Duna usa. Comparação pelo nome da empresa, sem acento e sem espaço.
@@ -31,6 +33,7 @@ export function montarCotacao(entrada, cepOrigem) {
 
   const valor = Number(entrada?.valor);
   const seguro = Number.isFinite(valor) && valor > 0 ? Math.min(valor, 5000) : 0;
+  const caixas = Math.ceil(quantidade / caixa.porCaixa);
 
   return {
     ok: true,
@@ -44,8 +47,8 @@ export function montarCotacao(entrada, cepOrigem) {
         height: caixa.altura,
         length: caixa.comprimento,
         weight: caixa.peso,
-        insurance_value: Math.round(seguro * 100) / 100,
-        quantity: 1,
+        insurance_value: Math.round(seguro / caixas * 100) / 100, // valor por caixa; o Melhor Envio multiplica pela quantidade
+        quantity: caixas,
       }],
       options: { receipt: false, own_hand: false },
     },
