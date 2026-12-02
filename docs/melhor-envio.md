@@ -14,10 +14,10 @@
 
 | Pedido | Caixa | Peso | Informado em |
 |---|---|---|---|
-| Só decants (até 6) | 15 × 12 × 4 cm | 0,5 kg | 02/12/2026 |
+| 1 a 3 decants | 15 × 12 × 4 cm | 0,5 kg | 02/12/2026 |
+| 4 a 6 decants | medidas dobradas (cotado como 2 caixas iguais) | 1 kg | 02/12/2026 |
 
-- O limite de 6 decants por caixa é provisório; o Josué confirma quantos cabem.
-- Acima de 6, a cotação volta para o WhatsApp.
+- Acima de 6 decants, a cotação volta para o WhatsApp.
 - Para incluir frasco de 100 ml, kit ou skincare, acrescente a embalagem em `EMBALAGENS` e ajuste `pedidoFrete()` em `discovery.js`.
 
 ## Como ligar (Josué)

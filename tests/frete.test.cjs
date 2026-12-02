@@ -26,6 +26,16 @@ test("cotação: decants usam a caixa informada e o site não decide a medida", 
   assert.deepEqual(c.body.products, [{ id: "pedido-duna", width: 12, height: 4, length: 15, weight: 0.5, insurance_value: 102.5, quantity: 1 }]);
 });
 
+test("cotação: até 3 decants numa caixa; de 4 a 6, medida dobrada (2 caixas)", async () => {
+  const { montarCotacao } = await core();
+  const tres = montarCotacao({ cep: "30130010", itens: [{ tipo: "decant", quantidade: 3 }], valor: 90 }, ORIGEM).body.products[0];
+  assert.equal(tres.quantity, 1);
+  assert.equal(tres.insurance_value, 90);
+  const quatro = montarCotacao({ cep: "30130010", itens: [{ tipo: "decant", quantidade: 4 }], valor: 120 }, ORIGEM).body.products[0];
+  assert.deepEqual([quatro.quantity, quatro.insurance_value, quatro.width, quatro.height, quatro.length, quatro.weight], [2, 60, 12, 4, 15, 0.5]);
+  assert.equal(montarCotacao({ cep: "30130010", itens: [{ tipo: "decant", quantidade: 6 }] }, ORIGEM).body.products[0].quantity, 2);
+});
+
 test("cotação: CEP inválido, pedido misto ou grande ficam para o WhatsApp", async () => {
   const { montarCotacao } = await core();
   assert.equal(montarCotacao({ cep: "123", itens: [{ tipo: "decant", quantidade: 1 }] }, ORIGEM).motivo, "cep");
