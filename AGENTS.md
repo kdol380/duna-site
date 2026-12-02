@@ -75,6 +75,7 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 - Ao adicionar um perfume, exija: nome, marca, preço, tamanho, disponibilidade e foto. Não crie os demais dados comerciais ou olfativos sem confirmação.
 - Preserve a sintaxe e todos os campos usados por filtros, busca, quiz, carrinho e WhatsApp.
 - Depois de qualquer mudança em produtos, preços, estoque, imagens ou skincare, execute `scripts/gerar-catalogo-meta.mjs` e inclua o `catalogo-meta.csv` e o `google-merchant.xml` atualizados no mesmo commit.
+- Fotos de produto seguem um padrão (02/12/2026): fundo branco, 1000×1000, produto centralizado ocupando 84% do lado maior. Para foto nova com fundo claro, rode `python3 scripts/padronizar-fotos.py assets/p-novo.jpg`. Foto com cenário ou fundo colorido o script ignora: peça outra foto. Ainda fora do padrão: `p-bidaya-gris.webp`, `s-numbuzin-nad-collagen-eye-patches.jpg`, `s-medicube-deep-vita-c.webp`, `s-medicube-deep-vita-c-pad.webp`.
 - Fotos novas: salvar em WebP (ou JPG) com no máximo 1000 px no lado maior. PNG grande deixa o site lento no celular. Os PNG antigos ficam na pasta porque a Central e anúncios antigos podem apontar para eles.
 
 ## Regras de skincare

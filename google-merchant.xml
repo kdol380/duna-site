@@ -504,7 +504,7 @@
       <g:description>Bergamota luminosa e cassis abrem uma composição amadeirada e almiscarada, com flores delicadas, sândalo, vetiver, cedro e musgo.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-asrar-belgravia</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-maison-asrar-belgravia.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>632.00 BRL</g:price>
       <g:brand>Maison Asrar</g:brand>
@@ -515,7 +515,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-maison-asrar-regent</g:id>
