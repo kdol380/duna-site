@@ -63,7 +63,8 @@ export function filtrarOpcoes(resposta, transportadoras = TRANSPORTADORAS) {
   return resposta
     .filter((opcao) => opcao && !opcao.error)
     .map((opcao) => {
-      const empresa = opcao.company?.name || "";
+      // O Melhor Envio chama a J&T de "JeT"; no site aparece com o nome conhecido.
+      const empresa = /^(jet|jt|j&t)/.test(normalizar(opcao.company?.name)) ? "J&T Express" : (opcao.company?.name || "");
       const preco = Number(opcao.custom_price ?? opcao.price);
       const prazo = Number(opcao.custom_delivery_time ?? opcao.delivery_time);
       return {
