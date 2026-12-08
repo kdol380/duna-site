@@ -609,7 +609,7 @@ const PERFUMES = [
     accent:"#da8fa5", foto:"assets/p-pink-eclipse.webp", desc:"Feminino moderno e luminoso, com frutas cítricas, flores brancas e um fundo doce e confortável de baunilha, âmbar e benjoim." },
 
   { nome:"Hawas for Him", marca:"Rasasi", inspiracao:"aquático frutado e especiado", familia:"Cítrico", acorde:"Frutado", genero:"Masculino", periodo:"Versátil",
-    ocasiao:"dia", intensidade:"marcante", preco:230, tamanho:"100 ml · EDP", selo:"Novo",
+    ocasiao:"dia", intensidade:"marcante", disponivel:false, preco:230, tamanho:"100 ml · EDP", selo:"Novo",
     precoDecantBase:230, disponivelDecant:true,
     notas:{ topo:"Maçã · Bergamota · Limão · Canela", coracao:"Notas Aquáticas · Ameixa · Flor de Laranjeira · Cardamomo", fundo:"Ambargris · Almíscar · Madeira Flutuante · Patchouli" },
     accent:"#6f79a4", foto:"assets/p-hawas-for-him.webp", desc:"Ícone aquático masculino, combina cítricos, maçã e canela com ameixa, notas marinhas e madeiras. Fresco, potente e extremamente versátil." }
