@@ -45,10 +45,10 @@ const PERFUMES = [
     notas:{ topo:"Pera · Mandarina · Bergamota · Pêssego", coracao:"Lilás · Violeta · Lírio-do-vale · Lavanda", fundo:"Almíscar Branco · Creme · Sândalo · Patchouli · Baunilha" },
     accent:"#8b167c", foto:"assets/p-delilah-viola.webp", desc:"Frutas na abertura, um coração de violeta, lilás e lavanda e um fundo de almíscar, sândalo e baunilha. Fragrância floral frutada compartilhável." },
 
-  { nome:"Gris", marca:"Bidaya", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:509, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:509, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-bidaya-gris.webp", desc:"Eau de Parfum masculino de perfil cítrico, aromático e amadeirado." },
-  { nome:"Hawas Kobra", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:339, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:339, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-hawas-kobra.webp", desc:"Hawas Kobra, de Rasasi, em frasco de 100 ml." },
+  { nome:"Gris", marca:"Bidaya", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:479, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:509, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-bidaya-gris.webp", desc:"Eau de Parfum masculino de perfil cítrico, aromático e amadeirado." },
+  { nome:"Hawas Kobra", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:299, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:339, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-hawas-kobra.webp", desc:"Hawas Kobra, de Rasasi, em frasco de 100 ml." },
   { nome:"Emir Noir", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:329, tamanho:"80 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:329, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-emir-noir.jpg", desc:"Perfume masculino com abertura cítrica e especiada, coração amadeirado e fundo de musgo, fava-tonca e couro." },
-  { nome:"Hawas Thunder", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:479, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:479, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-hawas-thunder.jpg", desc:"Hawas Thunder, de Rasasi, em frasco de 100 ml." },
+  { nome:"Hawas Thunder", marca:"Rasasi", inspiracao:"", familia:"", acorde:"", genero:"Masculino", periodo:"", ocasiao:"", intensidade:"", preco:419, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:479, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-hawas-thunder.jpg", desc:"Hawas Thunder, de Rasasi, em frasco de 100 ml." },
   { nome:"Club de Nuit Woman", marca:"Armaf", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:349, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true, precoDecantBase:330, disponivelDecant:true, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-club-de-nuit-woman.jpg", desc:"Eau de Parfum feminino com notas cítricas e pêssego, coração floral e fundo de baunilha, almíscar, patchouli e vetiver." },
   { nome:"La Vie Est Belle", marca:"Lancôme", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:799, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false, disponivelDecant:false, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-la-vie-est-belle.jpg", desc:"La Vie Est Belle, de Lancôme, em frasco de 100 ml.", colecao:"designer" },
   { nome:"Lady Million", marca:"Rabanne", inspiracao:"", familia:"", acorde:"", genero:"Feminino", periodo:"", ocasiao:"", intensidade:"", preco:629, tamanho:"80 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{"topo":"","coracao":"","fundo":""}, accent:"#b9944c", foto:"assets/p-lady-million.jpg", desc:"Lady Million, de Rabanne, em frasco de 80 ml.", colecao:"designer" },
@@ -65,7 +65,7 @@ const PERFUMES = [
     notas:{ topo:"Chá Verde · Bergamota · Maçã · Pimenta de Sichuan · Pimenta Rosa", coracao:"Rosa Centifolia · Gerânio · Cassis · Notas Aromáticas · Notas Terrosas", fundo:"Vetiver · Âmbar · Cedro · Almíscar · Cashmeran" },
     accent:"#b9944c", foto:"assets/p-armaf-club-de-nuit-elite.webp", desc:"Chá verde e bergamota encontram maçã e pimentas. O coração reúne notas florais e aromáticas, sobre um fundo de vetiver, cedro e almíscar." },
   { nome:"Dalal", marca:"Lattafa", inspiracao:"maçã, flores brancas e baunilha", familia:"Floral", acorde:"Doce", genero:"Feminino", periodo:"",
-    ocasiao:"", intensidade:"", preco:629, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"", intensidade:"", preco:599, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:629, disponivelDecant:true,
     notas:{ topo:"Maçã Golden Delicious · Mandarina", coracao:"Ylang-ylang · Jasmim · Flor de Laranjeira", fundo:"Baunilha · Almíscar · Musgo de Carvalho" },
     accent:"#b9944c", foto:"assets/p-lattafa-dalal.webp", desc:"Maçã e mandarina abrem uma composição floral com ylang-ylang, jasmim e flor de laranjeira. Baunilha, almíscar e musgo de carvalho completam o fundo." },
@@ -183,7 +183,7 @@ const PERFUMES = [
     accent:"#d4a52c", foto:"assets/p-club-untold.jpg", desc:"Açafrão e jasmim formam uma aura doce e metálica sobre âmbar e madeiras. Intenso, envolvente e versátil para diferentes estilos." },
 
   { nome:"Club de Nuit White Imperiale", marca:"Armaf", inspiracao:"rosa cremosa e baunilha", familia:"Floral", acorde:"Rosa", genero:"Feminino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"potente", preco:329, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"potente", preco:339, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:329, disponivelDecant:true,
     notas:{ topo:"Lichia · Bergamota · Noz-moscada", coracao:"Rosa Turca · Baunilha · Almíscar · Peônia", fundo:"Baunilha · Incenso · Cashmeran · Cedro" },
     accent:"#c9a84f", foto:"assets/p-club-white-imperiale.jpg", desc:"Rosa cremosa, lichia e baunilha formam uma fragrância feminina elegante e envolvente. O incenso e as madeiras dão profundidade e muita presença." },
@@ -207,7 +207,7 @@ const PERFUMES = [
     accent:"#a83b4b", foto:"assets/p-bidaya-ayat.jpg", desc:"Hibisco e rosa ganham frescor com hortelã e cassis, enquanto baunilha, canela, âmbar e couro deixam a fragrância feminina mais quente e sofisticada." },
 
   { nome:"Blind Ecstasy", marca:"Bidaya Parfums", inspiracao:"conhaque, especiarias e madeiras", familia:"Amadeirado", acorde:"Amadeirado", genero:"Masculino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"potente", preco:449, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"potente", preco:399, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:449, disponivelDecant:true,
     notas:{ topo:"Frutas Vermelhas · Conhaque · Toranja · Bergamota · Zimbro", coracao:"Sálvia Esclaréia · Cipreste · Pimenta · Gengibre", fundo:"Sândalo · Baunilha · Âmbar · Almíscar · Cedro da Virgínia · Cardamomo · Vetiver" },
     accent:"#841f2a", foto:"assets/p-blind-ecstasy.jpg", desc:"Conhaque e frutas vermelhas abrem uma fragrância masculina intensa, cercada por especiarias, baunilha, âmbar e madeiras. Quente e ideal para ocasiões especiais." },
@@ -315,7 +315,7 @@ const PERFUMES = [
     accent:"#b7a36c", foto:"assets/p-victoria.jpg", desc:"Um gourmand feminino luminoso que lembra torta de limão com merengue, suavizada por néroli e baunilha. Cremoso, alegre e fácil de usar." },
 
   { nome:"Opulent Dubai", marca:"Lattafa", inspiracao:"manga, cítricos e madeiras", familia:"Cítrico", acorde:"Cítrico", genero:"Masculino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"marcante", preco:179, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
+    ocasiao:"especial", intensidade:"marcante", preco:199, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:179, disponivelDecant:true,
     notas:{ topo:"Manga · Toranja · Limão · Gengibre", coracao:"Jasmim · Cedro · Violeta", fundo:"Notas Amadeiradas · Âmbar-gris · Musgo de Carvalho · Benjoim" },
     accent:"#79b8c7", foto:"assets/p-opulent-dubai.jpg", desc:"Manga e cítricos ganham energia com gengibre, flores e uma base amadeirada de âmbar, musgo e benjoim. Masculino vibrante e marcante." },
@@ -417,7 +417,7 @@ const PERFUMES = [
     accent:"#2d6c8c", foto:"assets/p-turathi-electric.jpg", desc:"Fresco com brilho doce: pera e toranja sobre flor de laranjeira. Jovem, sofisticado e fácil de usar." },
 
   { nome:"Vulcan Feu", marca:"French Avenue", inspiracao:"frutado cremoso", familia:"Gourmand", acorde:"Tropical", genero:"Masculino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"potente", disponivel:true, preco:449, tamanho:"100 ml · EDP", selo:"Frutado",
+    ocasiao:"especial", intensidade:"potente", disponivel:true, preco:399, tamanho:"100 ml · EDP", selo:"Frutado",
     precoDecantBase:375, disponivelDecant:true,
     notas:{ topo:"Manga · Limão · Ruibarbo · Gengibre", coracao:"Pimenta Rosa · Jasmim · Praliné", fundo:"Fava Tonka · Cedro · Musgo · Ambargris" },
     accent:"#8a3b1e", foto:"assets/p-vulcan-feu.jpg", desc:"Frutado intenso e cremoso: manga e ruibarbo sobre praliné e fava tonka. Doce, marcante e viciante — extrait de alta projeção." },
@@ -471,7 +471,7 @@ const PERFUMES = [
     accent:"#3f7a6a", foto:"assets/p-alpine-sport.jpg", desc:"Esportivo e revigorante: tangerina e hortelã sobre cedro e almíscar. Frescor leve para o calor e o uso de todo dia." },
 
   { nome:"Rayhaan Elixir", marca:"Rayhaan", inspiracao:"lavanda e baunilha", familia:"Gourmand", acorde:"Baunilha", genero:"Masculino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"potente", preco:290, tamanho:"100 ml · EDP", selo:"Assinatura",
+    ocasiao:"especial", intensidade:"potente", disponivel:false, preco:290, tamanho:"100 ml · EDP", selo:"Assinatura",
     precoDecantBase:290, disponivelDecant:true,
     notas:{ topo:"Hortelã · Bergamota", coracao:"Lavanda · Benjoim", fundo:"Baunilha · Fava Tonka" },
     accent:"#7a3a2a", foto:"assets/p-rayhaan-elixir.jpg", desc:"Lavanda e baunilha cremosa com mel de benjoim — doce, aromático e potente. Assinatura marcante para a noite." },
@@ -513,13 +513,13 @@ const PERFUMES = [
     accent:"#2c2a2c", foto:"assets/p-attar-al-wesal.jpg", desc:"Aromático adocicado com pera, lavanda e canela sobre baunilha escura. Envolvente, versátil e de excelente custo-benefício." },
 
   { nome:"Pacific Blue", marca:"Maison Alhambra", inspiracao:"cítrico floral mediterrâneo", familia:"Cítrico", acorde:"Cítrico", genero:"Masculino", periodo:"Dia",
-    ocasiao:"dia", intensidade:"suave", preco:170, tamanho:"100 ml · EDP", selo:"Novo",
+    ocasiao:"dia", intensidade:"suave", disponivel:false, preco:170, tamanho:"100 ml · EDP", selo:"Novo",
     precoDecantBase:170, disponivelDecant:true,
     notas:{ topo:"Limão · Tangerina · Bergamota · Laranja Amarga · Alecrim · Lavanda · Murta", coracao:"Néroli · Flor de Laranjeira · Jasmim", fundo:"Âmbar · Angélica · Ambreta" },
     accent:"#4b9da5", foto:"assets/p-pacific-blue.jpg", desc:"Uma brisa mediterrânea de cítricos, néroli e flores brancas. Fresco, luminoso e confortável para o calor." },
 
   { nome:"Maahir Honor", marca:"Lattafa", inspiracao:"cítrico aromático elegante", familia:"Cítrico", acorde:"Aromático", genero:"Masculino", periodo:"Dia",
-    ocasiao:"dia", intensidade:"equilibrado", preco:319, tamanho:"100 ml · EDP", selo:"Novo",
+    ocasiao:"dia", intensidade:"equilibrado", disponivel:true, preco:299, tamanho:"100 ml · EDP", selo:"Novo",
     precoDecantBase:319, disponivelDecant:true,
     notas:{ topo:"Hortelã · Limão · Bergamota · Tomilho", coracao:"Alecrim · Lavanda · Jasmim · Flor de Moringa", fundo:"Almíscar · Cedro · Âmbar" },
     accent:"#d8d4c9", foto:"assets/p-maahir-honor.jpg", desc:"Cítricos, hortelã e ervas aromáticas com acabamento limpo de almíscar, cedro e âmbar. Refinado e muito fresco." },
@@ -555,7 +555,7 @@ const PERFUMES = [
     accent:"#7f347d", foto:"assets/p-sabah-delilah.webp", desc:"Floral frutado gourmand feminino: frutas vermelhas e lichia abrem caminho para rosas e peônia, repousando sobre baunilha cremosa, marshmallow e almíscar." },
 
   { nome:"Obsidian", marca:"Rayhaan", inspiracao:"íris, couro e madeiras", familia:"Amadeirado", acorde:"Amadeirado", genero:"Masculino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"marcante", preco:369, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:309, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:369, disponivelDecant:true,
     notas:{ topo:"Íris · Cítricos", coracao:"Couro", fundo:"Sândalo · Ambreta · Cedro · Oud" },
     accent:"#201f21", foto:"assets/p-rayhaan-obsidian.jpg", desc:"Íris elegante e atalcada sobre couro, oud e madeiras cremosas. Sofisticado para encontros e ocasiões especiais." },
@@ -567,7 +567,7 @@ const PERFUMES = [
     accent:"#40aeb6", foto:"assets/p-rayhaan-aquatica.webp", desc:"Lima vibrante e coco cremoso com cana-de-açúcar e rum. Tropical, diferente e feito para dias de sol." },
 
   { nome:"Azul", marca:"Rayhaan", inspiracao:"cítrico aquático minimalista", familia:"Cítrico", acorde:"Cítrico", genero:"Masculino", periodo:"Dia",
-    ocasiao:"dia", intensidade:"suave", preco:360, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"dia", intensidade:"suave", preco:309, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:360, disponivelDecant:true,
     notas:{ topo:"Bergamota · Limão", coracao:"Flor de Toranja", fundo:"Calone · Sândalo" },
     accent:"#1d6584", foto:"assets/p-rayhaan-azul.jpg", desc:"Limão e bergamota em uma construção limpa, aquática e amadeirada. Refrescante, direto e perfeito para calor intenso." },
@@ -597,7 +597,7 @@ const PERFUMES = [
     accent:"#d5a33e", foto:"assets/p-tharwah-gold.jpg", desc:"Doce floral sofisticado, com lavanda e bergamota sobre flores brancas e uma base quente de baunilha, âmbar e vetiver." },
 
   { nome:"B.A.D Femme", marca:"Maison Alhambra", inspiracao:"café, flores brancas e praliné", familia:"Gourmand", acorde:"Floral branco", genero:"Feminino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"potente", disponivel:false, preco:170, tamanho:"100 ml · EDP", selo:"Novo",
+    ocasiao:"especial", intensidade:"potente", disponivel:false, preco:199, tamanho:"100 ml · EDP", selo:"Novo",
     precoDecantBase:170, disponivelDecant:true,
     notas:{ topo:"Bergamota · Amêndoa · Café · Limão", coracao:"Tuberosa · Flor de Laranjeira · Jasmim Sambac · Rosa Búlgara · Íris", fundo:"Fava Tonka · Baunilha · Almíscar · Cacau · Praliné · Sândalo · Cashmeran · Âmbar · Patchouli · Cedro · Canela" },
     accent:"#42321f", foto:"assets/p-bad-femme.webp", desc:"Gourmand floral intenso: café e amêndoa abrem caminho para flores brancas, praliné, cacau e baunilha. Sensual e marcante para a noite." },
