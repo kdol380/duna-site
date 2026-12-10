@@ -718,5 +718,53 @@
     "sku": "DUN-PAR-AWA-120",
     "nome": "Shagaf Al Ward Gardenia",
     "tipo": "perfume"
+  },
+  {
+    "id": "ffbbb189-ecb8-40bc-b785-1a858d0df567",
+    "sku": "DUN-PAR-ARM-122",
+    "nome": "Old Money",
+    "tipo": "perfume"
+  },
+  {
+    "id": "d91239ba-7678-4a17-be43-8946061d5b2b",
+    "sku": "DUN-PAR-BID-123",
+    "nome": "Fluffy Pink",
+    "tipo": "perfume"
+  },
+  {
+    "id": "62a426f5-73ed-4952-8427-de61ce1ff8c4",
+    "sku": "DUN-PAR-BID-124",
+    "nome": "S*x on the Rocks",
+    "tipo": "perfume"
+  },
+  {
+    "id": "896453fd-e3f8-4d0a-b961-5ed0ffa1358e",
+    "sku": "DUN-PAR-LAT-125",
+    "nome": "Asad",
+    "tipo": "perfume"
+  },
+  {
+    "id": "2d95b541-787d-48ea-871a-2ad155ff8d47",
+    "sku": "DUN-PAR-LAT-126",
+    "nome": "Asad Bourbon",
+    "tipo": "perfume"
+  },
+  {
+    "id": "c4b874de-0451-4a70-b3cc-e6b188409929",
+    "sku": "DUN-PAR-LAT-127",
+    "nome": "Yara",
+    "tipo": "perfume"
+  },
+  {
+    "id": "30206d1c-c38b-431b-b6ae-7563fb06eb29",
+    "sku": "DUN-PAR-LAT-128",
+    "nome": "Yara Elixir",
+    "tipo": "perfume"
+  },
+  {
+    "id": "44b23ec1-e1ea-4998-8dbc-8d2c72feacbd",
+    "sku": "DUN-PAR-MAL-121",
+    "nome": "Rose Seduction VIP",
+    "tipo": "perfume"
   }
 ]
