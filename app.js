@@ -233,7 +233,7 @@ const PERFUMES = [
     accent:"#9a4a2d", foto:"assets/p-habibi-king.jpg", desc:"Especiarias quentes encontram baunilha Bourbon, praliné e amêndoa caramelizada. Um gourmand masculino intenso, cremoso e marcante para a noite." },
 
   { nome:"Habibi Prince", marca:"Bidaya Parfums", inspiracao:"verde aquático com coco e figo", familia:"Amadeirado", acorde:"Verde", genero:"Masculino", periodo:"Dia",
-    ocasiao:"dia", intensidade:"equilibrado", preco:309, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"dia", intensidade:"equilibrado", preco:309, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:309, disponivelDecant:true,
     notas:{ topo:"Notas Verdes · Bergamota · Hortelã · Notas Aquáticas", coracao:"Coco · Figo · Gengibre · Pimenta-preta · Canela", fundo:"Almíscar · Sândalo · Âmbar · Vetiver · Fava Tonka" },
     accent:"#31a84d", foto:"assets/p-habibi-prince.jpg", desc:"Fresco verde e aquático com hortelã, coco e figo, finalizado por especiarias e madeiras. Masculino moderno, confortável e versátil para os dias quentes." },
