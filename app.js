@@ -275,7 +275,7 @@ const PERFUMES = [
     accent:"#b69a43", foto:"assets/p-queen-of-arabia.jpg", desc:"Coco com um toque salgado encontra heliotrópio, sândalo e baunilha. Feminino cremoso, sofisticado e envolvente, com apresentação luxuosa." },
 
   { nome:"Haya", marca:"Lattafa", inspiracao:"champanhe, morango e flores brancas", familia:"Floral", acorde:"Cítrico", genero:"Feminino", periodo:"Dia",
-    ocasiao:"dia", intensidade:"equilibrado", preco:239, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
+    ocasiao:"dia", intensidade:"equilibrado", preco:269, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:239, disponivelDecant:true,
     notas:{ topo:"Champanhe · Morango · Tangerina · Laranja Sanguínea · Rosa", coracao:"Gardênia · Jasmim · Orquídea de Baunilha", fundo:"Âmbar · Sândalo · Castanha" },
     accent:"#d79aa6", foto:"assets/p-haya.jpg", desc:"Champanhe, morango e cítricos abrem um floral feminino alegre e luminoso. Gardênia, jasmim e baunilha deixam o perfume cremoso e elegante." },
@@ -323,7 +323,7 @@ const PERFUMES = [
     accent:"#b7a36c", foto:"assets/p-victoria.jpg", desc:"Um gourmand feminino luminoso que lembra torta de limão com merengue, suavizada por néroli e baunilha. Cremoso, alegre e fácil de usar." },
 
   { nome:"Opulent Dubai", marca:"Lattafa", inspiracao:"manga, cítricos e madeiras", familia:"Cítrico", acorde:"Cítrico", genero:"Masculino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"marcante", preco:199, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
+    ocasiao:"especial", intensidade:"marcante", preco:199, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:179, disponivelDecant:true,
     notas:{ topo:"Manga · Toranja · Limão · Gengibre", coracao:"Jasmim · Cedro · Violeta", fundo:"Notas Amadeiradas · Âmbar-gris · Musgo de Carvalho · Benjoim" },
     accent:"#79b8c7", foto:"assets/p-opulent-dubai.jpg", desc:"Manga e cítricos ganham energia com gengibre, flores e uma base amadeirada de âmbar, musgo e benjoim. Masculino vibrante e marcante." },
@@ -485,7 +485,7 @@ const PERFUMES = [
     accent:"#7a3a2a", foto:"assets/p-rayhaan-elixir.jpg", desc:"Lavanda e baunilha cremosa com mel de benjoim — doce, aromático e potente. Assinatura marcante para a noite." },
 
   { nome:"Hawas Black", marca:"Rasasi", inspiracao:"cítrico escuro e amadeirado", familia:"Amadeirado", acorde:"Amadeirado", genero:"Masculino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"potente", disponivel:false, preco:300, tamanho:"100 ml · EDP", selo:"Novo",
+    ocasiao:"especial", intensidade:"potente", disponivel:true, preco:300, tamanho:"100 ml · EDP", selo:"Novo",
     precoDecantBase:300, disponivelDecant:true,
     notas:{ topo:"Bergamota · Abacaxi · Toranja", coracao:"Patchouli · Cedro · Jasmim", fundo:"Musgo de Carvalho · Notas Amadeiradas · Âmbar" },
     accent:"#25221f", foto:"assets/p-hawas-black.jpg", desc:"Cítricos e abacaxi sobre uma base escura de musgo, âmbar e madeiras. Masculino elegante, intenso e de longa presença." },
@@ -587,7 +587,7 @@ const PERFUMES = [
     accent:"#d9d7d0", foto:"assets/p-delilah-blanc.webp", desc:"Floral branco limpo e cremoso, com cítricos suaves e fundo de baunilha, almíscar e sândalo. Elegante e confortável." },
 
   { nome:"Sabah Al Ward Sugar", marca:"Al Wataniah", inspiracao:"frutas vermelhas e baunilha", familia:"Gourmand", acorde:"Frutado", genero:"Feminino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"marcante", disponivel:true, preco:179, tamanho:"100 ml · EDP", selo:"Novo",
+    ocasiao:"especial", intensidade:"marcante", disponivel:true, preco:199, tamanho:"100 ml · EDP", selo:"Novo",
     precoDecantBase:179, disponivelDecant:true,
     notas:{ topo:"Morango · Framboesa · Mirtilo · Cassis · Cereja", coracao:"Jasmim · Violeta", fundo:"Almíscar · Pétalas de Rosa · Baunilha · Musgo de Carvalho · Âmbar · Cashmeran · Patchouli" },
     accent:"#d98e9e", foto:"assets/p-sabah-sugar.webp", desc:"Um floral gourmand jovem e feminino, com um coquetel suculento de frutas vermelhas, flores delicadas e fundo cremoso de baunilha e almíscar." },
@@ -599,7 +599,7 @@ const PERFUMES = [
     accent:"#c79635", foto:"assets/p-atheeri.webp", desc:"Floral etéreo e luminoso: flores úmidas pelo orvalho encontram orquídea, jasmim e uma base macia de baunilha e madeiras âmbar." },
 
   { nome:"Tharwah Gold", marca:"Lattafa Pride", inspiracao:"lavanda, flores brancas e baunilha", familia:"Floral", acorde:"Floral branco", genero:"Feminino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"marcante", preco:479, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:469, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
     precoDecantBase:479, disponivelDecant:true,
     notas:{ topo:"Lavanda · Bergamota", coracao:"Flor de Laranjeira · Jasmim", fundo:"Baunilha · Vetiver · Âmbar" },
     accent:"#d5a33e", foto:"assets/p-tharwah-gold.jpg", desc:"Doce floral sofisticado, com lavanda e bergamota sobre flores brancas e uma base quente de baunilha, âmbar e vetiver." },
