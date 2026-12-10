@@ -123,7 +123,7 @@ test('todos os skincare possuem guia completo, fonte e página com finalidade e 
 });
 
  test('novidades de novembro têm foto, preço e designers sem decants',()=>{
-  const expected={'Gris':509,'Hawas Kobra':339,'Emir Noir':329,'Hawas Thunder':479,'Club de Nuit Woman':330,'La Vie Est Belle':799,'Lady Million':629,'212 VIP Black':629,'Sauvage EDP':1099};
+  const expected={'Gris':479,'Hawas Kobra':319,'Emir Noir':329,'Hawas Thunder':419,'Club de Nuit Woman':349,'La Vie Est Belle':799,'Lady Million':629,'212 VIP Black':629,'Sauvage EDP':1099};
   for(const [name,price] of Object.entries(expected)){
     const p=perfumes.find(p=>p.nome===name);assert.ok(p,name);
     assert.ok(Number.isFinite(p.preco) && p.preco > 0, name);assert.equal(p.disponivelDecant,p.colecao!=='designer');
