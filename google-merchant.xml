@@ -485,7 +485,7 @@
       <g:description>Floral frutado gourmand, com cassis e pera na saída e íris, jasmim e flor de laranjeira no coração. Praliné, baunilha e patchouli deixam o rastro doce e marcante.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/lancome-la-vie-est-belle</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-la-vie-est-belle.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>841.00 BRL</g:price>
       <g:brand>Lancôme</g:brand>
@@ -496,7 +496,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>esgotado</g:custom_label_1>
+      <g:custom_label_1>disponivel</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-rabanne-lady-million</g:id>
@@ -542,7 +542,7 @@
       <g:description>Fresco e especiado, com bergamota suculenta e pimenta de Sichuan. Lavanda, anis-estrelado e noz-moscada aquecem o coração, e ambroxan com baunilha deixa um fundo ambarado e envolvente.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/dior-sauvage-edp</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-dior-sauvage-edp.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>1157.00 BRL</g:price>
       <g:brand>Dior</g:brand>
@@ -553,7 +553,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>esgotado</g:custom_label_1>
+      <g:custom_label_1>disponivel</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-rayhaan-divine</g:id>
@@ -563,7 +563,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-rayhaan-divine.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>494.00 BRL</g:price>
+      <g:price>452.00 BRL</g:price>
       <g:brand>Rayhaan</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -639,7 +639,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-rayhaan-cedrus-blanc.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>409.00 BRL</g:price>
+      <g:price>452.00 BRL</g:price>
       <g:brand>Rayhaan</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -808,7 +808,7 @@
       <g:description>Bergamota luminosa e cassis abrem uma composição amadeirada e almiscarada, com flores delicadas, sândalo, vetiver, cedro e musgo.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-asrar-belgravia</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-maison-asrar-belgravia.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>632.00 BRL</g:price>
       <g:brand>Maison Asrar</g:brand>
@@ -819,7 +819,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>esgotado</g:custom_label_1>
+      <g:custom_label_1>disponivel</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-maison-asrar-regent</g:id>
@@ -827,7 +827,7 @@
       <g:description>Cítricos e gengibre trazem energia à abertura, enquanto flores, íris, madeiras, âmbar-gris e tonka formam uma base quente, estruturada e elegante.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-asrar-regent</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-maison-asrar-regent.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>525.00 BRL</g:price>
       <g:brand>Maison Asrar</g:brand>
@@ -838,7 +838,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>esgotado</g:custom_label_1>
+      <g:custom_label_1>disponivel</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-maison-asrar-legacy</g:id>
@@ -2404,7 +2404,7 @@
       <g:description>Ajuda a suavizar a aparência de linhas, poros e textura irregular.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/celimax-retinal-shot-tightening-booster</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/s-celimax-retinal-shot.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>195.00 BRL</g:price>
       <g:brand>Celimax</g:brand>
@@ -2415,7 +2415,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>15 ml</g:size>
       <g:custom_label_0>skincare</g:custom_label_0>
-      <g:custom_label_1>esgotado</g:custom_label_1>
+      <g:custom_label_1>disponivel</g:custom_label_1>
     </item>
     <item>
       <g:id>skincare-medicube-zero-pore-pad</g:id>
