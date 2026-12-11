@@ -1,6 +1,86 @@
 // Gerado por scripts/gerar-paginas-produtos.mjs. Edite skincare.html e o guia em app.js.
 globalThis.DUNA_SKINCARE = [
   {
+    "nome": "PDRN Silky Sunscreen Stick",
+    "marca": "Medicube",
+    "preco": 289,
+    "tamanho": "20 g",
+    "foto": "assets/s-medicube-pdrn-silky-sunscreen-stick.webp",
+    "desc": "Protetor solar em bastão FPS 50+ com PDRN, de acabamento sedoso e sem efeito esbranquiçado.",
+    "disponivel": true,
+    "tipo": "skincare"
+  },
+  {
+    "nome": "Spot Cover Patch",
+    "marca": "SKIN1004",
+    "preco": 59,
+    "tamanho": "22 unidades",
+    "foto": "assets/s-skin1004-spot-cover-patch.webp",
+    "desc": "Adesivos ultrafinos e semitransparentes de hidrocoloide para espinhas, em dois tamanhos. Pacote com 22 unidades.",
+    "disponivel": true,
+    "tipo": "skincare"
+  },
+  {
+    "nome": "Pore+Dark Spot Brightening Cream",
+    "marca": "Celimax",
+    "preco": 199,
+    "tamanho": "35 ml",
+    "foto": "assets/s-celimax-pore-dark-spot-brightening-cream.webp",
+    "desc": "Creme facial leve com niacinamida 5%, ácido tranexâmico 5% e Melazero V2 1%.",
+    "disponivel": true,
+    "tipo": "skincare"
+  },
+  {
+    "nome": "Deep Vita C Capsule Serum",
+    "marca": "Medicube",
+    "preco": 219,
+    "tamanho": "30 ml",
+    "foto": "assets/s-medicube-deep-vita-c-capsule-serum.webp",
+    "desc": "Sérum facial leve com cápsulas de vitamina C, niacinamida, ácido hialurônico e glutationa.",
+    "disponivel": true,
+    "tipo": "skincare"
+  },
+  {
+    "nome": "TXA Niacinamide 15 Serum",
+    "marca": "Medicube",
+    "preco": 219,
+    "tamanho": "30 ml",
+    "foto": "assets/s-medicube-txa-niacinamide-15-serum.webp",
+    "desc": "Sérum leve e sem fragrância com 5% de ácido tranexâmico, 10% de niacinamida e arbutina.",
+    "disponivel": true,
+    "tipo": "skincare"
+  },
+  {
+    "nome": "PDRN Pink Glutathione Capsule Cleansing Foam",
+    "marca": "Medicube",
+    "preco": 199,
+    "tamanho": "120 g",
+    "foto": "assets/s-medicube-pdrn-pink-glutathione-capsule-cleansing-foam.webp",
+    "desc": "Espuma de limpeza facial com cápsulas, PDRN, glutationa e niacinamida.",
+    "disponivel": true,
+    "tipo": "skincare"
+  },
+  {
+    "nome": "Red Succinic Acid Serum",
+    "marca": "Medicube",
+    "preco": 239,
+    "tamanho": "30 ml",
+    "foto": "assets/s-medicube-red-succinic-acid-serum.webp",
+    "desc": "Sérum leve com ácido succínico, BHA, niacinamida e pantenol.",
+    "disponivel": true,
+    "tipo": "skincare"
+  },
+  {
+    "nome": "No.9 NAD+ PDRN Glow Boosting Toner",
+    "marca": "Numbuzin",
+    "preco": 219,
+    "tamanho": "150 ml",
+    "foto": "assets/s-numbuzin-no9-nad-pdrn-glow-boosting-toner.webp",
+    "desc": "Tônico com textura de essência, PDRN de salmão (1.000 ppm), NAD+ e 50 peptídeos.",
+    "disponivel": true,
+    "tipo": "skincare"
+  },
+  {
     "nome": "345 Relief Cream",
     "marca": "Dr. Althea",
     "preco": 329,

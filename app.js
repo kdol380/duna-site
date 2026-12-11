@@ -1535,7 +1535,7 @@ if(deptBtns.length && perfumePanel && skincarePanel){
     });
     perfumePanel.hidden = skincare;
     skincarePanel.hidden = !skincare;
-    if(countEl) countEl.textContent = skincare ? "17 produtos de skincare" : `${PERFUMES.length} fragrâncias`;
+    if(countEl) countEl.textContent = skincare ? "25 produtos de skincare" : `${PERFUMES.length} fragrâncias`;
   }));
 }
 
@@ -2467,6 +2467,86 @@ const SKINCARE_GUIDE = {
     "ordem": "Como último passo da rotina, espalhe uma camada fina, evitando olhos, sobrancelhas, boca e cabelo. Deixe secar e retire a película delicadamente pela manhã.",
     "cuidado": "Não confundir com a máscara de hidrogel PDRN. Evite pele irritada e não puxe a película com força.",
     "fonteURL": "https://medicube.us/products/collagen-night-wrapping-mask",
+    "fonteLabel": "Informações do fabricante"
+  },
+  "PDRN Silky Sunscreen Stick": {
+    "oque": "Protetor solar em bastão FPS 50+ com PDRN, de acabamento sedoso e sem efeito esbranquiçado.",
+    "serve": "Protege a pele dos raios UV e facilita a reaplicação ao longo do dia, inclusive sobre a maquiagem.",
+    "indicado": "Proteção solar diária e reaplicação fora de casa.",
+    "quando": "Durante o dia",
+    "ordem": "Como última etapa da rotina da manhã, deslize o bastão de forma generosa e uniforme no rosto antes de se expor ao sol. Reaplique ao longo do dia.",
+    "cuidado": "Reaplique com frequência, principalmente depois de suar ou entrar na água. Evite a área dos olhos.",
+    "fonteURL": "https://themedicube.co.kr/product/detail.html?product_no=2824",
+    "fonteLabel": "Informações do fabricante"
+  },
+  "Spot Cover Patch": {
+    "oque": "Adesivos ultrafinos e semitransparentes de hidrocoloide para espinhas, em dois tamanhos. Pacote com 22 unidades.",
+    "serve": "Cobrem a espinha, protegem a área de atrito e sujeira e absorvem o excesso de oleosidade, ajudando a não mexer no local.",
+    "indicado": "Espinhas pontuais, inclusive durante o dia sob a maquiagem.",
+    "quando": "Dia ou noite",
+    "ordem": "Com a pele limpa e seca, coloque o adesivo sobre a espinha e pressione levemente por 2 a 3 segundos. Troque a cada 6 a 8 horas ou quando ficar esbranquiçado.",
+    "cuidado": "Não use o mesmo adesivo por mais de 24 horas e retire se houver irritação.",
+    "fonteURL": "https://skin1004.com/products/tea-trica-spot-cover-patch",
+    "fonteLabel": "Informações do fabricante"
+  },
+  "Pore+Dark Spot Brightening Cream": {
+    "oque": "Creme facial leve com niacinamida 5%, ácido tranexâmico 5% e Melazero V2 1%.",
+    "serve": "Ajuda a clarear manchas e uniformizar o tom da pele, melhora a aparência dos poros e hidrata sem pesar.",
+    "indicado": "Manchas, marcas de espinha, tom irregular e poros aparentes.",
+    "quando": "Manhã e noite",
+    "ordem": "Use como última etapa da rotina, depois do tônico e do sérum. Nas áreas com poros mais aparentes, aplique uma camada extra.",
+    "cuidado": "Durante o dia, finalize com protetor solar. Evite contato com os olhos e suspenda se houver irritação.",
+    "fonteURL": "https://celimax.com/products/celimax-pore-dark-spot-brightening-cream-35ml",
+    "fonteLabel": "Informações do fabricante"
+  },
+  "Deep Vita C Capsule Serum": {
+    "oque": "Sérum facial leve com cápsulas de vitamina C, niacinamida, ácido hialurônico e glutationa.",
+    "serve": "Ajuda a devolver o viço à pele opaca e a uniformizar a aparência do tom, com hidratação.",
+    "indicado": "Pele opaca, cansada ou com tom irregular.",
+    "quando": "Dia ou noite",
+    "ordem": "Depois da limpeza e do tônico, aplique algumas gotas no rosto e espalhe até absorver. Siga com o hidratante.",
+    "cuidado": "Evite a área dos olhos. Durante o dia, use protetor solar.",
+    "fonteURL": "https://medicube.us/products/deep-vitamin-c-capsule-serum",
+    "fonteLabel": "Informações do fabricante"
+  },
+  "TXA Niacinamide 15 Serum": {
+    "oque": "Sérum leve e sem fragrância com 5% de ácido tranexâmico, 10% de niacinamida e arbutina.",
+    "serve": "Ajuda a suavizar manchas e marcas de espinha, uniformizar o tom e melhorar a textura, com hidratação de ácido hialurônico.",
+    "indicado": "Manchas, marcas pós-espinha e tom irregular.",
+    "quando": "Dia e noite",
+    "ordem": "Depois do tônico, aplique algumas gotas na área desejada e espalhe. Se a pele for seca, finalize com um creme.",
+    "cuidado": "A cor pode clarear com a luz sem afetar a eficácia. Durante o dia, use protetor solar.",
+    "fonteURL": "https://medicube.us/products/txa-niacinamide-serum",
+    "fonteLabel": "Informações do fabricante"
+  },
+  "PDRN Pink Glutathione Capsule Cleansing Foam": {
+    "oque": "Espuma de limpeza facial com cápsulas, PDRN, glutationa e niacinamida.",
+    "serve": "Limpa poros e impurezas com uma espuma cremosa que não resseca, deixando a pele mais luminosa.",
+    "indicado": "Limpeza diária, especialmente para pele opaca ou com tom irregular.",
+    "quando": "Manhã e noite",
+    "ordem": "Aplique uma pequena quantidade na pele úmida, massageie em movimentos circulares até formar espuma e enxágue com água morna.",
+    "cuidado": "Evite contato com os olhos; se acontecer, enxágue com água.",
+    "fonteURL": "https://medicube.us/products/pdrn-pink-glutathione-capsule-foam-cleanser",
+    "fonteLabel": "Informações do fabricante"
+  },
+  "Red Succinic Acid Serum": {
+    "oque": "Sérum leve com ácido succínico, BHA, niacinamida e pantenol.",
+    "serve": "Ajuda a controlar a oleosidade, desobstruir os poros e suavizar espinhas e as marcas que elas deixam.",
+    "indicado": "Pele oleosa, mista ou com tendência a acne.",
+    "quando": "Dia e noite",
+    "ordem": "Depois do tônico, aplique uma pequena quantidade no rosto ou nas áreas com espinhas e espalhe. Siga com o hidratante.",
+    "cuidado": "Contém ácidos: evite a área dos olhos e use protetor solar de dia. Suspenda se houver irritação.",
+    "fonteURL": "https://themedicube.co.kr/product/detail.html?product_no=1246",
+    "fonteLabel": "Informações do fabricante"
+  },
+  "No.9 NAD+ PDRN Glow Boosting Toner": {
+    "oque": "Tônico com textura de essência, PDRN de salmão (1.000 ppm), NAD+ e 50 peptídeos.",
+    "serve": "Hidrata, dá viço e ajuda a melhorar a aparência de firmeza e dos poros.",
+    "indicado": "Pele desidratada, opaca ou com perda de firmeza.",
+    "quando": "Manhã e noite",
+    "ordem": "Depois da limpeza, aplique com algodão ou com as mãos e dê leves batidinhas até absorver. Siga com sérum e hidratante.",
+    "cuidado": "Evite contato com os olhos e suspenda se houver irritação.",
+    "fonteURL": "https://us.numbuzin.com/products/no-9-nad-pdrn-glow-boosting-toner",
     "fonteLabel": "Informações do fabricante"
   }
 };

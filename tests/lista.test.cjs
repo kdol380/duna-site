@@ -25,7 +25,7 @@ test('lista de preços traz todos os perfumes com o preço e o estoque atuais de
 
 test('lista de preços tem decants e skincare, e as regras de pagamento vêm de shop-core.js',()=>{
   const skincare=(lista.match(/<section class="lista-sec" id="skincare"[\s\S]*?<\/section>/)||[''])[0];
-  assert.equal((skincare.match(/<li class="li/g)||[]).length,17);
+  assert.equal((skincare.match(/<li class="li/g)||[]).length,25);
   const decants=perfumes.filter(p=>p.disponivelDecant===true&&p.precoDecantBase>0&&!/body spray/i.test(p.nome));
   for(const p of decants) assert.ok(linha(S.productURL({...p,decant:true,base:p.nome})),`decant de ${p.nome} fora da lista`);
   assert.ok(lista.includes(`5% OFF no Pix`));
