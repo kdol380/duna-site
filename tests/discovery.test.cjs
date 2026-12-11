@@ -58,7 +58,7 @@ test('CEP valida formato e rejeita entradas incompletas sem simular cotação',(
 
 test('páginas próprias têm conteúdo inicial, canonical, imagem e oferta coerentes',()=>{
   const names=fs.readdirSync(path.join(root,'produtos')).filter(n=>n.endsWith('.html'));
-  assert.equal(names.length,250);
+  assert.equal(names.length,258);
   const seen=new Set();
   for(const name of names){
     const html=fs.readFileSync(path.join(root,'produtos',name),'utf8');
@@ -109,7 +109,7 @@ test('todos os skincare possuem guia completo, fonte e página com finalidade e 
   const guide=vm.runInNewContext('('+source.match(/const SKINCARE_GUIDE = (\{[\s\S]*?\n\});/)[1]+')');
   const sandbox={};vm.runInNewContext(fs.readFileSync(path.join(root,'skincare-data.js'),'utf8'),sandbox);
   const products=sandbox.DUNA_SKINCARE;
-  assert.equal(products.length,17);
+  assert.equal(products.length,25);
   for(const p of products){
     const g=guide[p.nome];assert.ok(g,p.nome);
     for(const key of ['oque','serve','indicado','quando','ordem','cuidado','fonteURL'])assert.ok(g[key]?.length>5,`${p.nome}: ${key}`);
