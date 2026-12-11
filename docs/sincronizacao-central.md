@@ -86,3 +86,9 @@ Em 10/12/2026 entraram oito perfumes cadastrados na Central: Old Money (Armaf), 
 
 Em 11/12/2026 entraram oito lançamentos cadastrados na Central: Club de Nuit Intenso Fuego (Armaf), Liquid Brun (French Avenue), Ameer (Maison Asrar), Kit Queen of Arabia (Lattafa), 212 VIP Rosé (Carolina Herrera), 1 Million EDT e Million Gold For Her EDP (Rabanne) e Vibrato (Sospiro). A projeção passou a ser `duna_catalog_prices_v5` (v4 + estes 8 IDs), com 136 vínculos. Decants liberados por Josué para Intenso Fuego, Liquid Brun, Ameer e Vibrato.
 
+
+## Vigia contínua (11/12/2026)
+
+O agendamento de 5 em 5 minutos do GitHub roda, na prática, poucas vezes por dia. Para o site acompanhar a Central quase em tempo real, `.github/workflows/vigiar-central.yml` roda `scripts/vigiar-central.sh`: confere a Central a cada minuto por cerca de 5h45 e só publica quando preço ou disponibilidade mudam (gera páginas, roda os testes e envia os mesmos arquivos da sincronização). No fim, a própria vigia dispara a próxima execução (`workflow_dispatch`, permitido com o token padrão do GitHub). Um agendamento de hora em hora religa a vigia se a corrente parar. Não usa chave nova: só a chave pública que a sincronização já usava. Aprovado por Josué em 11/12/2026.
+
+Para desligar: Actions → "Vigiar estoque e preços da Central" → "Disable workflow". A sincronização antiga continua como reserva.
