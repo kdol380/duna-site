@@ -2,9 +2,9 @@
 
 ## Funcionamento
 
-A Central é a fonte de preço de venda e disponibilidade dos 128 produtos vinculados em `dados/central-vinculos.json`. O vínculo usa o ID permanente do Supabase; mudar um nome na Central não troca o produto do site. Produto inativo ou estoque menor ou igual a zero aparece como esgotado. Quantidades, custos, clientes e vendas não são publicados.
+A Central é a fonte de preço de venda e disponibilidade dos 136 produtos vinculados em `dados/central-vinculos.json`. O vínculo usa o ID permanente do Supabase; mudar um nome na Central não troca o produto do site. Produto inativo ou estoque menor ou igual a zero aparece como esgotado. Quantidades, custos, clientes e vendas não são publicados.
 
-O workflow `.github/workflows/sincronizar-central.yml` consulta a projeção pública `duna_catalog_prices_v4`, atualiza os campos comerciais, regenera páginas, lista de preços e feed Meta, testa, refaz o PDF da lista quando ela mudou e grava somente os arquivos do catálogo em `main`. Falha no PDF não bloqueia preço e estoque: o PDF anterior continua publicado e o próximo ciclo tenta de novo. A Cloudflare publica essa alteração. Edições de layout, fotos, textos e novos produtos continuam pelo fluxo de branch e Pull Request. Antes de trabalhar, sincronize com a versão mais recente de `main`, pois a automação também gera commits.
+O workflow `.github/workflows/sincronizar-central.yml` consulta a projeção pública `duna_catalog_prices_v5`, atualiza os campos comerciais, regenera páginas, lista de preços e feed Meta, testa, refaz o PDF da lista quando ela mudou e grava somente os arquivos do catálogo em `main`. Falha no PDF não bloqueia preço e estoque: o PDF anterior continua publicado e o próximo ciclo tenta de novo. A Cloudflare publica essa alteração. Edições de layout, fotos, textos e novos produtos continuam pelo fluxo de branch e Pull Request. Antes de trabalhar, sincronize com a versão mais recente de `main`, pois a automação também gera commits.
 
 A consulta está programada a cada cinco minutos, mas não é instantânea: filas do GitHub e a publicação podem aumentar o prazo. Agendamentos podem atrasar ou ser descartados, e o GitHub pode desativá-los após 60 dias sem atividade no repositório público. O cliente precisa recarregar a página para ver a versão publicada. A Meta tem seu próprio intervalo de leitura do feed.
 
@@ -82,4 +82,12 @@ Apresentação solicitada em 20/11: preço padrão seguido de “até 3x sem jur
 
 ## Novidades de dezembro de 2026
 
-Em 10/12/2026 entraram oito perfumes cadastrados na Central: Old Money (Armaf), Fluffy Pink e S*x on the Rocks (Bidaya), Asad, Asad Bourbon, Yara e Yara Elixir (Lattafa) e Rose Seduction VIP (Maison Alhambra). A consulta passou para `duna_catalog_prices_v4` (`supabase/20261210_catalog_prices.sql`), que soma estes IDs à v3. Tamanho, concentração e gênero vieram do site da marca ou de lojas; fotos do site da marca (Bidaya, Armaf) ou da Intense Oud (Lattafa, Maison Alhambra). Decants desses perfumes ficam desligados (`disponivelDecant:false`) até o Josué definir.
+Em 10/12/2026 entraram oito perfumes cadastrados na Central: Old Money (Armaf), Fluffy Pink e S*x on the Rocks (Bidaya), Asad, Asad Bourbon, Yara e Yara Elixir (Lattafa) e Rose Seduction VIP (Maison Alhambra). A consulta passou para `duna_catalog_prices_v5` (`supabase/20261210_catalog_prices.sql`), que soma estes IDs à v3. Tamanho, concentração e gênero vieram do site da marca ou de lojas; fotos do site da marca (Bidaya, Armaf) ou da Intense Oud (Lattafa, Maison Alhambra). Decants desses perfumes ficam desligados (`disponivelDecant:false`) até o Josué definir.
+
+Em 11/12/2026 entraram oito lançamentos cadastrados na Central: Club de Nuit Intenso Fuego (Armaf), Liquid Brun (French Avenue), Ameer (Maison Asrar), Kit Queen of Arabia (Lattafa), 212 VIP Rosé (Carolina Herrera), 1 Million EDT e Million Gold For Her EDP (Rabanne) e Vibrato (Sospiro). A projeção passou a ser `duna_catalog_prices_v5` (v4 + estes 8 IDs), com 136 vínculos. Decants liberados por Josué para Intenso Fuego, Liquid Brun, Ameer e Vibrato.
+
+## Vigia contínua (11/12/2026)
+
+O agendamento de 5 em 5 minutos do GitHub roda, na prática, poucas vezes por dia. Para o site acompanhar a Central quase em tempo real, `.github/workflows/vigiar-central.yml` roda `scripts/vigiar-central.sh`: confere a Central a cada minuto por cerca de 5h45 e só publica quando preço ou disponibilidade mudam (gera páginas, roda os testes e envia os mesmos arquivos da sincronização). No fim, a própria vigia dispara a próxima execução (`workflow_dispatch`, permitido com o token padrão do GitHub). Um agendamento de hora em hora religa a vigia se a corrente parar. Não usa chave nova: só a chave pública que a sincronização já usava.
+
+Para desligar: Actions → "Vigiar estoque e preços da Central" → "Disable workflow". A sincronização antiga continua como reserva.
