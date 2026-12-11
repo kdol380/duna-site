@@ -766,5 +766,53 @@
     "sku": "DUN-PAR-MAL-121",
     "nome": "Rose Seduction VIP",
     "tipo": "perfume"
+  },
+  {
+    "id": "aeb600b1-3d08-4a77-8b5e-216a2a86aab4",
+    "sku": "DUN-PAR-ARM-131",
+    "nome": "Club de Nuit Intenso Fuego",
+    "tipo": "perfume"
+  },
+  {
+    "id": "e91a87e9-61f9-47df-aab9-66109c41d1d6",
+    "sku": "DUN-PAR-FAV-129",
+    "nome": "Liquid Brun",
+    "tipo": "perfume"
+  },
+  {
+    "id": "aa42e936-5fc8-4179-a794-35f15de3665f",
+    "sku": "DUN-PAR-MAS-132",
+    "nome": "Ameer",
+    "tipo": "perfume"
+  },
+  {
+    "id": "71713493-310c-4cd2-93ef-d5a4866294bb",
+    "sku": "DUN-PAR-LAT-136",
+    "nome": "Kit Queen of Arabia",
+    "tipo": "perfume"
+  },
+  {
+    "id": "64bf194a-d62a-4aba-8d1a-b35f7f8d8096",
+    "sku": "DUN-PAR-CHE-133",
+    "nome": "212 VIP Rosé",
+    "tipo": "perfume"
+  },
+  {
+    "id": "0501c632-d431-4626-966f-d2de2af0734c",
+    "sku": "DUN-PIM-RAB-134",
+    "nome": "1 Million",
+    "tipo": "perfume"
+  },
+  {
+    "id": "47ecd725-1890-4d5a-8f6f-30fb01e4949e",
+    "sku": "DUN-PIM-RAB-135",
+    "nome": "Million Gold For Her",
+    "tipo": "perfume"
+  },
+  {
+    "id": "b6890899-a9b6-449b-b698-1bce0063ad5d",
+    "sku": "DUN-PNI-SOS-130",
+    "nome": "Vibrato",
+    "tipo": "perfume"
   }
 ]
