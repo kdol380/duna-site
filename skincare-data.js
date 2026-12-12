@@ -1,12 +1,12 @@
 // Gerado por scripts/gerar-paginas-produtos.mjs. Edite skincare.html e o guia em app.js.
 globalThis.DUNA_SKINCARE = [
   {
-    "nome": "PDRN Silky Sunscreen Stick",
+    "nome": "PDRN Pink Collagen Airy Sun Stick",
     "marca": "Medicube",
     "preco": 289,
     "tamanho": "20 g",
-    "foto": "assets/s-medicube-pdrn-silky-sunscreen-stick.webp",
-    "desc": "Protetor solar em bastão FPS 50+ com PDRN, de acabamento sedoso e sem efeito esbranquiçado.",
+    "foto": "assets/s-medicube-pdrn-pink-collagen-airy-sun-stick.webp",
+    "desc": "Protetor solar em bastão FPS 50+ PA++++ com PDRN e colágeno hidrolisado, sem efeito esbranquiçado e sem sensação pegajosa.",
     "disponivel": true,
     "tipo": "skincare"
   },

@@ -73,12 +73,12 @@ const PERFUMES = [
   { nome:"Sauvage EDP", marca:"Dior", inspiracao:"bergamota, lavanda e baunilha", familia:"Cítrico", acorde:"Especiado fresco", genero:"Masculino", periodo:"Versátil", ocasiao:"trabalho", intensidade:"marcante", preco:1099, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true, disponivelDecant:false, notas:{ topo:"Bergamota", coracao:"Pimenta de Sichuan · Lavanda · Anis-estrelado · Noz-moscada", fundo:"Ambroxan · Baunilha" }, accent:"#b9944c", foto:"assets/p-dior-sauvage-edp.jpg", desc:"Fresco e especiado, com bergamota suculenta e pimenta de Sichuan. Lavanda, anis-estrelado e noz-moscada aquecem o coração, e ambroxan com baunilha deixa um fundo ambarado e envolvente.", colecao:"designer" },
   { nome:"Divine", marca:"Rayhaan", inspiracao:"lichia, rosa e chocolate", familia:"Floral", acorde:"Frutado", genero:"Feminino", periodo:"",
     ocasiao:"", intensidade:"", preco:429, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
-    precoDecantBase:469, disponivelDecant:true,
+    precoDecantBase:429, disponivelDecant:true,
     notas:{ topo:"Lichia · Gengibre · Bergamota", coracao:"Peônia · Rosa · Baunilha", fundo:"Patchouli · Chocolate" },
     accent:"#b9944c", foto:"assets/p-rayhaan-divine.webp", desc:"Lichia, gengibre e bergamota na abertura, com peônia, rosa e baunilha no coração. O fundo combina patchouli e chocolate." },
   { nome:"Club de Nuit Elite", marca:"Armaf", inspiracao:"chá verde, pimentas e vetiver", familia:"Cítrico", acorde:"Cítrico", genero:"Unissex", periodo:"",
     ocasiao:"", intensidade:"", preco:439, precoAnterior:549, precoPromocional:439, descontoDecant:0.2, tamanho:"105 ml · EDP", selo:"Novo", disponivel:true,
-    precoDecantBase:549, disponivelDecant:true,
+    precoDecantBase:439, disponivelDecant:true,
     notas:{ topo:"Chá Verde · Bergamota · Maçã · Pimenta de Sichuan · Pimenta Rosa", coracao:"Rosa Centifolia · Gerânio · Cassis · Notas Aromáticas · Notas Terrosas", fundo:"Vetiver · Âmbar · Cedro · Almíscar · Cashmeran" },
     accent:"#b9944c", foto:"assets/p-armaf-club-de-nuit-elite.webp", desc:"Chá verde e bergamota encontram maçã e pimentas. O coração reúne notas florais e aromáticas, sobre um fundo de vetiver, cedro e almíscar." },
   { nome:"Dalal", marca:"Lattafa", inspiracao:"maçã, flores brancas e baunilha", familia:"Floral", acorde:"Doce", genero:"Feminino", periodo:"",
@@ -93,7 +93,7 @@ const PERFUMES = [
     accent:"#b9944c", foto:"assets/p-afnan-supremacy-collectors-edition.webp", desc:"Abacaxi, bergamota, maçã e flores brancas na abertura. Flor de laranjeira, bétula e âmbar conduzem a um fundo de musgo de carvalho, almíscar e âmbar-gris." },
   { nome:"Cedrus Blanc", marca:"Rayhaan", inspiracao:"bergamota, flor de laranjeira e cedro", familia:"Amadeirado", acorde:"Cítrico", genero:"Unissex", periodo:"",
     ocasiao:"", intensidade:"", preco:429, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
-    precoDecantBase:389, disponivelDecant:true,
+    precoDecantBase:429, disponivelDecant:true,
     notas:{ topo:"Bergamota · Aldeídos", coracao:"Flor de Laranjeira", fundo:"Cedro" },
     accent:"#b9944c", foto:"assets/p-rayhaan-cedrus-blanc.webp", desc:"Bergamota e flor de laranjeira se encontram com cedro em uma composição de perfil cítrico, floral e amadeirado." },
   { nome:"Nava Sol", marca:"Rayhaan", inspiracao:"frutas, flores e madeiras", familia:"Floral", acorde:"Frutado", genero:"Unissex", periodo:"Versátil",
@@ -321,7 +321,7 @@ const PERFUMES = [
 
   { nome:"Emeer", marca:"Lattafa", inspiracao:"chá branco, cítricos e madeiras", familia:"Amadeirado", acorde:"Aromático", genero:"Masculino", periodo:"Versátil",
     ocasiao:"trabalho", intensidade:"marcante", preco:249, precoAnterior:309, precoPromocional:249, descontoDecant:0.2, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
-    precoDecantBase:309, disponivelDecant:true,
+    precoDecantBase:249, disponivelDecant:true,
     notas:{ topo:"Limão · Bergamota · Sálvia Esclaréia · Zimbro", coracao:"Chá Branco · Sândalo · Cardamomo · Olíbano", fundo:"Âmbar-gris · Cedro · Cashmeran · Patchouli" },
     accent:"#b98b36", foto:"assets/p-emeer.jpg", desc:"Cítricos e ervas aromáticas encontram chá branco, cardamomo e madeiras elegantes. Masculino sofisticado, versátil e de presença marcante." },
 
@@ -357,13 +357,13 @@ const PERFUMES = [
 
   { nome:"La Vivacité", marca:"Maison Alhambra", inspiracao:"frutado floral com baunilha", familia:"Floral", acorde:"Doce", genero:"Feminino", periodo:"Versátil",
     ocasiao:"especial", intensidade:"marcante", preco:209, precoAnterior:239, precoPromocional:209, descontoDecant:0.15, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
-    precoDecantBase:239, disponivelDecant:true,
+    precoDecantBase:209, disponivelDecant:true,
     notas:{ topo:"Cassis · Pera", coracao:"Íris · Flor de Laranjeira · Jasmim", fundo:"Patchouli · Fava Tonka · Praliné · Baunilha" },
     accent:"#d39a79", foto:"assets/p-la-vivacite.jpg", desc:"Pera e cassis encontram íris, flores brancas, praliné e baunilha. Feminino doce, elegante e envolvente para ocasiões especiais." },
 
   { nome:"La Vivacité Intensa", marca:"Maison Alhambra", inspiracao:"pera, íris e praliné", familia:"Gourmand", acorde:"Doce", genero:"Feminino", periodo:"Noite",
     ocasiao:"especial", intensidade:"marcante", preco:169, precoAnterior:199, precoPromocional:169, descontoDecant:0.15, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
-    precoDecantBase:199, disponivelDecant:true,
+    precoDecantBase:169, disponivelDecant:true,
     notas:{ topo:"Pera · Cassis", coracao:"Íris · Jasmim · Flor de Laranjeira", fundo:"Praliné · Baunilha · Fava Tonka" },
     accent:"#bd7b5c", foto:"assets/p-la-vivacite-intensa.webp", desc:"Pera e cassis dão brilho à íris e às flores brancas, sobre uma base cremosa de praliné, baunilha e tonka. Feminino doce e intenso." },
 
@@ -2470,15 +2470,15 @@ const SKINCARE_GUIDE = {
     "fonteURL": "https://medicube.us/products/collagen-night-wrapping-mask",
     "fonteLabel": "Informações do fabricante"
   },
-  "PDRN Silky Sunscreen Stick": {
-    "oque": "Protetor solar em bastão FPS 50+ com PDRN, de acabamento sedoso e sem efeito esbranquiçado.",
-    "serve": "Protege a pele dos raios UV e facilita a reaplicação ao longo do dia, inclusive sobre a maquiagem.",
+  "PDRN Pink Collagen Airy Sun Stick": {
+    "oque": "Protetor solar em bastão FPS 50+ PA++++ com PDRN e colágeno hidrolisado, sem efeito esbranquiçado e sem sensação pegajosa.",
+    "serve": "Protege dos raios UVA e UVB e ajuda a manter a pele hidratada, com ácido hialurônico, ceramida e vitaminas C e E. O formato em bastão facilita reaplicar ao longo do dia, inclusive sobre a maquiagem.",
     "indicado": "Proteção solar diária e reaplicação fora de casa.",
     "quando": "Durante o dia",
     "ordem": "Como última etapa da rotina da manhã, deslize o bastão de forma generosa e uniforme no rosto antes de se expor ao sol. Reaplique ao longo do dia.",
     "cuidado": "Reaplique com frequência, principalmente depois de suar ou entrar na água. Evite a área dos olhos.",
-    "fonteURL": "https://themedicube.co.kr/product/detail.html?product_no=2824",
-    "fonteLabel": "Informações do fabricante"
+    "fonteURL": "https://goodsforyoujapan.com/en/products/medicube-pdrn-pink-collagen-airy-sun-stick-spf-50-pa",
+    "fonteLabel": "Informações do produto"
   },
   "Spot Cover Patch": {
     "oque": "Adesivos ultrafinos e semitransparentes de hidrocoloide para espinhas, em dois tamanhos. Pacote com 22 unidades.",
