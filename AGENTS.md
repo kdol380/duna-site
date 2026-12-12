@@ -64,7 +64,7 @@ Este arquivo orienta qualquer assistente de código que trabalhe neste repositó
 - Leia `docs/sincronizacao-central.md` antes de alterar preços, estoque, vínculos ou a rotina automática.
 - Para produtos vinculados, preço de venda e disponibilidade vêm da Central. Edições manuais desses campos serão substituídas no próximo ciclo.
 - A rotina autorizada de sincronização é a exceção de commits automáticos em `main`, limitada aos campos comerciais e arquivos gerados. Mudanças humanas continuam por branch e PR.
-- Decants ficam separados por `precoDecantBase` e `disponivelDecant`; não sincronizar com estoque de frascos fechados.
+- Decants: desde 12/12/2026 o sincronizador iguala `precoDecantBase` ao preço da Central (só em perfumes que já têm decant). `disponivelDecant` continua manual; não sincronizar com estoque de frascos fechados.
 
 ## Regras do catálogo de perfumes
 

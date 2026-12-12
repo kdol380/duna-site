@@ -37,7 +37,11 @@ export function synchronize(app, skin, links, payload) {
       const found = products.filter(p => p.nome === link.nome);
       if (found.length !== 1) throw Error(`Perfume não identificado: ${link.nome}`);
       const p = found[0];
-      if (p.preco === update.price && (p.disponivel !== false) === update.available) continue;
+      // Desde 12/12/2026 (pedido do Josué) o preço-base do decant acompanha o
+      // preço do frasco na Central. A disponibilidade do decant segue manual.
+      const temDecant = typeof p.precoDecantBase === 'number';
+      if (p.preco === update.price && (p.disponivel !== false) === update.available &&
+          (!temDecant || p.precoDecantBase === update.price)) continue;
       const marker = `nome:${JSON.stringify(p.nome)}`;
       const start = nextApp.indexOf(marker);
       // Delimita somente este objeto, inclusive quando não há linha em branco
@@ -64,8 +68,14 @@ export function synchronize(app, skin, links, payload) {
       changed = /\bdisponivel:\s*(?:true|false)/.test(changed)
         ? changed.replace(/\bdisponivel:\s*(?:true|false)/,`disponivel:${update.available}`)
         : changed.replace(/\bpreco:/,`disponivel:${update.available}, preco:`);
+      if (temDecant) {
+        if (!/\bprecoDecantBase:\s*\d+(?:\.\d+)?/.test(changed)) throw Error(`Decant do perfume ilegível: ${p.nome}`);
+        changed = changed.replace(/\bprecoDecantBase:\s*\d+(?:\.\d+)?/,`precoDecantBase:${update.price}`);
+      }
       nextApp = nextApp.slice(0,start) + changed + nextApp.slice(end);
-      changes.push({sku:link.sku, nome:link.nome, antes:{preco:p.preco,disponivel:p.disponivel!==false}, depois:{preco:update.price,disponivel:update.available}});
+      changes.push({sku:link.sku, nome:link.nome,
+        antes:{preco:p.preco,disponivel:p.disponivel!==false,...(temDecant?{precoDecantBase:p.precoDecantBase}:{})},
+        depois:{preco:update.price,disponivel:update.available,...(temDecant?{precoDecantBase:update.price}:{})}});
     } else {
       const found = cards.filter(c => decode(c[2].match(/<h3>(.*?)<\/h3>/)?.[1] || '') === link.nome);
       if (found.length !== 1) throw Error(`Skincare não identificado: ${link.nome}`);
