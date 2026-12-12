@@ -12,7 +12,7 @@ Os cinco perfumes antigos sem vínculo na Central permanecem como estavam. Novos
 
 ## Decants
 
-Continuam sob controle manual nesta fase. `precoDecantBase` e `disponivelDecant` preservam o preço-base e a disponibilidade anteriores dos decants, independentemente do preço e estoque do frasco fechado. O sincronizador não altera esses campos. Um perfume novo não deve habilitar decants sem confirmação de preço-base e disponibilidade; use `disponivelDecant:false` enquanto não houver decisão.
+Desde 12/12/2026 (pedido do Josué), o sincronizador iguala `precoDecantBase` ao preço da Central sempre que o perfume já tem decant com preço-base: se o frasco muda de preço, o decant acompanha no mesmo ciclo da vigia. `disponivelDecant` continua manual e não acompanha o estoque do frasco fechado. Perfume sem `precoDecantBase` não ganha decant automaticamente. Um perfume novo não deve habilitar decants sem confirmação de preço-base e disponibilidade; use `disponivelDecant:false` enquanto não houver decisão.
 
 ## Configuração e ativação
 
@@ -97,4 +97,4 @@ O agendamento de 5 em 5 minutos do GitHub roda, na prática, poucas vezes por di
 
 Para desligar: Actions → "Vigiar estoque e preços da Central" → "Disable workflow". A sincronização antiga continua como reserva.
 
-Em 12/12/2026, a pedido do Josué, `precoDecantBase` passou a ser igual ao preço da Central em Dalal (579), Divine (429), Cedrus Blanc (429), Club de Nuit Elite (439), Emeer (249), La Vivacité (209) e La Vivacité Intensa (169). O sincronizador continua sem alterar decants; se o preço do frasco mudar, o decant precisa ser ajustado à parte.
+Em 12/12/2026, a pedido do Josué, `precoDecantBase` passou a ser igual ao preço da Central em Dalal (579), Divine (429), Cedrus Blanc (429), Club de Nuit Elite (439), Emeer (249), La Vivacité (209) e La Vivacité Intensa (169). A partir daí o próprio sincronizador mantém o preço-base do decant igual ao da Central.

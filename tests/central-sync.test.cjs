@@ -31,17 +31,35 @@ test('vínculos cobrem 145 IDs únicos e lote sem mudanças não reescreve arqui
   assert.equal(links.length,145);assert.equal(new Set(links.map(l=>l.id)).size,145);
   assert.equal(result.app,app);assert.equal(result.skin,skin);assert.equal(result.changes.length,0);
 });
-test('preço com centavos e estoque zero alteram só dados comerciais; decants permanecem iguais',async()=>{
+test('preço com centavos e estoque zero alteram só dados comerciais; base do decant acompanha o frasco',async()=>{
   const {synchronize,perfumeLiteral}=await lib,payload=await fixture();
   const link=links.find(l=>l.nome==='Divine');
   Object.assign(payload.products.find(p=>p.id===link.id),{price:479.9,available:false});
   const result=synchronize(app,skin,links,payload);
   const p=perfumeLiteral(result.app).products.find(p=>p.nome==='Divine');
-  assert.equal(p.preco,479.9);assert.equal(p.disponivel,false);
-  assert.deepEqual(decants(result.app),decants(app));
-  assert.equal(result.skin,skin);assert.equal(result.changes.length,1);
   const before=perfumeLiteral(app).products.find(p=>p.nome==='Divine');
-  assert.equal(JSON.stringify({...p,preco:before.preco,disponivel:before.disponivel}),JSON.stringify(before));
+  assert.equal(p.preco,479.9);assert.equal(p.disponivel,false);
+  assert.equal(p.precoDecantBase,479.9);assert.equal(p.disponivelDecant,before.disponivelDecant);
+  const outros=s=>decants(s).filter(d=>d.nome!=='Divine · Decant');
+  assert.deepEqual(outros(result.app),outros(app));
+  assert.equal(decants(result.app).find(d=>d.nome==='Divine · Decant').disponivel,decants(app).find(d=>d.nome==='Divine · Decant').disponivel);
+  assert.equal(result.skin,skin);assert.equal(result.changes.length,1);
+  assert.equal(result.changes[0].depois.precoDecantBase,479.9);
+  assert.equal(JSON.stringify({...p,preco:before.preco,disponivel:before.disponivel,precoDecantBase:before.precoDecantBase}),JSON.stringify(before));
+  assert.equal(synchronize(result.app,skin,links,payload).changes.length,0);
+});
+test('decant desatualizado é corrigido mesmo sem mudança no frasco; perfume sem decant não ganha preço de decant',async()=>{
+  const {synchronize,perfumeLiteral}=await lib,payload=await fixture();
+  const dalal=perfumeLiteral(app).products.find(p=>p.nome==='Dalal');
+  const stale=app.replace(/(nome:"Dalal"[\s\S]*?precoDecantBase:)\d+/,'$1'+(dalal.preco+20));
+  assert.notEqual(stale,app);
+  const fixed=synchronize(stale,skin,links,payload);
+  assert.equal(fixed.app,app);assert.equal(fixed.changes.length,1);
+  const vip=links.find(l=>l.nome==='212 VIP Rosé');
+  payload.products.find(p=>p.id===vip.id).price=799;
+  const r=synchronize(app,skin,links,payload);
+  const p=perfumeLiteral(r.app).products.find(p=>p.nome==='212 VIP Rosé');
+  assert.equal(p.preco,799);assert.equal(p.precoDecantBase,undefined);
 });
 test('skincare esgota e repõe com botão, selo, preço e centavos coerentes',async()=>{
   const {synchronize}=await lib,payload=await fixture();
