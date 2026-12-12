@@ -862,5 +862,11 @@
     "sku": "DUN-SKC-NUM-138",
     "nome": "No.9 NAD+ PDRN Glow Boosting Toner",
     "tipo": "skincare"
+  },
+  {
+    "id": "4f661cc3-619c-47ed-9e26-e62ec951797d",
+    "sku": "DUN-PAR-MAS-145",
+    "nome": "Vanilla Voyage",
+    "tipo": "perfume"
   }
 ]

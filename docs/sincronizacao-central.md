@@ -2,9 +2,9 @@
 
 ## Funcionamento
 
-A Central é a fonte de preço de venda e disponibilidade dos 144 produtos vinculados em `dados/central-vinculos.json`. O vínculo usa o ID permanente do Supabase; mudar um nome na Central não troca o produto do site. Produto inativo ou estoque menor ou igual a zero aparece como esgotado. Quantidades, custos, clientes e vendas não são publicados.
+A Central é a fonte de preço de venda e disponibilidade dos 145 produtos vinculados em `dados/central-vinculos.json`. O vínculo usa o ID permanente do Supabase; mudar um nome na Central não troca o produto do site. Produto inativo ou estoque menor ou igual a zero aparece como esgotado. Quantidades, custos, clientes e vendas não são publicados.
 
-O workflow `.github/workflows/sincronizar-central.yml` consulta a projeção pública `duna_catalog_prices_v6`, atualiza os campos comerciais, regenera páginas, lista de preços e feed Meta, testa, refaz o PDF da lista quando ela mudou e grava somente os arquivos do catálogo em `main`. Falha no PDF não bloqueia preço e estoque: o PDF anterior continua publicado e o próximo ciclo tenta de novo. A Cloudflare publica essa alteração. Edições de layout, fotos, textos e novos produtos continuam pelo fluxo de branch e Pull Request. Antes de trabalhar, sincronize com a versão mais recente de `main`, pois a automação também gera commits.
+O workflow `.github/workflows/sincronizar-central.yml` consulta a projeção pública `duna_catalog_prices_v7`, atualiza os campos comerciais, regenera páginas, lista de preços e feed Meta, testa, refaz o PDF da lista quando ela mudou e grava somente os arquivos do catálogo em `main`. Falha no PDF não bloqueia preço e estoque: o PDF anterior continua publicado e o próximo ciclo tenta de novo. A Cloudflare publica essa alteração. Edições de layout, fotos, textos e novos produtos continuam pelo fluxo de branch e Pull Request. Antes de trabalhar, sincronize com a versão mais recente de `main`, pois a automação também gera commits.
 
 A consulta está programada a cada cinco minutos, mas não é instantânea: filas do GitHub e a publicação podem aumentar o prazo. Agendamentos podem atrasar ou ser descartados, e o GitHub pode desativá-los após 60 dias sem atividade no repositório público. O cliente precisa recarregar a página para ver a versão publicada. A Meta tem seu próprio intervalo de leitura do feed.
 
@@ -87,6 +87,8 @@ Em 10/12/2026 entraram oito perfumes cadastrados na Central: Old Money (Armaf), 
 Em 11/12/2026 entraram oito lançamentos cadastrados na Central: Club de Nuit Intenso Fuego (Armaf), Liquid Brun (French Avenue), Ameer (Maison Asrar), Kit Queen of Arabia (Lattafa), 212 VIP Rosé (Carolina Herrera), 1 Million EDT e Million Gold For Her EDP (Rabanne) e Vibrato (Sospiro). A projeção passou a ser `duna_catalog_prices_v5` (v4 + estes 8 IDs), com 136 vínculos. Decants liberados por Josué para Intenso Fuego, Liquid Brun, Ameer e Vibrato.
 
 Ainda em 11/12/2026 entraram oito skincares cadastrados na Central: Spot Cover Patch (SKIN1004), Pore+Dark Spot Brightening Cream (Celimax), Deep Vita C Capsule Serum, TXA Niacinamide 15 Serum, PDRN Pink Glutathione Capsule Cleansing Foam, PDRN Silky Sunscreen Stick e Red Succinic Acid Serum (Medicube) e No.9 NAD+ PDRN Glow Boosting Toner (Numbuzin). Preço = preço da Central. Tamanhos e guias vêm das páginas dos fabricantes; o protetor em bastão foi confirmado por Josué pela foto. A projeção passou a ser `duna_catalog_prices_v6` (v5 + estes 8 IDs), com 144 vínculos.
+
+Em 12/12/2026 entrou o Vanilla Voyage (Maison Asrar), 100 ml EDP, com decant liberado por Josué. Notas pela Fragrantica (https://www.fragrantica.com/perfume/MAISON-ASRAR/Vanilla-Voyage-101562.html). A projeção passou a ser `duna_catalog_prices_v7` (v6 + este ID), com 145 vínculos. No mesmo dia o Dalal passou de R$ 599 para R$ 579 na Central e a vigia publicou sozinha.
 
 
 ## Vigia contínua (11/12/2026)
