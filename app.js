@@ -385,7 +385,7 @@ const PERFUMES = [
     accent:"#dc9aa6", foto:"assets/p-so-candid.jpg", desc:"Flor de laranjeira, tuberosa e jasmim formam um floral branco feminino, suavizado por uma base leitosa e cremosa. Elegante e envolvente." },
 
   { nome:"So Candid Pour Homme", marca:"Maison Alhambra", inspiracao:"caramelo aromático e vetiver", familia:"Gourmand", acorde:"Caramelo", genero:"Masculino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"marcante", preco:309, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:309, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:309, disponivelDecant:true,
     notas:{ topo:"Sálvia Esclaréia · Mandarina", coracao:"Caramelo · Fava Tonka", fundo:"Vetiver" },
     accent:"#277d72", foto:"assets/p-so-candid-pour-homme.jpg", desc:"Mandarina e sálvia encontram um coração doce de caramelo e tonka, equilibrado pelo vetiver. Masculino moderno, quente e marcante." },
