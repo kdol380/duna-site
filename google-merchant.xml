@@ -43,6 +43,25 @@
       <g:custom_label_1>disponivel</g:custom_label_1>
     </item>
     <item>
+      <g:id>perfume-maison-asrar-vanilla-voyage</g:id>
+      <g:title>Maison Asrar Vanilla Voyage (100 ml · EDP)</g:title>
+      <g:description>Gourmand cremoso, com caramelo e manteiga na abertura. Fava-tonca, mel e jasmim formam o coração, sobre um fundo de baunilha, âmbar e almíscar.</g:description>
+      <g:link>https://dunafragrancias.com.br/produtos/maison-asrar-vanilla-voyage</g:link>
+      <g:image_link>https://dunafragrancias.com.br/assets/p-maison-asrar-vanilla-voyage.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>578.00 BRL</g:price>
+      <g:brand>Maison Asrar</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>479</g:google_product_category>
+      <g:product_type>Perfumes &gt; Frasco</g:product_type>
+      <g:gender>unisex</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:size>100 ml · EDP</g:size>
+      <g:custom_label_0>perfume</g:custom_label_0>
+      <g:custom_label_1>disponivel</g:custom_label_1>
+    </item>
+    <item>
       <g:id>perfume-maison-asrar-ameer</g:id>
       <g:title>Maison Asrar Ameer (100 ml · EDP)</g:title>
       <g:description>Especiado e resinoso, com cardamomo, açafrão, toranja rosa e pimenta rosa na abertura. Mirra, olíbano e rosa formam o coração, sobre patchouli, baunilha e almíscar.</g:description>
@@ -601,7 +620,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-lattafa-dalal.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>631.00 BRL</g:price>
+      <g:price>609.00 BRL</g:price>
       <g:brand>Lattafa</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -1587,7 +1606,7 @@
       <g:description>Mandarina e sálvia encontram um coração doce de caramelo e tonka, equilibrado pelo vetiver. Masculino moderno, quente e marcante.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-alhambra-so-candid-pour-homme</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-so-candid-pour-homme.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>325.00 BRL</g:price>
       <g:brand>Maison Alhambra</g:brand>
@@ -1598,7 +1617,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-maison-alhambra-your-touch-for-women</g:id>
@@ -2868,6 +2887,25 @@
       <g:google_product_category>479</g:google_product_category>
       <g:product_type>Perfumes &gt; Decant</g:product_type>
       <g:gender>male</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:size>3 ml</g:size>
+      <g:custom_label_0>decant</g:custom_label_0>
+      <g:custom_label_1>disponivel</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>decant-maison-asrar-vanilla-voyage-decant</g:id>
+      <g:title>Maison Asrar Vanilla Voyage · Decant 3 ml</g:title>
+      <g:description>Decant do Maison Asrar Vanilla Voyage — a mesma fragrância original, fracionada em um vidrinho de decant (borrifador) de 3, 5 ou 10 ml. O vidrinho já está incluído no preço. Não acompanha o frasco original do perfume.</g:description>
+      <g:link>https://dunafragrancias.com.br/produtos/maison-asrar-vanilla-voyage-decant</g:link>
+      <g:image_link>https://dunafragrancias.com.br/assets/p-maison-asrar-vanilla-voyage.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>41.00 BRL</g:price>
+      <g:brand>Maison Asrar</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>479</g:google_product_category>
+      <g:product_type>Perfumes &gt; Decant</g:product_type>
+      <g:gender>unisex</g:gender>
       <g:age_group>adult</g:age_group>
       <g:size>3 ml</g:size>
       <g:custom_label_0>decant</g:custom_label_0>
