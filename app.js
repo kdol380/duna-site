@@ -83,7 +83,7 @@ const PERFUMES = [
     accent:"#b9944c", foto:"assets/p-armaf-club-de-nuit-elite.webp", desc:"Chá verde e bergamota encontram maçã e pimentas. O coração reúne notas florais e aromáticas, sobre um fundo de vetiver, cedro e almíscar." },
   { nome:"Dalal", marca:"Lattafa", inspiracao:"maçã, flores brancas e baunilha", familia:"Floral", acorde:"Doce", genero:"Feminino", periodo:"",
     ocasiao:"", intensidade:"", preco:579, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
-    precoDecantBase:599, disponivelDecant:true,
+    precoDecantBase:579, disponivelDecant:true,
     notas:{ topo:"Maçã Golden Delicious · Mandarina", coracao:"Ylang-ylang · Jasmim · Flor de Laranjeira", fundo:"Baunilha · Almíscar · Musgo de Carvalho" },
     accent:"#b9944c", foto:"assets/p-lattafa-dalal.webp", desc:"Maçã e mandarina abrem uma composição floral com ylang-ylang, jasmim e flor de laranjeira. Baunilha, almíscar e musgo de carvalho completam o fundo." },
   { nome:"Supremacy Collector’s Edition", marca:"Afnan", inspiracao:"abacaxi, bétula e musgo", familia:"Amadeirado", acorde:"Frutado", genero:"Masculino", periodo:"",
