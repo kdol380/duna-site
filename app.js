@@ -398,7 +398,7 @@ const PERFUMES = [
     accent:"#d4b17a", foto:"assets/p-your-touch-for-women.jpg", desc:"Framboesa e cítricos trazem brilho à rosa, enquanto baunilha, âmbar amadeirado e almíscar dão cremosidade. Feminino doce e versátil." },
 
   { nome:"Your Touch", marca:"Maison Alhambra", inspiracao:"especiarias, castanha e baunilha", familia:"Amadeirado", acorde:"Especiado quente", genero:"Masculino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"marcante", preco:209, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:209, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:209, disponivelDecant:true,
     notas:{ topo:"Cardamomo · Pimenta Rosa · Folha de Violeta · Hortelã", coracao:"Canela · Lavanda · Sálvia · Melancia · Abacaxi", fundo:"Castanha · Baunilha · Amberwood · Madeira Guaiac · Cedro" },
     accent:"#9a6839", foto:"assets/p-your-touch.jpg", desc:"Especiarias frescas evoluem para canela, frutas e uma base cremosa de castanha, baunilha e madeiras. Masculino quente e envolvente." },
