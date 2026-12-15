@@ -164,7 +164,7 @@ const PERFUMES = [
     accent:"#5a5238", foto:"assets/p-club-intense-new.jpg", desc:"O fenômeno árabe: abacaxi esfumado sobre bétula e madeiras. Projeção e fixação enormes — presença que rende elogios o dia inteiro." },
 
   { nome:"Club de Nuit Intense Man Body Spray", marca:"Armaf", inspiracao:"frutado esfumado", familia:"Amadeirado", acorde:"Cítrico", genero:"Masculino", periodo:"Dia",
-    ocasiao:"dia", intensidade:"suave", preco:89, tamanho:"125 ml · Body Spray", selo:"Novo", disponivel:true,
+    ocasiao:"dia", intensidade:"suave", preco:89, tamanho:"125 ml · Body Spray", selo:"Novo", disponivel:false,
     precoDecantBase:89, disponivelDecant:true,
     notas:{ topo:"Abacaxi · Limão · Cassis · Maçã", coracao:"Bétula · Jasmim · Rosa", fundo:"Almíscar · Ambargris · Patchouli · Baunilha" },
     accent:"#2f2f2f", foto:"assets/p-club-intense-body-spray.jpg", desc:"O perfil frutado e amadeirado do Club de Nuit Intense Man em uma versão corporal mais leve e prática para usar e reaplicar durante o dia." },
