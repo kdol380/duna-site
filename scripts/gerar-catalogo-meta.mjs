@@ -147,7 +147,7 @@ const rows = [
   ...skincare.map((product) => feedRow(product, "skincare")),
 ];
 
-// Decants (só no feed do Google): mesma régua do app.js, preço do decant de 3 ml, igual ao da página do decant.
+// Decants (só no feed do Google): mesma régua do app.js, preço do decant no tamanho padrão (DECANT_ML_PADRAO), igual ao da página do decant.
 const decantSource = appSource.slice(appSource.indexOf("const DECANT_FRASCO ="), appSource.indexOf("const colNav ="));
 const decants = vm.runInNewContext(`${decantSource};DECANTS;`, {
   DunaShop: globalThis.DunaShop,
@@ -158,7 +158,7 @@ const decants = vm.runInNewContext(`${decantSource};DECANTS;`, {
 }, { timeout: 1000 });
 const decantRows = decants.map((product) => {
   const row = feedRow(product, "decant");
-  const ml = product.opcoes[0].ml;
+  const ml = product.mlPadrao;
   return {
     ...row,
     title: `${product.marca} ${product.base} · Decant ${ml} ml`,

@@ -918,6 +918,9 @@ const DECANT_VOLUMES = [
   { ml:5,  pesoTamanho:1.2 },
   { ml:10, pesoTamanho:1 }
 ];
+// Tamanho que já vem marcado no card, na janela rápida e na página do decant (16/12/2026: 5 ml).
+// É também o preço usado em ordenação, filtros, quiz e no feed do Google.
+const DECANT_ML_PADRAO = 5;
 const podeDecant = p => p.disponivelDecant === true && p.precoDecantBase > 0 && !ehBodySpray(p);
 const mlDoFrasco = p => { const m = String(p.tamanho || "").match(/(\d+(?:[.,]\d+)?)\s*ml/i); return m ? Number(m[1].replace(",", ".")) : 100; };
 const multiplicador10ml = precoMl => precoMl <= 3.5 ? 1.6 : (precoMl >= 6 ? 1.3 : 1.6 - .12 * (precoMl - 3.5));
@@ -941,13 +944,15 @@ function opcaoDecant(perfume, volume){
 
 const DECANTS = PERFUMES.filter(podeDecant).map(p => {
   const opcoes = DECANT_VOLUMES.map(v=>opcaoDecant(p,v.ml));
+  const padrao = opcoes.find(o=>o.ml===DECANT_ML_PADRAO) || opcoes[0];
   return {
     ...p,
     disponivel:true,
     nome:`${p.nome} · Decant`,
     base:p.nome,
-    preco:opcoes[0].preco,
-    precoAnterior:opcoes[0].precoAnterior, precoPromocional:opcoes[0].precoPromocional,
+    preco:padrao.preco,
+    precoAnterior:padrao.precoAnterior, precoPromocional:padrao.precoPromocional,
+    mlPadrao:padrao.ml,
     tamanho:"Escolha 3, 5 ou 10 ml",
     selo:"Decant",
     decant:true,
@@ -1202,14 +1207,14 @@ function seletorDecantHTML(p, contexto="card"){
   return `<div class="decant-picker decant-picker-${contexto}" data-decant-picker>
     <span class="decant-picker-label">Escolha o volume</span>
     <div class="decant-volumes" role="group" aria-label="Volume do decant">
-      ${p.opcoes.map((opcao,i)=>`<button type="button" class="decant-volume ${i===0?"active":""}" data-decant-volume="${opcao.ml}" aria-pressed="${i===0}">${opcao.ml}<small>ml</small></button>`).join("")}
+      ${p.opcoes.map(opcao=>`<button type="button" class="decant-volume ${opcao.ml===p.mlPadrao?"active":""}" data-decant-volume="${opcao.ml}" aria-pressed="${opcao.ml===p.mlPadrao}">${opcao.ml}<small>ml</small></button>`).join("")}
     </div>
   </div>`;
 }
 
 function cardHTML(p,i){
   const disponivel = estaDisponivel(p);
-  const opcaoDecantPadrao = p.decant && p.opcoes ? p.opcoes[0] : null;
+  const opcaoDecantPadrao = p.decant && p.opcoes ? (p.opcoes.find(o=>o.ml===p.mlPadrao) || p.opcoes[0]) : null;
   return `
   <article class="card reveal ${p.decant?"is-decant":""} ${disponivel ? "" : "is-unavailable"}" data-d="${(i%4)+1}" data-nome="${p.nome}">
     <div class="card-glare"></div>
@@ -2240,7 +2245,7 @@ function openQuickView(nome, sincronizarURL=true){
   const qvWa = document.getElementById("qvWa");
   qvWa.href = disponivel ? waProduto(p) : waAvisoEstoque(nomeCompleto(p));
   qvWa.innerHTML = `${WHATSAPP_ICON}<span>${disponivel ? "Pedir agora" : "Avise-me quando voltar"}</span>`;
-  if(decantBase) selecionarDecantQuickView(decantBase,p.decantMl || decantBase.opcoes[0].ml);
+  if(decantBase) selecionarDecantQuickView(decantBase,p.decantMl || decantBase.mlPadrao);
   // "quem gosta desse vai amar" — mesma família ou mesma marca, disponíveis primeiro
   const baseNome = p.base || p.nome;
   const rel = PERFUMES

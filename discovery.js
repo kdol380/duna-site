@@ -184,7 +184,7 @@
       const purchase=productPage.querySelector('[data-product-add]'),price=productPage.querySelector('[data-product-price]'),direct=productPage.querySelector('[data-product-wa]');
       function updateProduct(){if(price)price.innerHTML=precoComPagamentoHTML(selected.preco,estaDisponivel(selected),"",selected);if(direct)direct.href=estaDisponivel(selected)?waProduto(selected):waAvisoEstoque(nomeCompleto(selected));syncSticky();}
       if(p.decant){
-        selected=decantPorBaseEVolume.get(`${p.base}|3`);
+        selected=decantPorBaseEVolume.get(`${p.base}|${p.mlPadrao}`);
         productPage.querySelector('[data-product-volumes]').innerHTML=seletorDecantHTML(p,'page');
         productPage.addEventListener('click',e=>{const b=e.target.closest('[data-decant-volume]');if(!b)return;selected=decantPorBaseEVolume.get(`${p.base}|${b.dataset.decantVolume}`);productPage.querySelectorAll('[data-decant-volume]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});updateProduct();});
       }
