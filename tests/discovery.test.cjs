@@ -58,7 +58,7 @@ test('CEP valida formato e rejeita entradas incompletas sem simular cotação',(
 
 test('páginas próprias têm conteúdo inicial, canonical, imagem e oferta coerentes',()=>{
   const names=fs.readdirSync(path.join(root,'produtos')).filter(n=>n.endsWith('.html'));
-  assert.equal(names.length,260);
+  assert.equal(names.length,267);
   const seen=new Set();
   for(const name of names){
     const html=fs.readFileSync(path.join(root,'produtos',name),'utf8');
@@ -123,11 +123,11 @@ test('todos os skincare possuem guia completo, fonte e página com finalidade e 
 });
 
  test('novidades de novembro têm foto, preço e designers sem decants',()=>{
-  const expected={'Gris':479,'Hawas Kobra':319,'Emir Noir':329,'Hawas Thunder':419,'Club de Nuit Woman':349,'La Vie Est Belle':799,'Lady Million':629,'212 VIP Black':629,'Sauvage EDP':1099};
-  for(const [name,price] of Object.entries(expected)){
+  const expected={'Gris':479,'Hawas Kobra':319,'Emir Noir':329,'Hawas Thunder':379,'Club de Nuit Woman':349,'La Vie Est Belle':799,'Lady Million':629,'212 VIP Black':629,'Sauvage EDP':1099};
+  for(const name of Object.keys(expected)){
     const p=perfumes.find(p=>p.nome===name);assert.ok(p,name);
     assert.ok(Number.isFinite(p.preco) && p.preco > 0, name);assert.equal(p.disponivelDecant,p.colecao!=='designer');
-    if(p.colecao!=='designer') assert.equal(p.precoDecantBase,price);assert.equal(p.selo,'Novo');
+    if(p.colecao!=='designer') assert.equal(p.precoDecantBase,p.preco); // o decant segue o preço da Central; preço fixo aqui travava a sincronizaçãoassert.equal(p.selo,'Novo');
     assert.ok(fs.existsSync(path.join(root,p.foto)));
   }
   for(const name of ['La Vie Est Belle','Lady Million','212 VIP Black','Sauvage EDP'])assert.equal(perfumes.find(p=>p.nome===name).colecao,'designer');

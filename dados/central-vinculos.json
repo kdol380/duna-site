@@ -868,5 +868,41 @@
     "sku": "DUN-PAR-MAS-145",
     "nome": "Vanilla Voyage",
     "tipo": "perfume"
+  },
+  {
+    "id": "c38345c2-49d0-4805-826c-1cdf8c0cba84",
+    "sku": "DUN-PAR-RAS-146",
+    "nome": "Hawas Ice For Him",
+    "tipo": "perfume"
+  },
+  {
+    "id": "14331bf0-64d1-46ee-83c0-68c2be10e6fe",
+    "sku": "DUN-PAR-RAS-147",
+    "nome": "Maryam",
+    "tipo": "perfume"
+  },
+  {
+    "id": "68f8a138-a9f6-4cae-94dd-a7c1cd35d44f",
+    "sku": "DUN-PAR-RAS-148",
+    "nome": "Murade",
+    "tipo": "perfume"
+  },
+  {
+    "id": "ca07bb1a-7d80-4e8c-adcc-cfb2a36c0dad",
+    "sku": "DUN-PAR-RAS-149",
+    "nome": "Emir Noir 30 ml",
+    "tipo": "perfume"
+  },
+  {
+    "id": "2d9b656b-e0e1-458b-8fd9-a123b64f1ca0",
+    "sku": "DUN-PAR-RAS-150",
+    "nome": "Najme",
+    "tipo": "perfume"
+  },
+  {
+    "id": "3e8be697-a760-4d76-a8f5-deedb5aa8798",
+    "sku": "DUN-PAR-RAS-151",
+    "nome": "Jbeil",
+    "tipo": "perfume"
   }
 ]
