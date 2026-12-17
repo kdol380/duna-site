@@ -468,7 +468,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-hawas-thunder.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>441.00 BRL</g:price>
+      <g:price>399.00 BRL</g:price>
       <g:brand>Rasasi</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -476,6 +476,120 @@
       <g:gender>male</g:gender>
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
+      <g:custom_label_0>perfume</g:custom_label_0>
+      <g:custom_label_1>disponivel</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>perfume-rasasi-hawas-ice-for-him</g:id>
+      <g:title>Rasasi Hawas Ice For Him (100 ml · EDP)</g:title>
+      <g:description>Versão gelada do Hawas: maçã, limão e bergamota com um toque de anis abrem o perfume. Ameixa, flor de laranjeira e cardamomo formam o coração, sobre almíscar, âmbar e madeiras.</g:description>
+      <g:link>https://dunafragrancias.com.br/produtos/rasasi-hawas-ice-for-him</g:link>
+      <g:image_link>https://dunafragrancias.com.br/assets/p-rasasi-hawas-ice.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>315.00 BRL</g:price>
+      <g:brand>Rasasi</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>479</g:google_product_category>
+      <g:product_type>Perfumes &gt; Frasco</g:product_type>
+      <g:gender>male</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:size>100 ml · EDP</g:size>
+      <g:custom_label_0>perfume</g:custom_label_0>
+      <g:custom_label_1>disponivel</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>perfume-rasasi-emir-noir-30-ml</g:id>
+      <g:title>Rasasi Emir Noir 30 ml (30 ml)</g:title>
+      <g:description>O Emir Noir no frasco de 30 ml: abertura cítrica e especiada, coração amadeirado e fundo de musgo, fava-tonca e couro.</g:description>
+      <g:link>https://dunafragrancias.com.br/produtos/rasasi-emir-noir-30-ml</g:link>
+      <g:image_link>https://dunafragrancias.com.br/assets/p-emir-noir.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>111.00 BRL</g:price>
+      <g:brand>Rasasi</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>479</g:google_product_category>
+      <g:product_type>Perfumes &gt; Frasco</g:product_type>
+      <g:gender>male</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:size>30 ml</g:size>
+      <g:custom_label_0>perfume</g:custom_label_0>
+      <g:custom_label_1>disponivel</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>perfume-rasasi-jbeil</g:id>
+      <g:title>Rasasi Jbeil (30 ml)</g:title>
+      <g:description>Cítrico aromático masculino: hortelã, groselha preta e bergamota na abertura, manjericão e lavanda no coração e um fundo marinho de âmbar cinzento e cedro.</g:description>
+      <g:link>https://dunafragrancias.com.br/produtos/rasasi-jbeil</g:link>
+      <g:image_link>https://dunafragrancias.com.br/assets/p-rasasi-jbeil.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>111.00 BRL</g:price>
+      <g:brand>Rasasi</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>479</g:google_product_category>
+      <g:product_type>Perfumes &gt; Frasco</g:product_type>
+      <g:gender>male</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:size>30 ml</g:size>
+      <g:custom_label_0>perfume</g:custom_label_0>
+      <g:custom_label_1>disponivel</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>perfume-rasasi-murade</g:id>
+      <g:title>Rasasi Murade (30 ml)</g:title>
+      <g:description>Cítrico masculino: toranja, bergamota, mandarina e gengibre abrem o perfume. Flor de laranjeira e íris formam o coração, sobre patchouli, fava-tonca, cedro e sândalo.</g:description>
+      <g:link>https://dunafragrancias.com.br/produtos/rasasi-murade</g:link>
+      <g:image_link>https://dunafragrancias.com.br/assets/p-rasasi-murade.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>111.00 BRL</g:price>
+      <g:brand>Rasasi</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>479</g:google_product_category>
+      <g:product_type>Perfumes &gt; Frasco</g:product_type>
+      <g:gender>male</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:size>30 ml</g:size>
+      <g:custom_label_0>perfume</g:custom_label_0>
+      <g:custom_label_1>disponivel</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>perfume-rasasi-maryam</g:id>
+      <g:title>Rasasi Maryam (30 ml)</g:title>
+      <g:description>Floral feminino de flores brancas: ylang-ylang e laranja na abertura, tuberosa, gardênia e jasmim no coração e um fundo de sândalo, vetiver e âmbar.</g:description>
+      <g:link>https://dunafragrancias.com.br/produtos/rasasi-maryam</g:link>
+      <g:image_link>https://dunafragrancias.com.br/assets/p-rasasi-maryam.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>111.00 BRL</g:price>
+      <g:brand>Rasasi</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>479</g:google_product_category>
+      <g:product_type>Perfumes &gt; Frasco</g:product_type>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:size>30 ml</g:size>
+      <g:custom_label_0>perfume</g:custom_label_0>
+      <g:custom_label_1>disponivel</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>perfume-rasasi-najme</g:id>
+      <g:title>Rasasi Najme (30 ml)</g:title>
+      <g:description>Oriental amadeirado feminino: lavanda, sálvia e hortelã na abertura, patchouli e tabaco no coração e um fundo quente de fava-tonca e baunilha.</g:description>
+      <g:link>https://dunafragrancias.com.br/produtos/rasasi-najme</g:link>
+      <g:image_link>https://dunafragrancias.com.br/assets/p-rasasi-najme.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>111.00 BRL</g:price>
+      <g:brand>Rasasi</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>479</g:google_product_category>
+      <g:product_type>Perfumes &gt; Frasco</g:product_type>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:size>30 ml</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
       <g:custom_label_1>disponivel</g:custom_label_1>
     </item>
@@ -2366,7 +2480,7 @@
       <g:description>Ícone aquático masculino, combina cítricos, maçã e canela com ameixa, notas marinhas e madeiras. Fresco, potente e extremamente versátil.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/rasasi-hawas-for-him</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-hawas-for-him.webp</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>242.00 BRL</g:price>
       <g:brand>Rasasi</g:brand>
@@ -2377,7 +2491,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>esgotado</g:custom_label_1>
+      <g:custom_label_1>disponivel</g:custom_label_1>
     </item>
     <item>
       <g:id>skincare-medicube-pdrn-pink-collagen-airy-39143265</g:id>
@@ -3242,7 +3356,26 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-hawas-thunder.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>48.00 BRL</g:price>
+      <g:price>46.00 BRL</g:price>
+      <g:brand>Rasasi</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>479</g:google_product_category>
+      <g:product_type>Perfumes &gt; Decant</g:product_type>
+      <g:gender>male</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:size>5 ml</g:size>
+      <g:custom_label_0>decant</g:custom_label_0>
+      <g:custom_label_1>disponivel</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>decant-rasasi-hawas-ice-for-him-decant</g:id>
+      <g:title>Rasasi Hawas Ice For Him · Decant 5 ml</g:title>
+      <g:description>Decant do Rasasi Hawas Ice For Him — a mesma fragrância original, fracionada em um vidrinho de decant (borrifador) de 3, 5 ou 10 ml. O vidrinho já está incluído no preço. Não acompanha o frasco original do perfume.</g:description>
+      <g:link>https://dunafragrancias.com.br/produtos/rasasi-hawas-ice-for-him-decant</g:link>
+      <g:image_link>https://dunafragrancias.com.br/assets/p-rasasi-hawas-ice.webp</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>39.00 BRL</g:price>
       <g:brand>Rasasi</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
