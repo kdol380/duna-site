@@ -137,7 +137,7 @@ globalThis.DUNA_SKINCARE = [
     "tamanho": "20 ml",
     "foto": "assets/s-numbuzin-nad-retinal-eye-cream.jpg",
     "desc": "Creme para a área dos olhos com retinal, NAD+ e niacinamida.",
-    "disponivel": true,
+    "disponivel": false,
     "tipo": "skincare"
   },
   {
