@@ -177,7 +177,7 @@ globalThis.DUNA_SKINCARE = [
     "tamanho": "70 unidades / 150 g",
     "foto": "assets/s-medicube-deep-vita-c-pad.webp",
     "desc": "Discos de tônico com derivado de vitamina C e niacinamida.",
-    "disponivel": true,
+    "disponivel": false,
     "tipo": "skincare"
   },
   {
