@@ -362,7 +362,7 @@ const PERFUMES = [
     accent:"#343434", foto:"assets/p-jorge-di-profumo.webp?v=20260908-correct", desc:"Cítricos e pimenta-preta abrem um aromático masculino elegante, com lavanda, tabaco, vetiver e madeiras. Versátil e marcante sem perder o frescor." },
 
   { nome:"La Vivacité", marca:"Maison Alhambra", inspiracao:"frutado floral com baunilha", familia:"Floral", acorde:"Doce", genero:"Feminino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"marcante", preco:209, precoAnterior:239, precoPromocional:209, descontoDecant:0.15, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:209, precoAnterior:239, precoPromocional:209, descontoDecant:0.15, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:209, disponivelDecant:true,
     notas:{ topo:"Cassis · Pera", coracao:"Íris · Flor de Laranjeira · Jasmim", fundo:"Patchouli · Fava Tonka · Praliné · Baunilha" },
     accent:"#d39a79", foto:"assets/p-la-vivacite.jpg", desc:"Pera e cassis encontram íris, flores brancas, praliné e baunilha. Feminino doce, elegante e envolvente para ocasiões especiais." },
