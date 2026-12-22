@@ -368,7 +368,7 @@ const PERFUMES = [
     accent:"#d39a79", foto:"assets/p-la-vivacite.jpg", desc:"Pera e cassis encontram íris, flores brancas, praliné e baunilha. Feminino doce, elegante e envolvente para ocasiões especiais." },
 
   { nome:"La Vivacité Intensa", marca:"Maison Alhambra", inspiracao:"pera, íris e praliné", familia:"Gourmand", acorde:"Doce", genero:"Feminino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"marcante", preco:169, precoAnterior:199, precoPromocional:169, descontoDecant:0.15, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:169, precoAnterior:199, precoPromocional:169, descontoDecant:0.15, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:169, disponivelDecant:true,
     notas:{ topo:"Pera · Cassis", coracao:"Íris · Jasmim · Flor de Laranjeira", fundo:"Praliné · Baunilha · Fava Tonka" },
     accent:"#bd7b5c", foto:"assets/p-la-vivacite-intensa.webp", desc:"Pera e cassis dão brilho à íris e às flores brancas, sobre uma base cremosa de praliné, baunilha e tonka. Feminino doce e intenso." },
