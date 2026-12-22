@@ -398,7 +398,7 @@ const PERFUMES = [
     accent:"#277d72", foto:"assets/p-so-candid-pour-homme.jpg", desc:"Mandarina e sálvia encontram um coração doce de caramelo e tonka, equilibrado pelo vetiver. Masculino moderno, quente e marcante." },
 
   { nome:"Your Touch For Women", marca:"Maison Alhambra", inspiracao:"frutas vermelhas, rosa e baunilha", familia:"Floral", acorde:"Frutado", genero:"Feminino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"marcante", preco:189, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:189, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:189, disponivelDecant:true,
     notas:{ topo:"Framboesa · Limão · Laranja", coracao:"Rosa", fundo:"Baunilha · Amberwood · Almíscar" },
     accent:"#d4b17a", foto:"assets/p-your-touch-for-women.jpg", desc:"Framboesa e cítricos trazem brilho à rosa, enquanto baunilha, âmbar amadeirado e almíscar dão cremosidade. Feminino doce e versátil." },
