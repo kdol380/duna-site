@@ -212,7 +212,7 @@ const PERFUMES = [
     accent:"#c9a84f", foto:"assets/p-club-white-imperiale.jpg", desc:"Rosa cremosa, lichia e baunilha formam uma fragrância feminina elegante e envolvente. O incenso e as madeiras dão profundidade e muita presença." },
 
   { nome:"Odyssey Mandarin Sky", marca:"Armaf", inspiracao:"mandarina e caramelo", familia:"Gourmand", acorde:"Cítrico", genero:"Masculino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"marcante", preco:259, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:259, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:259, disponivelDecant:true,
     notas:{ topo:"Mandarina · Laranja · Açafrão · Sálvia", coracao:"Caramelo · Fava Tonka · Calêndula", fundo:"Ambroxan · Cedro · Vetiver" },
     accent:"#e77f2f", foto:"assets/p-odyssey-mandarin-sky.jpg", desc:"Mandarina vibrante e especiarias encontram um coração cremoso de caramelo e fava tonka. Masculino doce, moderno e marcante para a noite." },
