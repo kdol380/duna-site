@@ -272,7 +272,7 @@ const PERFUMES = [
     accent:"#292524", foto:"assets/p-vanilla-prn.jpg", desc:"Uma baunilha intensa e cremosa, acompanhada por coco, leite e um toque atalcado. O palo santo e o almíscar equilibram a doçura no fundo." },
 
   { nome:"Khamrah", marca:"Lattafa", inspiracao:"canela, tâmaras e baunilha", familia:"Gourmand", acorde:"Doce", genero:"Masculino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"potente", preco:234, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"potente", preco:234, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:234, disponivelDecant:true,
     notas:{ topo:"Canela · Noz-moscada · Bergamota", coracao:"Tâmaras · Praliné · Tuberosa · Mahonial", fundo:"Baunilha · Fava Tonka · Amberwood · Mirra · Benjoim · Akigalawood" },
     accent:"#b5742d", foto:"assets/p-khamrah.jpg", desc:"Canela e tâmaras se misturam a praliné, baunilha e resinas quentes. Um gourmand masculino intenso, adocicado e envolvente para noites e ocasiões especiais." },
