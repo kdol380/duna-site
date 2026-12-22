@@ -554,7 +554,7 @@ const PERFUMES = [
     accent:"#8b2448", foto:"assets/p-sabah-al-ward.jpg", desc:"Jasmim e flor de laranjeira ganham profundidade com cacau, baunilha e tonka. Feminino, doce e marcante." },
 
   { nome:"Ameerati", marca:"Al Wataniah", inspiracao:"atalcado, almiscarado e verde", familia:"Amadeirado", acorde:"Atalcado", genero:"Feminino", periodo:"Dia",
-    ocasiao:"dia", intensidade:"equilibrado", preco:239, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"dia", intensidade:"equilibrado", preco:239, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:239, disponivelDecant:true,
     notas:{ topo:"Almíscar · Notas Verdes · Cítricos", coracao:"Notas Herbais · Notas Amadeiradas", fundo:"Notas Atalcadas · Notas Especiadas" },
     accent:"#b78945", foto:"assets/p-ameerati.jpg", desc:"Almíscar, notas verdes e cítricos abrem a fragrância, que evolui para nuances herbais e amadeiradas sobre um fundo atalcado e especiado. Feminino fresco e elegante para o dia a dia." },
