@@ -614,8 +614,8 @@ const PERFUMES = [
     accent:"#c79635", foto:"assets/p-atheeri.webp", desc:"Floral etéreo e luminoso: flores úmidas pelo orvalho encontram orquídea, jasmim e uma base macia de baunilha e madeiras âmbar." },
 
   { nome:"Tharwah Gold", marca:"Lattafa Pride", inspiracao:"lavanda, flores brancas e baunilha", familia:"Floral", acorde:"Floral branco", genero:"Feminino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"marcante", preco:469, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
-    precoDecantBase:469, disponivelDecant:true,
+    ocasiao:"especial", intensidade:"marcante", preco:419, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    precoDecantBase:419, disponivelDecant:true,
     notas:{ topo:"Lavanda · Bergamota", coracao:"Flor de Laranjeira · Jasmim", fundo:"Baunilha · Vetiver · Âmbar" },
     accent:"#d5a33e", foto:"assets/p-tharwah-gold.jpg", desc:"Doce floral sofisticado, com lavanda e bergamota sobre flores brancas e uma base quente de baunilha, âmbar e vetiver." },
 
