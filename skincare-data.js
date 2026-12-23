@@ -227,7 +227,7 @@ globalThis.DUNA_SKINCARE = [
     "tamanho": "Caixa com 4 máscaras",
     "foto": "assets/s-numbuzin-no9-nad-bio-lifting-sil-full-face-mask.webp",
     "desc": "Máscara facial em duas partes com NAD+, colágeno e peptídeos. Caixa com 4 máscaras.",
-    "disponivel": true,
+    "disponivel": false,
     "tipo": "skincare"
   },
   {
