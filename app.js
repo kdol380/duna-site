@@ -626,7 +626,7 @@ const PERFUMES = [
     accent:"#42321f", foto:"assets/p-bad-femme.webp", desc:"Gourmand floral intenso: café e amêndoa abrem caminho para flores brancas, praliné, cacau e baunilha. Sensual e marcante para a noite." },
 
   { nome:"Pink Eclipse", marca:"Maison Alhambra", inspiracao:"floral frutado ambarado", familia:"Floral", acorde:"Floral branco", genero:"Feminino", periodo:"Versátil",
-    ocasiao:"trabalho", intensidade:"equilibrado", preco:315, tamanho:"100 ml · EDP", selo:"Novo",
+    ocasiao:"trabalho", intensidade:"equilibrado", disponivel:false, preco:315, tamanho:"100 ml · EDP", selo:"Novo",
     precoDecantBase:315, disponivelDecant:true,
     notas:{ topo:"Pera · Bergamota · Tangerina", coracao:"Flor de Laranjeira · Jasmim · Néroli", fundo:"Baunilha · Almíscar · Âmbar · Benjoim" },
     accent:"#da8fa5", foto:"assets/p-pink-eclipse.webp", desc:"Feminino moderno e luminoso, com frutas cítricas, flores brancas e um fundo doce e confortável de baunilha, âmbar e benjoim." },
