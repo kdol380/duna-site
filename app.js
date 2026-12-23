@@ -332,7 +332,7 @@ const PERFUMES = [
     accent:"#b98b36", foto:"assets/p-emeer.jpg", desc:"Cítricos e ervas aromáticas encontram chá branco, cardamomo e madeiras elegantes. Masculino sofisticado, versátil e de presença marcante." },
 
   { nome:"Victoria", marca:"Lattafa", inspiracao:"torta de limão e baunilha", familia:"Gourmand", acorde:"Baunilha", genero:"Feminino", periodo:"Versátil",
-    ocasiao:"especial", intensidade:"marcante", preco:239, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"marcante", preco:239, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:239, disponivelDecant:true,
     notas:{ topo:"Torta de Limão com Merengue", coracao:"Néroli", fundo:"Baunilha" },
     accent:"#b7a36c", foto:"assets/p-victoria.jpg", desc:"Um gourmand feminino luminoso que lembra torta de limão com merengue, suavizada por néroli e baunilha. Cremoso, alegre e fácil de usar." },
