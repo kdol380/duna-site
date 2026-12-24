@@ -242,7 +242,7 @@ const PERFUMES = [
     accent:"#159d82", foto:"assets/p-bidaya-elliur.jpg", desc:"Cítricos, cassis e hortelã criam uma abertura fresca e vibrante, seguida por figo, damasco e ervas aromáticas. Masculino leve, diferente e ótimo para o dia." },
 
   { nome:"Habibi King", marca:"Bidaya", inspiracao:"baunilha, canela e praliné", familia:"Gourmand", acorde:"Doce", genero:"Masculino", periodo:"Noite",
-    ocasiao:"especial", intensidade:"potente", preco:319, tamanho:"100 ml · EDP", selo:"Novo", disponivel:true,
+    ocasiao:"especial", intensidade:"potente", preco:319, tamanho:"100 ml · EDP", selo:"Novo", disponivel:false,
     precoDecantBase:319, disponivelDecant:true,
     notas:{ topo:"Canela · Flor de Laranjeira · Cardamomo · Bergamota", coracao:"Baunilha Bourbon · Elemi", fundo:"Praliné · Fava Tonka · Madeira Guaiac · Amêndoa Caramelizada · Âmbar · Almíscar" },
     accent:"#9a4a2d", foto:"assets/p-habibi-king.jpg", desc:"Especiarias quentes encontram baunilha Bourbon, praliné e amêndoa caramelizada. Um gourmand masculino intenso, cremoso e marcante para a noite." },
