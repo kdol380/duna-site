@@ -47,4 +47,12 @@ jobs:
           git commit -m 'Sincroniza preço e disponibilidade da Central'
           # Sem force, rebase ou resolução automática: se main mudou, falha e
           # a próxima execução parte da nova versão, preservando trabalho humano.
-          git push origin HEAD:main
+          # Exceção: se a vigia publicou ao mesmo tempo exatamente o mesmo conteúdo,
+          # não há o que corrigir, então não marca falha (evita e-mail de alarme falso).
+          if git push origin HEAD:main; then exit 0; fi
+          git fetch -q origin main
+          if git diff --quiet FETCH_HEAD HEAD; then
+            echo 'A vigia já publicou o mesmo conteúdo. Nada a fazer.'
+            exit 0
+          fi
+          exit 1
