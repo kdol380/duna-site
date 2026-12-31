@@ -10,7 +10,7 @@
       <g:description>Frutado e aromático, com abacaxi tostado, toranja, cassis e ameixa sobre um coração de lavanda e gerânio. Cedro, baunilha, fava-tonca e mel deixam um fundo doce e almiscarado.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/armaf-club-de-nuit-intenso-fuego</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-armaf-intenso-fuego.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>599.00 BRL</g:price>
       <g:brand>Armaf</g:brand>
@@ -21,7 +21,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>105 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-french-avenue-liquid-brun</g:id>
@@ -314,7 +314,7 @@
       <g:description>Floral de rosa com abertura de champanhe rosé e pimenta rosa. Rosa e flor de pêssego formam o coração, sobre madeiras suaves e almíscar branco.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-alhambra-rose-seduction-vip</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-maison-alhambra-rose-seduction-vip.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>289.00 BRL</g:price>
       <g:brand>Maison Alhambra</g:brand>
@@ -325,7 +325,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-al-wataniah-shagaf-al-ward</g:id>
@@ -335,7 +335,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-shagaf-al-ward.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>273.00 BRL</g:price>
+      <g:price>241.00 BRL</g:price>
       <g:brand>Al Wataniah</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -354,7 +354,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-shagaf-al-ward-gardenia.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>420.00 BRL</g:price>
+      <g:price>367.00 BRL</g:price>
       <g:brand>Al Wataniah</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -504,9 +504,9 @@
       <g:description>O Emir Noir no frasco de 30 ml: abertura cítrica e especiada, coração amadeirado e fundo de musgo, fava-tonca e couro.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/rasasi-emir-noir-30-ml</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-emir-noir.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>111.00 BRL</g:price>
+      <g:price>116.00 BRL</g:price>
       <g:brand>Rasasi</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -515,7 +515,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>30 ml</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-rasasi-jbeil</g:id>
@@ -523,9 +523,9 @@
       <g:description>Cítrico aromático masculino: hortelã, groselha preta e bergamota na abertura, manjericão e lavanda no coração e um fundo marinho de âmbar cinzento e cedro.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/rasasi-jbeil</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-rasasi-jbeil.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>111.00 BRL</g:price>
+      <g:price>116.00 BRL</g:price>
       <g:brand>Rasasi</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -534,7 +534,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>30 ml</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-rasasi-murade</g:id>
@@ -544,7 +544,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-rasasi-murade.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>111.00 BRL</g:price>
+      <g:price>116.00 BRL</g:price>
       <g:brand>Rasasi</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -561,9 +561,9 @@
       <g:description>Floral feminino de flores brancas: ylang-ylang e laranja na abertura, tuberosa, gardênia e jasmim no coração e um fundo de sândalo, vetiver e âmbar.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/rasasi-maryam</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-rasasi-maryam.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>111.00 BRL</g:price>
+      <g:price>116.00 BRL</g:price>
       <g:brand>Rasasi</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -572,7 +572,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>30 ml</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-rasasi-najme</g:id>
@@ -582,7 +582,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-rasasi-najme.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>111.00 BRL</g:price>
+      <g:price>116.00 BRL</g:price>
       <g:brand>Rasasi</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -618,7 +618,7 @@
       <g:description>Floral frutado gourmand, com cassis e pera na saída e íris, jasmim e flor de laranjeira no coração. Praliné, baunilha e patchouli deixam o rastro doce e marcante.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/lancome-la-vie-est-belle</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-la-vie-est-belle.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>841.00 BRL</g:price>
       <g:brand>Lancôme</g:brand>
@@ -629,7 +629,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-rabanne-lady-million</g:id>
@@ -675,7 +675,7 @@
       <g:description>Fresco e especiado, com bergamota suculenta e pimenta de Sichuan. Lavanda, anis-estrelado e noz-moscada aquecem o coração, e ambroxan com baunilha deixa um fundo ambarado e envolvente.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/dior-sauvage-edp</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-dior-sauvage-edp.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>1157.00 BRL</g:price>
       <g:brand>Dior</g:brand>
@@ -686,7 +686,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-rayhaan-divine</g:id>
@@ -979,7 +979,7 @@
       <g:description>Pera crocante, gengibre e bergamota abrem uma fragrância luminosa, com flores brancas, madeiras e um fundo envolvente de almíscar, baunilha e âmbar.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-asrar-legacy</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-maison-asrar-legacy.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>462.00 BRL</g:price>
       <g:brand>Maison Asrar</g:brand>
@@ -990,7 +990,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-armaf-club-de-nuit-intense-man</g:id>
@@ -1150,7 +1150,7 @@
       <g:description>Mandarina vibrante e especiarias encontram um coração cremoso de caramelo e fava tonka. Masculino doce, moderno e marcante para a noite.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/armaf-odyssey-mandarin-sky</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-odyssey-mandarin-sky.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>273.00 BRL</g:price>
       <g:brand>Armaf</g:brand>
@@ -1161,7 +1161,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-bidaya-aisha-princess</g:id>
@@ -1245,7 +1245,7 @@
       <g:description>Especiarias quentes encontram baunilha Bourbon, praliné e amêndoa caramelizada. Um gourmand masculino intenso, cremoso e marcante para a noite.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/bidaya-habibi-king</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-habibi-king.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>336.00 BRL</g:price>
       <g:brand>Bidaya</g:brand>
@@ -1256,7 +1256,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-bidaya-habibi-prince</g:id>
@@ -1340,7 +1340,7 @@
       <g:description>Canela e tâmaras se misturam a praliné, baunilha e resinas quentes. Um gourmand masculino intenso, adocicado e envolvente para noites e ocasiões especiais.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/lattafa-khamrah</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-khamrah.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>246.00 BRL</g:price>
       <g:brand>Lattafa</g:brand>
@@ -1351,7 +1351,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-lattafa-khamrah-qahwa</g:id>
@@ -1530,7 +1530,7 @@
       <g:description>Um gourmand feminino luminoso que lembra torta de limão com merengue, suavizada por néroli e baunilha. Cremoso, alegre e fácil de usar.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/lattafa-victoria</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-victoria.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>252.00 BRL</g:price>
       <g:brand>Lattafa</g:brand>
@@ -1541,7 +1541,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-lattafa-opulent-dubai</g:id>
@@ -1625,7 +1625,7 @@
       <g:description>Pera e cassis encontram íris, flores brancas, praliné e baunilha. Feminino doce, elegante e envolvente para ocasiões especiais.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-alhambra-la-vivacite</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-la-vivacite.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>220.00 BRL</g:price>
       <g:brand>Maison Alhambra</g:brand>
@@ -1636,7 +1636,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-maison-alhambra-la-vivacite-intensa</g:id>
@@ -1644,7 +1644,7 @@
       <g:description>Pera e cassis dão brilho à íris e às flores brancas, sobre uma base cremosa de praliné, baunilha e tonka. Feminino doce e intenso.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-alhambra-la-vivacite-intensa</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-la-vivacite-intensa.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>178.00 BRL</g:price>
       <g:brand>Maison Alhambra</g:brand>
@@ -1655,7 +1655,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-maison-alhambra-l-intrude</g:id>
@@ -1739,7 +1739,7 @@
       <g:description>Framboesa e cítricos trazem brilho à rosa, enquanto baunilha, âmbar amadeirado e almíscar dão cremosidade. Feminino doce e versátil.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-alhambra-your-touch-for-women</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-your-touch-for-women.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>199.00 BRL</g:price>
       <g:brand>Maison Alhambra</g:brand>
@@ -1750,7 +1750,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-maison-alhambra-your-touch</g:id>
@@ -1929,7 +1929,7 @@
       <g:description>Maçã e ervas aromáticas sobre madeiras âmbar — fresco-amadeirado, moderno e elegante. Coringa masculino de ótimo custo.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/lattafa-fakhar-black</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-fakhar-black-new.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>283.00 BRL</g:price>
       <g:brand>Lattafa</g:brand>
@@ -1940,7 +1940,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-lattafa-nebras-pride</g:id>
@@ -2233,7 +2233,7 @@
       <g:description>Almíscar, notas verdes e cítricos abrem a fragrância, que evolui para nuances herbais e amadeiradas sobre um fundo atalcado e especiado. Feminino fresco e elegante para o dia a dia.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/al-wataniah-ameerati</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-ameerati.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>252.00 BRL</g:price>
       <g:brand>Al Wataniah</g:brand>
@@ -2244,7 +2244,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-al-wataniah-sabah-al-ward-garden-of-eden</g:id>
@@ -2366,7 +2366,7 @@
       <g:description>Floral branco limpo e cremoso, com cítricos suaves e fundo de baunilha, almíscar e sândalo. Elegante e confortável.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-alhambra-delilah-blanc</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-delilah-blanc.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>283.00 BRL</g:price>
       <g:brand>Maison Alhambra</g:brand>
@@ -2377,7 +2377,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-al-wataniah-sabah-al-ward-sugar</g:id>
@@ -2425,7 +2425,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-tharwah-gold.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>494.00 BRL</g:price>
+      <g:price>441.00 BRL</g:price>
       <g:brand>Lattafa Pride</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -2461,7 +2461,7 @@
       <g:description>Feminino moderno e luminoso, com frutas cítricas, flores brancas e um fundo doce e confortável de baunilha, âmbar e benjoim.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/maison-alhambra-pink-eclipse</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/p-pink-eclipse.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>332.00 BRL</g:price>
       <g:brand>Maison Alhambra</g:brand>
@@ -2472,7 +2472,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>100 ml · EDP</g:size>
       <g:custom_label_0>perfume</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>perfume-rasasi-hawas-for-him</g:id>
@@ -2746,7 +2746,7 @@
       <g:description>Ajuda a melhorar a aparência de linhas finas, firmeza e tom irregular ao redor dos olhos.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/numbuzin-no-9-nad-retinal-volumetox-eye-cream</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/s-numbuzin-nad-retinal-eye-cream.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>258.00 BRL</g:price>
       <g:brand>Numbuzin</g:brand>
@@ -2757,7 +2757,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>20 ml</g:size>
       <g:custom_label_0>skincare</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>skincare-medicube-deep-vita-c-capsule-cream</g:id>
@@ -2822,7 +2822,7 @@
       <g:description>Ajudam a hidratar e melhorar a luminosidade e a aparência de marcas e do tom desigual.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/medicube-deep-vita-c-pad</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/s-medicube-deep-vita-c-pad.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>199.00 BRL</g:price>
       <g:brand>Medicube</g:brand>
@@ -2833,7 +2833,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>70 unidades / 150 g</g:size>
       <g:custom_label_0>skincare</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>skincare-medicube-pdrn-pink-collagen-gel-mask</g:id>
@@ -2917,7 +2917,7 @@
       <g:description>Hidrata e ajuda a melhorar a aparência de elasticidade e firmeza da pele.</g:description>
       <g:link>https://dunafragrancias.com.br/produtos/numbuzin-no-9-nad-bio-lifting-sil-full-face-mask</g:link>
       <g:image_link>https://dunafragrancias.com.br/assets/s-numbuzin-no9-nad-bio-lifting-sil-full-face-mask.webp</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:condition>new</g:condition>
       <g:price>231.00 BRL</g:price>
       <g:brand>Numbuzin</g:brand>
@@ -2928,7 +2928,7 @@
       <g:age_group>adult</g:age_group>
       <g:size>Caixa com 4 máscaras</g:size>
       <g:custom_label_0>skincare</g:custom_label_0>
-      <g:custom_label_1>disponivel</g:custom_label_1>
+      <g:custom_label_1>esgotado</g:custom_label_1>
     </item>
     <item>
       <g:id>skincare-dr-melaxin-calcium-volume-eye-patch</g:id>
@@ -3223,7 +3223,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-shagaf-al-ward.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>35.00 BRL</g:price>
+      <g:price>32.00 BRL</g:price>
       <g:brand>Al Wataniah</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -3242,7 +3242,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-shagaf-al-ward-gardenia.webp</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>47.00 BRL</g:price>
+      <g:price>44.00 BRL</g:price>
       <g:brand>Al Wataniah</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
@@ -5009,7 +5009,7 @@
       <g:image_link>https://dunafragrancias.com.br/assets/p-tharwah-gold.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:price>52.00 BRL</g:price>
+      <g:price>48.00 BRL</g:price>
       <g:brand>Lattafa Pride</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>479</g:google_product_category>
