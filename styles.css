@@ -706,6 +706,7 @@ footer{ background:var(--areia); color:var(--grafite-60); padding:70px 0 36px; p
 .foot-col h5{ font-family:var(--sans); font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ouro-fundo); margin-bottom:18px; }
 .foot-col a{ display:block; font-size:.88rem; color:var(--grafite-60); margin-bottom:11px; transition:color .3s; }
 .foot-col a:hover{ color:var(--grafite); }
+.foot-hours{ font-size:.88rem; color:var(--grafite-60); margin:0 0 11px; }
 .foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top:26px; flex-wrap:wrap; gap:14px; }
 .foot-bottom p{ font-size:.75rem; color:var(--grafite-45); letter-spacing:.04em; }
 .foot-bottom .diamond{ flex:1; max-width:120px; }
