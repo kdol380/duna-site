@@ -14,7 +14,7 @@ while [ "$SECONDS" -lt "$fim" ]; do
         && node scripts/gerar-catalogo-meta.mjs > /dev/null \
         && node --test tests/*.test.cjs > /tmp/testes.log 2>&1; then
         node scripts/gerar-lista-pdf.mjs --obrigatorio > /dev/null 2>&1 || echo "PDF não refeito; o anterior continua no ar"
-        git add app.js skincare.html skincare-data.js catalogo-meta.csv sitemap.xml index.html catalogo.html produtos/ lista.html duna-lista-de-precos.pdf dados/lista-pdf.json
+        git add app.js skincare.html skincare-data.js catalogo-meta.csv google-merchant.xml sitemap.xml index.html catalogo.html produtos/ lista.html duna-lista-de-precos.pdf dados/lista-pdf.json
         if git commit -q -m 'Sincroniza preço e disponibilidade da Central' && git push -q origin HEAD:main; then
           echo "$(date -u +%FT%TZ) publicado"; cat /tmp/sync.json
         else
